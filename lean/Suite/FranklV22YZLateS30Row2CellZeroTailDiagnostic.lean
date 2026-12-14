@@ -1,0 +1,7 @@
+import Suite.FranklV22YZLateS30Outer001Row2Diagnostic
+namespace FranklV22YZLateS30Outer001Row2Diagnostic
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 24000 in
+theorem tile_zero_tail_exact : tailOnly 0=true := by native_decide
+end FranklV22YZLateS30Outer001Row2Diagnostic
+#print axioms FranklV22YZLateS30Outer001Row2Diagnostic.tile_zero_tail_exact

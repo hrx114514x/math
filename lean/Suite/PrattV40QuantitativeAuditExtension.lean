@@ -1,0 +1,55 @@
+import Suite.PrattV40QuantitativeAuditIndex
+import Suite.PrattV40QuantitativeVirtualTrace
+import Suite.PrattV40QuantitativeSplitTrace
+import Suite.PrattV40QuantitativeTwoSegmentMass
+import Suite.PrattV40QuantitativeGramLargeSieve
+import Suite.PrattV40QuantitativePhaseChord
+import Suite.PrattV40QuantitativeFrequencyPacking
+import Suite.PrattV40QuantitativeCirclePacking
+import Suite.PrattV40QuantitativeCircleGram
+import Suite.PrattV40QuantitativeElementarySieve
+import Suite.PrattV40QuantitativeSieveScales
+import Suite.PrattV40QuantitativeRationalFrequency
+import Suite.PrattV40QuantitativeCompoundFrequency
+import Suite.PrattV40QuantitativeSingleLargeSieve
+import Suite.PrattV40QuantitativeCompoundLargeSieve
+import Suite.PrattV40QuantitativeActualFourier
+import Suite.PrattV40QuantitativeResiduePhaseBridge
+import Suite.PrattV40QuantitativeActualProfiles
+import Suite.PrattV40QuantitativeProfileLimits
+import Suite.PrattV40QuantitativeExponentialProfiles
+import Suite.PrattV40QuantitativeActualProfileScales
+import Suite.PrattV40QuantitativeAllFourierTests
+import Suite.PrattV40QuantitativePrefixEntropy
+import Suite.PrattV40QuantitativeFactorialTail
+import Suite.PrattV40QuantitativeBadPrefix
+import Suite.PrattV40QuantitativeProductLaw
+import Suite.PrattV40QuantitativeRowExact
+import Suite.PrattV40QuantitativePrimeTimeGate
+import Suite.PrattV40QuantitativeRowNormalized
+import Suite.PrattV40QuantitativeGoodPivot
+
+/-! Complementary checked source components. The full manuscript's
+local/multigroup, geometric-gain and global endpoints are not asserted. -/
+namespace QuantitativePratt
+#print axioms virtual_projection_mass_bound
+#print axioms normalized_trace_avoid_every_prefix
+#print axioms fixed_two_segment_cylinder_mass
+#print axioms elementary_circle_large_sieve
+#print axioms original_prefix_geom_scale
+#print axioms original_many_group_sieve_length
+#print axioms single_frequency_large_sieve
+#print axioms compound_frequency_large_sieve
+#print axioms actual_two_time_all_products_fourier
+#print axioms actual_single_time_all_products_fourier
+#print axioms same_prime_all_products_mass
+#print axioms additive_circle_phase_two_residue_char
+#print axioms light_continuation_profile_exponential
+#print axioms qualifying_prefix_profile_exponential
+#print axioms actual_prefix_target_entropy
+#print axioms factorial_bad_mass_at_source_scales
+#print axioms low_state_bad_prefix_union
+#print axioms actual_smooth_predecessor_card
+#print axioms actual_smooth_fkl_row_normalized
+#print axioms good_pivot_residue_tests_gate
+end QuantitativePratt

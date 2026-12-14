@@ -1,0 +1,21 @@
+Lean 4.19.0; mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+V127: 6643 Lean source files, including 12 new modules.
+New source modules compiled individually; unchanged prior sources kept byte-identical.
+The byte-identical V126 baseline was verified previously. All V127 additions and their transitive dependencies were imported together in one Lean kernel run. The audit is incremental over V126, not a monolithic rerun of the V127 Suite. Read theorem types and #print axioms in each source.
+Verification order: modules.txt; check integrity with sha256sum -c SHA256SUMS.
+
+New modules in V127:
+Suite/FranklHeldOrientationJointResidue.lean
+Suite/FranklHeldOrientationUnionPrefix.lean
+Suite/FranklHeldOrientationUnionPosterior.lean
+Suite/FranklHeldOrientationUnionGlobal.lean
+Suite/FranklHeldOrientationUnionChargedMin.lean
+Suite/FranklV22YZB23K7DirectEndpoint.lean
+Suite/FranklV22YZB23K7EndpointProgram.lean
+Suite/PrattResumeQuantitativeActualMultiGroupFixedAfterLoss.lean
+Suite/RankV10CDPaddedPath.lean
+Suite/RankV10CDPaddedLiteral.lean
+Suite/RankV10CDLiteralPT.lean
+Suite/RankV10CDOriginalFiveAttainment.lean
+
+Audited replacement: Suite/FKSSamplingB6FiniteShape.lean uses kernel decide.

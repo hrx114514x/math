@@ -1,0 +1,32 @@
+import Suite.FranklV22YZLateAllowance136Middle195To20AUpper999Y94To97
+import Suite.FranklV22YZLateAllowance136Middle195To20AUpper999Y97To99
+import Suite.FranklV22YZLateAllowance136Middle195To20AUpper999Y99To995
+import Suite.FranklV22YZLateAllowance136Middle195To20AUpper999Y995To999
+namespace FranklV22YZLateAllowance136Middle195To20AUpper999
+open Real Set FranklV22YZIntervals
+open FranklV22YZLateAllowance136ActualCompact
+open FranklV22YZLateAllowance136OriginalSingletons (qBandA)
+open FranklV22YZLateFastHybridCompactCover (genuinePaidPair)
+open FranklV22YZEarlyTangent (A0)
+def slabX : QInterval := ⟨0.195,0.20⟩
+def slabY : QInterval := ⟨0.94,0.999⟩
+theorem original_136_A_middle195to20_upper999 {q x y w : ℝ}
+    (Q : Holds qBandA q) (X : Holds slabX x) (Y : Holds slabY y)
+    (W : w∈Icc (0:ℝ) 1) (Fit : w*A0 x+(1-w)*A0 y=A0 q) :
+    0<genuinePaidPair profileA x y w := by
+  have T := Y
+  norm_num [slabY,Holds,Rat.cast_ofScientific] at T
+  by_cases h0 : y≤(0.97:ℝ)
+  · exact FranklV22YZLateAllowance136Middle195To20AUpper999Y94To97.original_136_A_middle195to20_upper999_y94to97 Q X
+      (by norm_num [FranklV22YZLateAllowance136Middle195To20AUpper999Y94To97.upperY,Holds,Rat.cast_ofScientific]; constructor <;> linarith) W Fit
+  by_cases h1 : y≤(0.99:ℝ)
+  · exact FranklV22YZLateAllowance136Middle195To20AUpper999Y97To99.original_136_A_middle195to20_upper999_y97to99 Q X
+      (by norm_num [FranklV22YZLateAllowance136Middle195To20AUpper999Y97To99.upperY,Holds,Rat.cast_ofScientific]; constructor <;> linarith) W Fit
+  by_cases h2 : y≤(0.995:ℝ)
+  · exact FranklV22YZLateAllowance136Middle195To20AUpper999Y99To995.original_136_A_middle195to20_upper999_y99to995 Q X
+      (by norm_num [FranklV22YZLateAllowance136Middle195To20AUpper999Y99To995.upperY,Holds,Rat.cast_ofScientific]; constructor <;> linarith) W Fit
+  · exact FranklV22YZLateAllowance136Middle195To20AUpper999Y995To999.original_136_A_middle195to20_upper999_y995to999 Q X
+      (by norm_num [FranklV22YZLateAllowance136Middle195To20AUpper999Y995To999.upperY,Holds,Rat.cast_ofScientific]; constructor <;> linarith) W Fit
+end FranklV22YZLateAllowance136Middle195To20AUpper999
+#print axioms FranklV22YZLateAllowance136Middle195To20AUpper999.original_136_A_middle195to20_upper999
+

@@ -1,0 +1,16 @@
+import Suite.MatroidV22OriginalManuscriptIndex
+import Suite.MatroidV22AsymptoticCorollaries
+import Suite.MatroidV22UniversalStarOriginal
+import Suite.MatroidV22TransversalObstructionCopies
+import Suite.MatroidV22RainbowOnePercent
+import Suite.MatroidV22RainbowPassing
+
+/-! Original and supplemental manuscript entry. The rainbow items below
+are verified proof stages; its wide-incidence theorem is not asserted. -/
+#check MatroidBounds.matroid_early_asymptotic_bounds
+#check MatroidBounds.matroid_sqrt_sparse_exception_exact
+#check MatroidBounds.universal_star_original_inequality
+#check MatroidBounds.original_transversal_rank_two_obstruction
+#check MatroidBounds.original_transversal_rank_two_copy_obstruction
+#check MatroidBounds.sparse_rainbow_passing_group_unique
+#check MatroidBounds.sparse_rainbow_one_percent_representatives

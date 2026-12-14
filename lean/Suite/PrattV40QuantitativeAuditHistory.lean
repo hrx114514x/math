@@ -1,0 +1,17 @@
+import Suite.PrattV40QuantitativeAuditExtension
+import Suite.PrattV40QuantitativeKernelBridge
+import Suite.PrattV40QuantitativeHistoryLaw
+import Suite.PrattV40QuantitativeHistoryTrace
+import Suite.PrattV40QuantitativeBoundedHistory
+import Suite.PrattV40QuantitativeHistoryEntropy
+import Suite.PrattV40QuantitativeHistorySplit
+import Suite.PrattV40QuantitativeVirtualHistory
+import Suite.PrattV40QuantitativeVirtualEventMass
+
+/-! Audit of the actual normalized finite smooth law, true history weights,
+product-bounded finite events, unrestricted future completion, and genuine
+virtual-event probability comparison. Does not assume independent time steps. -/
+#print axioms QuantitativePratt.smoothHistoryWeight_eq_reciprocal
+#print axioms QuantitativePratt.smoothHistory_actual_virtual_projection
+#print axioms QuantitativePratt.smoothHistories_eq_of_low_record
+#print axioms QuantitativePratt.actual_virtual_event_mass_bound

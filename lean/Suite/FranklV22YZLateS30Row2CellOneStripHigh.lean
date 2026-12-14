@@ -1,0 +1,7 @@
+import Suite.FranklV22YZLateS30Row2LowerStripBase
+namespace FranklV22YZLateS30Row2LowerStrips
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 25000 in
+theorem actual_cell_one_strip_high : stripCheck 1 3=true:=by native_decide
+end FranklV22YZLateS30Row2LowerStrips
+#print axioms FranklV22YZLateS30Row2LowerStrips.actual_cell_one_strip_high

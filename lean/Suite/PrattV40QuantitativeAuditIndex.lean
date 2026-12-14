@@ -1,0 +1,65 @@
+import Suite.PrattV40QuantitativeExcess
+import Suite.PrattV40QuantitativeHit
+import Suite.PrattV40QuantitativeWindowCount
+import Suite.PrattV40QuantitativeMatching
+import Suite.PrattV40QuantitativeSamePrime
+import Suite.PrattV40QuantitativeCrossPrime
+import Suite.PrattV40QuantitativeDecodeTargets
+import Suite.PrattV40QuantitativeTraceMass
+import Suite.PrattV40QuantitativeProfiles
+import Suite.PrattV40QuantitativeFiberMass
+import Suite.PrattV40QuantitativeTargetMass
+import Suite.PrattV40QuantitativeMoments
+import Suite.PrattV40QuantitativeFourierAssembly
+import Suite.PrattV40QuantitativeFrequencySpacing
+import Suite.PrattV40QuantitativeThreshold
+import Suite.PrattV40QuantitativeCenteredFourier
+import Suite.PrattV40QuantitativeSmoothTilt
+import Suite.PrattV40QuantitativeParseval
+import Suite.PrattV40QuantitativeCenteredParseval
+import Suite.PrattV40QuantitativeAvoidance
+import Suite.PrattV40QuantitativeMarkedEnergy
+import Suite.PrattV40QuantitativeBadEvent
+import Suite.PrattV40QuantitativeDisjointBlocks
+import Suite.PrattV40QuantitativeMatchingProbability
+import Suite.PrattV40QuantitativeBadPrimeGrid
+import Suite.PrattV40QuantitativeExponentMean
+import Suite.PrattV40QuantitativeStationaryMarkov
+import Suite.PrattV40QuantitativeMovingBand
+import Suite.PrattV40QuantitativeContinuationCutoff
+import Suite.PrattV40QuantitativeCrossMarks
+import Suite.PrattV40QuantitativeLocalAssemble
+import Suite.PrattV40QuantitativePowerTail
+import Suite.PrattV40QuantitativeSlidingWindow
+import Suite.PrattV40QuantitativeBadVertices
+import Suite.PrattV40QuantitativeClockTilt
+import Suite.PrattV40QuantitativeClockPartition
+
+/- Audit entry for verified components of quantitative.tex.
+This does not assert the global theorems of the manuscript. -/
+namespace QuantitativePratt
+#print axioms normalized_trace_target_mass
+#print axioms fixed_product_fourier_bound
+#print axioms assemble_product_fourier_bound
+#print axioms same_prime_offset_mass
+#print axioms distinct_prime_offset_mass
+#print axioms two_prime_frequency_at_most_two
+#print axioms rational_grid_spacing
+#print axioms centered_single_parseval
+#print axioms centered_cross_parseval
+#print axioms one_time_single_marked_fraction
+#print axioms one_time_pair_marked_fraction
+#print axioms bad_matching_prime_grid_bound
+#print axioms bad_marked_vertex_grid_bound
+#print axioms cross_mark_proportion_fixed_earlier
+#print axioms coupled_continuation_light_bound
+#print axioms collect_good_pivot_obstructions
+#print axioms expected_moving_prime_band_tends_zero
+#print axioms stationary_light_obstruction_contradiction
+#print axioms sliding_window_excess_failures
+#print axioms literal_full_window_clock_lower
+#print axioms many_admissible_block_paths_exp
+#print axioms rare_block_count_tail
+#print axioms smooth_block_exponential_tilt
+#print axioms exponential_length_tail_power_bound
+end QuantitativePratt

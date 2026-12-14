@@ -1,0 +1,61 @@
+import Suite.FKSGroupCapacityRankSeed
+import Suite.FKSGroupCapacityRankAssemble
+import Suite.FKSGroupCapacityReserve
+
+namespace FKS
+open scoped BigOperators
+noncomputable section
+set_option maxHeartbeats 180000
+set_option linter.unusedSectionVars false
+variable {V E : Type} [DecidableEq V] [Fintype V] [DecidableEq E] [Fintype E]
+
+/-- Any exact rank-dependent unit-capacity marginal guarantee extends
+to arbitrary nonnegative integer capacities, provided the rank-one
+guarantee is one and all other guarantees are at most one. -/
+theorem integer_capacity_of_unit_rank_guarantee (g : ℕ→ℝ)
+    (hγ1 : g 1=1) (hγ : ∀ k,2≤k→g k≤1) (hUnit : UnitRankMarginalGuarantee g)
+    (ed : E→Finset V) (cap : V→ℕ) (x : E→ℝ)
+    (hne : ∀ e,(ed e).Nonempty) (hx : CapacityFeasible ed cap x) :
+    ∃ Ω : Finset E→ℝ,CapacityLaw ed cap Ω ∧
+      ∀ e,marginal Ω e=g (ed e).card*x e := by
+  classical
+  let edB (e : BigEdge ed) := ed e.1
+  let xB (e : BigEdge ed) := x e.1
+  let L (v : V) := ∑ e ∈ incidentEdges edB v,xB e
+  have hS (v : V) : L v + (∑ e : OneEdge ed v,x e.1)≤(cap v:ℝ) :=
+    (capacity_load_split ed x hne v).le.trans (hx.2 v)
+  have hL0 (v : V) : 0≤L v := Finset.sum_nonneg fun e _ => (hx.1 e.1).1
+  have hLb (v : V) : L v≤(cap v:ℝ) := by
+    have HS : 0≤∑ e : OneEdge ed v,x e.1 := Finset.sum_nonneg fun e _ => (hx.1 e.1).1
+    linarith only [hS v,HS]
+  let B (v : V) := ⌊L v⌋₊
+  let u (v : V) := L v-(B v:ℝ)
+  have hfrac (v : V) : B v≤cap v ∧ 0≤u v ∧ u v≤1 ∧ L v=(B v:ℝ)+u v :=
+    capacity_fractional_part (L v) (hL0 v) (cap v) (hLb v)
+  have hxB (e : BigEdge ed) : 0≤xB e ∧ xB e≤1 := hx.1 e.1
+  have hr (e : BigEdge ed) : 2≤(edB e).card := e.2
+  obtain ⟨S⟩ := capacity_actual_rank_seed g hγ hUnit edB xB B u hxB hr
+    (fun v => ⟨(hfrac v).2.1,(hfrac v).2.2.1⟩) (fun v => (hfrac v).2.2.2.le)
+  letI : Fintype S.J := S.finite
+  let deg (v : V) (j : S.J) := projectedDegree edB (S.base j) v
+  have hbig (e : BigEdge ed) : (∑ j,if e∈S.base j then S.w j else 0)=g (ed e.1).card*x e.1 := S.marginals e
+  have hrestore (v : V) : ∃ q : S.J→Finset (OneEdge ed v)→ℝ,
+      (∀ j m,0≤q j m) ∧ (∀ j,(∑ m,q j m)=1) ∧
+      (∀ j m,0<q j m→deg v j+m.card≤cap v) ∧
+      ∀ e,(∑ j,S.w j*marginal (q j) e)=x e.1 := by
+    have Hsum : (∑ e : OneEdge ed v,x e.1)≤(cap v:ℝ)-((B v:ℝ)+u v) := by
+      rw [← (hfrac v).2.2.2]
+      exact le_sub_iff_add_le.mpr (by rw [add_comm]; exact hS v)
+    exact conditional_singletons_from_fractional_reserve (E:=OneEdge ed v)
+      S.w S.nonneg S.norm (S.unused v) (B v) (cap v) (hfrac v).1 (u v)
+      (hfrac v).2.1 (hfrac v).2.2.1
+      (deg v) (S.degree v) (S.degree_unused v) (S.zero_unused v) (S.unused_prob v) (fun e => x e.1)
+      (fun e => hx.1 e.1) Hsum
+  choose q hq hq1 hfit hsingle using hrestore
+  exact assemble_capacity_rank_with_singletons ed cap x g hγ1 hne S.base S.w S.nonneg S.norm
+    (fun j v => q v j) (fun j v => hq v j) (fun j v => hq1 v j)
+    (fun j v => hfit v j) hbig hsingle
+
+#print axioms integer_capacity_of_unit_rank_guarantee
+end
+end FKS

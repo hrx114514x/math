@@ -1,0 +1,119 @@
+import Suite.RankV10RetainedOldCoreProjection
+namespace PPTRank
+open scoped Matrix InnerProductSpace BigOperators Classical ComplexOrder
+set_option maxHeartbeats 4600000
+/-- The final splitting in the five-row argument: scalar projected
+rows on a genuine spanning family force a retained first-line
+summand in the literal original PPT basis. -/
+theorem source_spanning_scalar_first_projection_excludes_extreme
+    {A B E E' I J T : Type} [Fintype I] [Fintype J]
+    [AddCommGroup A] [Module ℂ A] [FiniteDimensional ℂ A]
+    [AddCommGroup B] [Module ℂ B]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E]
+    [NormedAddCommGroup E'] [InnerProductSpace ℂ E'] [FiniteDimensional ℂ E']
+    (C : A→ₗ[ℂ] B→ₗ[ℂ] E) (Cp : A→ₛₗ[starRingEnd ℂ] B→ₗ[ℂ] E')
+    (g : CrossGram (fun a b => C a b) (fun a b => Cp a b))
+    (fullA : ∀ a, (∀ b,C a b=0) → a=0) (dim : 1<Module.finrank ℂ A)
+    (u : A) (hu : u≠0) (x : T→A)
+    (span : Submodule.span ℂ (Set.range x)=⊤)
+    (scalar : ∀ i, ∃ c : ℂ, ∀ b,
+      (LinearMap.range (C u)).orthogonalProjectionFn (C (x i) b)=c • C u b)
+    (a : Basis I ℂ A) (b : Basis J ℂ B) (X : Matrix (I×J) (I×J) ℂ)
+    (hX : X=actualGramMatrix (fun p : I×J => C (a p.1) (b p.2)))
+    (extreme : ∀ Y Z, Y+Z=X → Y.PosSemidef → (partialFirst Y).PosSemidef →
+      Z.PosSemidef → (partialFirst Z).PosSemidef → ∃ r : ℝ, 0≤r ∧ Y=(r:ℂ) • X) :
+    False := by
+  classical
+  let S := LinearMap.range (C u)
+  let Sp := LinearMap.range (Cp u)
+  let PS := S.subtype.comp S.orthogonalProjection.toLinearMap
+  let F : A→ₗ[ℂ] B→ₗ[ℂ] E := {
+    toFun := fun a => PS.comp (C a)
+    map_add' := fun a b => LinearMap.ext fun x => by simp
+    map_smul' := fun c a => LinearMap.ext fun x => by simp }
+  have hF (a : A) : F a∈Submodule.span ℂ {C u} := by
+    have H : a∈Submodule.span ℂ (Set.range x) := span.symm ▸ Submodule.mem_top
+    refine Submodule.span_induction (p := fun a _ => F a∈Submodule.span ℂ {C u}) ?_ ?_ ?_ ?_ H
+    · rintro _ ⟨i,rfl⟩
+      obtain ⟨c,hc⟩ := scalar i
+      exact Submodule.mem_span_singleton.mpr ⟨c,LinearMap.ext fun b => (hc b).symm⟩
+    · change F 0∈Submodule.span ℂ {C u}
+      rw [map_zero]
+      exact Submodule.zero_mem _
+    · intro v w _ _ hv hw
+      rw [map_add]; exact Submodule.add_mem _ hv hw
+    · intro c v _ hv
+      rw [map_smul]; exact Submodule.smul_mem _ _ hv
+  have hex : ∃ b₀,C u b₀≠0 :=
+    Classical.byContradiction fun H => hu (fullA u fun z => Classical.byContradiction fun hz => H ⟨z,hz⟩)
+  obtain ⟨b₀,hb₀⟩ := hex
+  let v := C u b₀
+  let beta : E→ₗ[ℂ] ℂ := (⟪v,v⟫_ℂ)⁻¹ • (innerSL ℂ v).toLinearMap
+  have hv : ⟪v,v⟫_ℂ≠0 := fun H => hb₀ (inner_self_eq_zero.mp H)
+  have hbeta : beta v=1 := by
+    change (⟪v,v⟫_ℂ)⁻¹*⟪v,v⟫_ℂ=1
+    rw [inv_mul_cancel₀ hv]
+  let l := beta.comp (PS.comp (C.flip b₀))
+  have hEval (a : A) : F a=l a • C u := by
+    obtain ⟨r,hr⟩ := Submodule.mem_span_singleton.mp (hF a)
+    have Q : PS (C a b₀)=r • v := (congrArg (fun F : B→ₗ[ℂ] E => F b₀) hr).symm
+    have hh : l a=r := by
+      change beta (PS (C a b₀))=r
+      rw [Q,map_smul,hbeta,smul_eq_mul,mul_one]
+    rw [hh,hr]
+  have hlu : l u=1 := by
+    change beta (PS v)=1
+    have H : PS v=v := Submodule.orthogonalProjection_eq_self_iff.mpr (LinearMap.mem_range_self _ _)
+    rw [H,hbeta]
+  let P : A→ₗ[ℂ] A := (LinearMap.toSpanSingleton ℂ A u).comp l
+  have hp (a : A) (b : B) : S.orthogonalProjectionFn (C a b)=C (P a) b := by
+    have H := congrArg (fun F : B→ₗ[ℂ] E => F b) (hEval a)
+    change S.orthogonalProjectionFn (C a b)=l a • C u b at H
+    change S.orthogonalProjectionFn (C a b)=C (l a • u) b
+    rw [H,map_smul,LinearMap.smul_apply]
+  have hpp (a : A) (b : B) : Sp.orthogonalProjectionFn (Cp a b)=Cp (P a) b := by
+    let Z := Cp a b-Cp (P a) b
+    have hZ : Z∈Spᗮ := by
+      apply (Submodule.mem_orthogonal _ _).mpr
+      rintro _ ⟨w,rfl⟩
+      change ⟪Cp u w,Cp a b-Cp (P a) b⟫_ℂ=0
+      rw [inner_sub_right]
+      change ⟪Cp u w,Cp a b⟫_ℂ-⟪Cp u w,Cp (P a) b⟫_ℂ=0
+      rw [g u a w b,g u (P a) w b]
+      change ⟪C a w,C u b⟫_ℂ-⟪C (P a) w,C u b⟫_ℂ=0
+      rw [←hp a w]
+      have H := S.orthogonalProjection_inner_eq_zero (C a w) (C u b) (LinearMap.mem_range_self _ _)
+      rw [inner_sub_left] at H
+      exact H
+    have hQ : Cp (P a) b∈Sp := by
+      change Cp (l a • u) b∈LinearMap.range (Cp u)
+      refine ⟨star (l a) • b,?_⟩
+      simp only [map_smul,map_smulₛₗ,LinearMap.smul_apply,starRingEnd_apply]
+    have H := Submodule.orthogonalProjection_eq_zero_iff.mpr hZ
+    exact sub_eq_zero.mp (by
+      have K := congrArg Subtype.val H
+      change Sp.orthogonalProjectionFn (Cp a b-Cp (P a) b)=0 at K
+      have K' : (Sp.subtype.comp Sp.orthogonalProjection.toLinearMap) (Cp a b-Cp (P a) b)=0 := K
+      rw [map_sub] at K'
+      change Sp.orthogonalProjectionFn (Cp a b)-Sp.orthogonalProjectionFn (Cp (P a) b)=0 at K'
+      have Qself : Sp.orthogonalProjectionFn (Cp (P a) b)=Cp (P a) b :=
+        Submodule.orthogonalProjection_eq_self_iff.mpr hQ
+      rwa [Qself] at K')
+  have hcore : ∃ a b,C (P a) b≠0 := by
+    have H : ∃ b,C u b≠0 := Classical.byContradiction fun h => hu (fullA u (by simpa using h))
+    obtain ⟨b,hb⟩ := H
+    exact ⟨u,b,by change C (l u • u) b≠0; rwa [hlu,one_smul]⟩
+  have hextra : ∃ a,a≠0 ∧ P a=0 := by
+    have H := LinearMap.finrank_range_add_finrank_ker l
+    have R := (Submodule.finrank_le (LinearMap.range l))
+    rw [Module.finrank_self] at R
+    have pos : 0<Module.finrank ℂ (LinearMap.ker l) := by omega
+    obtain ⟨b,hb⟩ := Module.finrank_pos_iff_exists_ne_zero.mp pos
+    have hb0 : (b:A)≠0 := fun H => hb (Subtype.ext H)
+    refine ⟨b,hb0,?_⟩
+    change l b • u=0
+    rw [show l b=0 from b.2,zero_smul]
+  exact original_extreme_excludes_retained_old_core_projection_factorization C (fun a b => Cp a b) g fullA
+    S Sp P LinearMap.id hp hpp hcore hextra a b X hX extreme
+#print axioms source_spanning_scalar_first_projection_excludes_extreme
+end PPTRank

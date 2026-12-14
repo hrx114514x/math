@@ -1,0 +1,96 @@
+import Suite.FranklV22YZLateFastCompactCover
+import Suite.FranklV22YZLateActualFittedEndpointDispatch
+import Suite.FranklV22YZLateAllowance136OriginalSingletons
+
+namespace FranklV22YZLateAllowance136Inner2032
+open Real Set
+open FranklV22YZIntervals
+open FranklV22YZLateOuterRowCoefficients
+open FranklV22YZLateAllowance136ActualCompact (profileA profileB)
+open FranklV22YZLateAllowance136OriginalSingletons (qBandA qBandB)
+open FranklV22YZLateActualFitWindowEndpoint (actual_A0_strict_closed)
+open FranklV22YZLateActualFittedEndpointDispatch
+open FranklV22YZLateActualPairDerivative (weight)
+open FranklV22YZLateFastCompactCover
+open FranklV22YZLateAllowance136TailCoverage (coarseRowCheck coarseRowCheck_sound)
+open FranklV22YZLateOuterFittedScore (indepWeight)
+open FranklV22YZEarlyTangent (A0)
+
+def lowerX : QInterval := ⟨0.20,0.32⟩
+def lowerY : QInterval := ⟨0.90,0.94⟩
+def ends (r : Row) (ql qh : ℚ) (n : ℕ) : Bool :=
+  fastBand r (point ql) lowerX lowerY 0.0001 n &&
+  fastBand r (point qh) lowerX lowerY 0.0001 n
+
+theorem lower_fast_paid_of_ends {r : Row} {ql qh : ℚ} {x y q w : ℝ} {n : ℕ}
+    (M : (r.m:ℝ)∈Ioo 0 1) (A : 0 ≤ indepWeight (r.m:ℝ))
+    (ql0 : (ql:ℝ)∈Ioc (0:ℝ) 1) (qh0 : (qh:ℝ)∈Ioc (0:ℝ) 1)
+    (HQ : q∈Icc (ql:ℝ) (qh:ℝ)) (HX : Holds lowerX x) (HY : Holds lowerY y)
+    (W : w∈Icc (0:ℝ) 1) (FIT : w*A0 x+(1-w)*A0 y=A0 q)
+    (RngL : (0.32:ℝ)<(ql:ℝ)) (RngH : (qh:ℝ)<0.90)
+    (h : ends r ql qh n=true) :
+    (0.0001:ℝ)<genuinePaidPair r x y w := by
+  obtain ⟨hL,hH⟩ := Bool.and_eq_true_iff.mp h
+  have XX := HX
+  norm_num [Holds,lowerX,Rat.cast_ofScientific] at XX
+  have YY : (0.90:ℝ)≤y ∧ y≤(0.94:ℝ) := by
+    simpa only [Holds,lowerY,Rat.cast_ofScientific] using HY
+  have X0 : x∈Ioc (0:ℝ) 1 := ⟨by linarith [XX.1],by linarith [XX.2]⟩
+  have Y0 : y∈Ioc (0:ℝ) 1 := ⟨by linarith [YY.1],by linarith [YY.2]⟩
+  have XY : x<y := by linarith only [XX.2,YY.1]
+  have sep := actual_A0_strict_closed X0 Y0 XY
+  have endpoint {t : ℚ} (T : (t:ℝ)∈Ioc (0:ℝ) 1) (R : (t:ℝ)∈Icc x y)
+      (hc : fastBand r (point t) lowerX lowerY 0.0001 n=true) :
+      (0.0001:ℝ)<genuinePaidPair r x y (weight (A0 (t:ℝ)) x y) := by
+    have D : 0<A0 x-A0 y := sub_pos.mpr sep
+    have E : weight (A0 (t:ℝ)) x y∈Icc (0:ℝ) 1 := by
+      constructor
+      · exact div_nonneg (sub_nonneg.mpr (actual_A0_strict_closed.antitoneOn T Y0 R.2)) D.le
+      · exact (div_le_one D).2
+          (sub_le_sub_right (actual_A0_strict_closed.antitoneOn X0 T R.1) _)
+    have F : weight (A0 (t:ℝ)) x y*A0 x+(1-weight (A0 (t:ℝ)) x y)*A0 y=A0 (t:ℝ) := by
+      unfold weight
+      field_simp [D.ne']
+      <;> ring
+    simpa only [Rat.cast_ofScientific] using
+      fastBand_sound n M A (point_ok t) HX HY X0 Y0 E sep.ne' F hc
+  unfold genuinePaidPair
+  exact actual_fitted_twoAtoms_from_stripe_edges A X0 Y0 ql0 qh0 XY.le HQ W FIT
+    (fun R=>endpoint ql0 R hL) (fun R=>endpoint qh0 R hH) (fun H => False.elim (by linarith only [H.1,XX.2,RngL]))
+    (fun H => False.elim (by linarith only [YY.1,H.2,RngH]))
+
+private theorem configA : coarseRowCheck profileA=true := by native_decide
+private theorem configB : coarseRowCheck profileB=true := by native_decide
+
+set_option maxRecDepth 9000 in
+set_option maxHeartbeats 6000000 in
+theorem inner_A_ends_numeric : ends profileA 0.85 0.85225 14=true := by native_decide
+
+set_option maxRecDepth 9000 in
+set_option maxHeartbeats 6000000 in
+theorem inner_B_ends_numeric : ends profileB 0.856 0.8595 14=true := by native_decide
+
+theorem actual_profileA_inner2032_paired_fast {x y q w : ℝ}
+    (HQ : Holds qBandA q) (HX : Holds lowerX x) (HY : Holds lowerY y)
+    (W : w∈Icc (0:ℝ) 1) (FIT : w*A0 x+(1-w)*A0 y=A0 q) :
+    (0.0001:ℝ)<genuinePaidPair profileA x y w := by
+  have M : (profileA.m:ℝ)∈Ioo 0 1 := by norm_num [profileA,Rat.cast_ofScientific]
+  have A := (by norm_num : (0:ℝ)≤1).trans (coarseRowCheck_sound M configA).1
+  exact lower_fast_paid_of_ends (ql:=0.85) (qh:=0.85225) M A
+    (by norm_num [Rat.cast_ofScientific]) (by norm_num [Rat.cast_ofScientific])
+    HQ HX HY W FIT (by norm_num [Rat.cast_ofScientific]) (by norm_num [Rat.cast_ofScientific]) inner_A_ends_numeric
+
+theorem actual_profileB_inner2032_paired_fast {x y q w : ℝ}
+    (HQ : Holds qBandB q) (HX : Holds lowerX x) (HY : Holds lowerY y)
+    (W : w∈Icc (0:ℝ) 1) (FIT : w*A0 x+(1-w)*A0 y=A0 q) :
+    (0.0001:ℝ)<genuinePaidPair profileB x y w := by
+  have M : (profileB.m:ℝ)∈Ioo 0 1 := by norm_num [profileB,Rat.cast_ofScientific]
+  have A := (by norm_num : (0:ℝ)≤1).trans (coarseRowCheck_sound M configB).1
+  exact lower_fast_paid_of_ends (ql:=0.856) (qh:=0.8595) M A
+    (by norm_num [Rat.cast_ofScientific]) (by norm_num [Rat.cast_ofScientific])
+    HQ HX HY W FIT (by norm_num [Rat.cast_ofScientific]) (by norm_num [Rat.cast_ofScientific]) inner_B_ends_numeric
+
+#print axioms lower_fast_paid_of_ends
+#print axioms actual_profileA_inner2032_paired_fast
+#print axioms actual_profileB_inner2032_paired_fast
+end FranklV22YZLateAllowance136Inner2032
