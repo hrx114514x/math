@@ -1,0 +1,212 @@
+\documentclass[11pt]{article}
+\newcommand{\shorttitle}{Low ranks of extreme PPT states}
+\input{notes-style}
+\hypersetup{pdftitle={Low ranks of extreme PPT states and one-sided rigidity}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\spn}{span}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\w}{\wedge}
+\newcommand{\Wedge}{\bigwedge}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\id}{\mathrm{id}}
+\begin{document}
+\opening{QUANTUM INFORMATION AND GEOMETRY}{Low ranks of extreme PPT states\\and one-sided rigidity}
+\noindent\textbf{Abstract.}
+We prove that an extreme positive-partial-transpose (PPT) state of actual local ranks $(a,n)$, $a\ge5$ and $n\ge3$, cannot have rank $n+2$. Consequently the minimum rank for $(5,n)$ with $n\ge5$ is $n+3$. For general rank $n+d$ with $d\ge2$ we derive the dimension bound $a\le3d-2$, in particular excluding $n+3$ for $a\ge8$. In the boundary case $a=4$ we exclude product vectors from the range at rank $n+2$. A central step concerns PPT states of local ranks $(3,n)$, rank $n+1$ and product-free range. We prove that the partial transpose has the same rank and that extending the first system only adds a direct summand after an invertible local change. Counting the linear components of the product-zero locus yields a partition of an exterior square. This forces local evaluations of a new Gram row to agree by an incidence argument in affine three-space. The final rank exclusion uses simultaneous normality of the projected blocks of several new rows and an additional intersection count.
+
+\section{Statement and conventions}
+
+Let $A=\C^3$, $B=\C^n$, $n\ge3$. Write $\rho=C^*C$ using an onto linear map $C:A\otimes B\to E$, and put $C_x y=C(x,y)=C(x\otimes y)$. For subspaces $U,V$ we write $C(U,V)$ for the linear span. A product vector is a nonzero tensor $x\otimes y$. We use the first partial transpose $\Gamma$ and the inner product conjugate linear in the first entry. The PPT condition $\rho^\Gamma\succeq0$ gives a Gram map $C':\bar A\otimes B\to E'$ satisfying
+\begin{equation}\label{gram}
+ \ip{C'(\bar x,y)}{C'(\bar u,v)}
+   =\ip{C(u,y)}{C(x,v)}.
+\end{equation}
+Thus $C(x,y)=0$ if and only if $C'(\bar x,y)=0$. For such a pair we have $C(x,B)\perp C(A,y)$ and the analogous orthogonality on the primed side.
+
+\begin{thm}\label{main}
+Suppose $\rho$ is PPT, has full local ranks and rank $n+1$, and $\ran\rho$ has no product vector. Then $\rank\rho^\Gamma=n+1$. Moreover, suppose $\rho$ is the compression of a PPT matrix on $\widetilde A\otimes B$ to $A\otimes B$ with $A\subseteq\widetilde A$. There is a complement $A_1$ of $A$ such that the two coordinate blocks $A\otimes B$ and $A_1\otimes B$ are orthogonal for the sesquilinear form of the larger matrix.
+\end{thm}
+
+Equivalently, the larger matrix is a direct sum along the first party after an invertible local congruence. The hypotheses cover irreducible entangled $3$ by $n$ PPT matrices of rank $n+1$ by \cite[Theorem 42]{CD}. No assumption of real coefficients or invariance under transposition is made. We first establish the geometry needed for the two Gram maps. Theorem~\ref{noprod} treats product directions at rank $n+2$ in $(a,n)$ for $a\ge4$. The final result, Theorem~\ref{five-main}, excludes this rank altogether for $a\ge5$. Throughout, local ranks are the ranks of the two marginal operators; all dimension claims use their actual supports.
+
+\section{Fibers and multiplicities}\label{geometry}
+
+For every nonzero $x$ we have $\rank C_x\ge2$, and for every nonzero $y$ we have $\rank C(\cdot,y)\ge2$. Indeed a rank-one compression splits off a pure product summand by \cite[Proposition 38]{CD}, contradicting our range hypothesis. Rank zero is excluded by full local support. For fixed local vectors these ranks agree on the primed side at the conjugated first input by equality of squared norms.
+
+The projective product-zero locus is a finite union of rectangles. To see this, take a holomorphic chart $z\mapsto(x(z),y(z))$ on the smooth part of an irreducible component. The identity $C'(\overline{x(z)},y(z))=0$ implies $C'(\overline{x(z)},y(w))=0$ for independent nearby $z,w$ by polarization of convergent power series. Thus $C$ vanishes on the product of the two local linear spans. A nonempty analytic open subset of the smooth part is Zariski dense in the component, so maximality proves the assertion.
+
+As no nonzero $y$ kills two independent first inputs, the components take the form
+\[
+ \{[x_i]\}\times\PP B_i,\qquad B_i=\ker C_{x_i},\qquad
+ k_i=\dim B_i,\quad 1\le k_i\le n-2 .
+\]
+Here the $[x_i]$ are distinct, the $B_i$ are pairwise disjoint off zero and the same list with $\bar x_i$ describes the primed map. Put
+\[
+ L_i=C(A,B_i)\subseteq C(x_i,B)^\perp,\qquad d_i=k_i+1.
+\]
+We have $\dim L_i=d_i$. Indeed the induced map $(A/\C x_i)\otimes B_i\to L_i$ has no product zero, so its rank is at least $2+k_i-1$ by the projective dimension theorem. The indicated orthogonal complement has dimension $k_i+1$, giving equality.
+
+\begin{lem}\label{count}
+The components satisfy
+\begin{equation}\label{sumk}
+ \sum_i\binom{k_i+1}{2}=\binom{n+1}{2}.
+\end{equation}
+Moreover the partial transpose has rank $n+1$.
+\end{lem}
+
+\begin{proof}
+The $n+1$ rows of the Gram map define a section of $\mathcal E=\OO(1,1)^{\oplus(n+1)}$ on $X=\PP^2\times\PP^{n-1}$. Its top Chern number is $\binom{n+1}{2}$. At any zero on the $i$th component, the derivative images from the two factors have dimensions $2$ and $n-k_i$ and are orthogonal by \eqref{gram}. Thus the derivative embeds the normal bundle of this component into the restricted bundle. The scheme is clean there, since that many independent equations already cut out the smooth component locally. The normal bundle is $\OO^{\oplus2}\oplus\OO(1)^{\oplus(n-k_i)}$ on $\PP^{k_i-1}$. By the excess intersection formula \cite[Chapter 6]{Fulton} the contribution equals
+\[
+ [H^{k_i-1}](1+H)^{k_i+1}=\binom{k_i+1}{2},
+\]
+where $H$ is the hyperplane class. Equivalently, perturb by a general section, project the perturbation to the quotient by the derivative image and count the zeros of this globally generated quotient bundle. This proves \eqref{sumk}.
+
+Write $r'=\dim E'$. We first have $r'\ge n+1$. Indeed $\rho^\Gamma$ is entangled, since the transpose of a separable matrix is separable on either party. Its local ranks remain $3,n$, so \cite[Proposition 10]{CD} applies.
+
+If $r'>n+1$, project $E'$ by a general linear quotient to dimension $n+1$. Along each old component the projectivized union of the derivative images has dimension at most
+\[
+ (k_i-1)+(2+n-k_i-1)=n .
+\]
+The projectivized kernel of the quotient misses these sets. All the old components therefore stay clean and already exhaust the top Chern number by \eqref{sumk}. If the projective image of the primed bilinear map had dimension $n+1$, a general codimension-$n+1$ linear section would meet its regular image in a nonempty finite set, giving additional isolated zeros in the domain. Indeed the map to this image is generically finite and generically unramified in characteristic zero. This is impossible. The projective image thus has dimension at most $n$.
+
+Fix a general primed first input $x$ (using $x$ for coordinates in $\bar A$ here). Its slice is injective. Project the other two slices to $E'/C'(x,B)$ and denote the resulting maps on $B$ by $S,T$. The dimension bound on the affine image implies that $Sy,Ty$ are dependent for every $y$, by the differential rank bound. Two such linear maps are either dependent or have image in a common line. In fact, if one has rank at least two, apply dependence at $y,z,y+z$ with two independent images and then vary the pair to obtain a fixed ratio. The common-line case gives $r'\le n+1$. In the dependent case some $u$ independent of $x$ satisfies $C'(u,B)\subseteq C'(x,B)$.
+
+On the projective line through $x,u$ the pencil is now a square pencil into the fixed $n$-space $C'(x,B)$, with nonzero determinant of degree $n$. This line contains at most one exceptional point $\bar x_i$, since $x$ was chosen outside every line through two of the finitely many such points. At that point the determinant has order exactly $k_i$. Indeed the derivative in the line direction maps $B_i$ injectively into the quotient of $C'(x,B)$ by $C'(\bar x_i,B)$. The derivative image is orthogonal to $C'(\bar x_i,B)$ and has no kernel on $B_i$ by the absence of two independent first-side zeros at one second input. The quotient has dimension $k_i$, so the leading determinant after eliminating the invertible block is nonzero. As $k_i<n$, this contradicts the degree. We conclude $r'=n+1$.
+\end{proof}
+
+All assertions so far apply to the primed configuration as well. In particular $L'_i=C'(\bar A,B_i)$ is the orthogonal complement of $C'(\bar x_i,B)$.
+
+\section{A partition of the exterior square}\label{partition}
+
+Let $P_i$ denote orthogonal projection onto $L_i$. For $i\ne j$ the space $C(x_j,B_i)$ has dimension $k_i$ and is orthogonal to $L_j$. It follows that $\rank P_i P_j\le1$. Consequently the $\bigwedge^2 L_i$ are pairwise orthogonal. By \eqref{sumk} they fill $\bigwedge^2 E$. Thus
+\begin{equation}\label{tight}
+ \bigwedge\nolimits^2 E=\bigoplus_i\bigwedge\nolimits^2 L_i,
+ \qquad \sum_i k_i P_i=n I .
+\end{equation}
+The second identity follows by taking a partial trace in $E\otimes E$ of the first projector identity, using the antisymmetrizer. Explicitly twice the partial trace of the antisymmetric projector on a $d$-space is $(d-1)$ times the projector on that space.
+
+Call $i,j$ neighbors when $P_iP_j\ne0$, necessarily the same relation for $P'_iP'_j$ by \eqref{gram}. For such a pair $P_iL_j$ is precisely the normal line in $L_i$ to $C(x_j,B_i)$. These normal lines are parameterized, up to conjugation, by a rational normal curve of degree $k_i$ in $\PP L_i$ as the direction of $x_j$ modulo $x_i$ varies.
+
+Here is a useful elementary form of this assertion. For the two-dimensional first input $A/\C x_i$ the restricted pencil is a pair $U,V$ of $(k_i+1)$ by $k_i$ matrices, every nonzero combination having full column rank. The signed maximal minors of $U+tV$ give a polynomial row $f(t)=\sum_{j=0}^{k_i} f_j t^j$ with $f(t)(U+tV)=0$. The row has no common zero in homogeneous coordinates. The $f_j$ form a basis of $L_i^*$. In fact the first $k_i$ independent terms in this recurrence cannot fail before the last one: if $f_m$ is the first dependent coefficient, multiply $f(t)$ by a polynomial with constant term one so the coefficient at $t^m$ is zero. The recurrence then gives a nonzero left kernel row of degree below $k_i$ by truncation. This contradicts primitivity of the maximal-minor vector, since every polynomial left kernel row is its polynomial multiple by coprimality. Hence all $f_j$ are independent. Also the rows of $f(t)V$ are the coefficients in degrees zero through $k_i-1$ and these coefficient rows form a basis of $B_i^*$, because $f_{k_i}$ spans the left kernel of $V$. This proves the assertion, including injectivity of the parametrization.
+
+\begin{lem}\label{nosat}
+For every pair of distinct labels, $\|P_iP_j\|<1$. For each $i$, at least $k_i+2$ distinct lines through $[x_i]$ contain a neighbor of $i$.
+\end{lem}
+
+\begin{proof}
+Let $F(x)$ be the row of signed maximal minors of the $(n+1)$ by $n$ pencil $C_x$. Thus $F(x)C_x=0$. Its entries are forms of degree $n$ with common zero set precisely the finitely many $[x_i]$. At $x_i$ they vanish to order at least $k_i$ by the rank drop. Therefore on every projective line $\ell$,
+\begin{equation}\label{linebound}
+ \sum_{[x_i]\in\ell} k_i\le n.
+\end{equation}
+The normal-line parametrization shows that the projections of all neighbors on the same line through $[x_i]$ have the same image line in $L_i$. Taking the trace after compression of \eqref{tight} to $L_i$ gives
+\begin{equation}\label{angles}
+ \sum_{j\ne i} k_j \tr(P_iP_j)= (n-k_i)(k_i+1).
+\end{equation}
+Each occupied direction contributes at most $n-k_i$, since $\tr(P_iP_j)=\|P_iP_j\|^2\le1$. At least $k_i+1$ directions are needed, with equality only if every occupied direction saturates \eqref{linebound} and all its other labels are neighbors with projection norm one.
+
+Suppose $\|P_iP_j\|=1$. The two spaces then share a unit vector $e$. For $x_l$ off the line through $x_i,x_j$ we have $P_l e=0$. Otherwise $P_l L_i$ and $P_l L_j$ would coincide, contradicting injectivity of the normal-line parametrization. All other neighbor directions at $i$ thus lie in the hyperplane $e^\perp\cap L_i$, which meets its normal curve in at most $k_i$ points. Equality in the preceding count follows. In particular all neighbors of $i$ meet $L_i$ in lines and have projection norm one. Propagate this along the adjacency component. There is only one component: the distinct component spans would be orthogonal, and an exterior product using one nonzero vector in each would contradict \eqref{tight}.
+
+We have obtained a family of mutually commuting projections, since pairs with product of rank at most one and norm one intersect in their entire nonorthogonal part. In a simultaneous orthonormal basis, each $L_i$ is a coordinate subspace. Every basis axis belongs to at least two such spaces by the tight identity and $k_i<n$. Thus each axis $e$ determines a projective line $\ell_e$ through the labels whose spaces contain it. Conversely every node on the line contains $e$, by equality in the direction count. Each line has total weight $n$, and contains at least two labels. Two distinct axes give distinct lines, and any pair occurs in exactly one common coordinate subspace by the exterior-square partition.
+
+For the component $F_e(x)$ in this basis, the order of vanishing at a node off $\ell_e$ is at least $k_i+1$. Indeed the homogeneous leading term of order $k_i$ in $F(x)$ annihilates $C(x_i,B)$ by $F(x) C_x=0$, so is supported on $L_i$. On every other line $\ell_f$ the component $F_e$ thus has more than $n$ zeros counted with multiplicity: the weights total $n$ and at least one of its nodes is off $\ell_e$. All $n$ other line equations divide $F_e$. Hence $F_e$ is a constant times their product. At least one component is nonzero. For each nonzero component, reduce the relation $F(x)C_x=0$ modulo its own line equation. The corresponding Gram row of $C_x$ must vanish along that line and so is a product functional. This contradicts the product-free range of $\rho$. The claimed strictness and then the increased direction count follow.
+\end{proof}
+
+
+\section{Local form of an added coordinate}
+
+Take a Gram representation of a PPT extension and the corresponding primed representation. Identify the old output subspaces with $E,E'$ in these two representations. For a single new first-side input $h$, let $D:B\to E$ be its projected Gram column map, and $D':B\to E'$ the analogous map for $\bar h$. In particular
+\begin{equation}\label{cross}
+ \ip{D v}{C(a,w)}=\ip{C'(\bar a,v)}{D'w}
+ \qquad(v,w\in B,\ a\in A).
+\end{equation}
+By the product-zero orthogonality applied in the full extension and the equality of the old Gram ranks, $D B_i\subseteq L_i$ and $D' B_i\subseteq L'_i$.
+
+\begin{lem}\label{local}
+For each $i$ there is a vector $u_i\in A$, unique modulo $\C x_i$, such that
+\[
+ D v=C(u_i,v),\qquad D'v=C'(\bar u_i,v)\qquad(v\in B_i).
+\]
+For neighbors $i,j$ the affine lines $g_i=u_i+\C x_i$ and $g_j=u_j+\C x_j$ intersect.
+\end{lem}
+\begin{proof}
+Fix $i$ and use the pencil $U+tV$ and its normal covector $f(t)$ from Section~\ref{partition}. Choose a coordinate on the parameter line so all the finitely many neighbor directions $t_j$ are finite. For each neighbor $j$ the covector $f(t_j)$ on $L_i$ has kernel $C(x_j,B_i)$, which equals $L_i\cap L_j^\perp$. The row $f(t_j)V$ is nonzero. If $v\in B_i$ is in its kernel, then $C(A,v)\perp L_j$, by $f(t_j)U=-t_j f(t_j)V$. By \eqref{gram}, $C'(\bar A,v)\perp L'_j$. Now \eqref{cross} and $D' B_j\subseteq L'_j$ imply $D v\perp L_j$. Thus $f(t_j)D|_{B_i}$ is proportional to $f(t_j)V$.
+
+In coordinates on $B_i^*$ the polynomial row $f(t)V$ is $(1,t,\ldots,t^{k_i-1})$ by the basis property proved above. Write $f(t)D|_{B_i}=(h_0(t),\ldots,h_{k_i-1}(t))$ in this basis. Each $h_l$ has degree at most $k_i$. Every polynomial $h_{l+1}-t h_l$ vanishes at at least $k_i+2$ distinct parameters by Lemma~\ref{nosat}. It is therefore identically zero. Hence $h_l=t^l h_0$ with $\deg h_0\le1$; the conclusion also holds when $k_i=1$. Since $f(t)U=-t f(t)V$ and the coefficients of $f$ are a basis, this proves that $D|_{B_i}$ is a linear combination of $U,V$. It is $C(u_i,\cdot)$ for some $u_i$ as claimed. In \eqref{cross} take $v,w\in B_i$ and use \eqref{gram}. The difference $D'w-C'(\bar u_i,w)$ is in $L'_i$ and orthogonal to $L'_i$, proving the primed assertion.
+
+For neighbors take $v\in B_i,w\in B_j$ in \eqref{cross}. Substitution shows $C(u_i-u_j,B_i)\perp L_j$. By the injective normal-line parametrization this forces $u_i-u_j$ to lie in $\spn\{x_i,x_j\}$, including the possibility that $u_i-u_j$ is proportional to $x_i$. The two affine lines therefore meet.
+\end{proof}
+
+\section{Concurrency from the exterior-square partition}
+
+\begin{lem}\label{concurrent}
+All the affine lines $g_i$ have a common point.
+\end{lem}
+\begin{proof}
+Suppose, to the contrary, that two of them, $g_i,g_j$, are skew. They are not neighbors, so $L_i\perp L_j$. Write $K$ for the common neighbors. For $k\in K$ choose unit vectors $a_k,b_k$ spanning the lines $P_k L_i,P_k L_j$. These are distinct since a line meeting both skew lines has direction outside the linear span of their two directions. Write $p_k\in g_i$ and $q_k\in g_j$ for its two intersections. The pairs $(p_k,q_k)$ determine $g_k$ and are therefore distinct.
+
+For each $k$ let $\hat a_k$ be the unit normalization of the projection of $a_k$ off $b_k$, and define $\hat b_k$ symmetrically. We have $\hat a_k\perp L_j$ and $\hat b_k\perp L_i$. We also claim
+\begin{equation}\label{crossorth}
+ \hat a_k\perp\hat b_l \quad (k\ne l).
+\end{equation}
+This is immediate for nonneighbors. For neighbors $k,l$ the lines $g_k,g_l$ meet, so they determine a plane. They must share one of the two end points, since otherwise both $g_i,g_j$ would lie in that plane. If $p_k=p_l$, then $g_j$ lies in the plane and the three directions $x_j,x_k,x_l$ are projectively collinear. Thus $P_k L_l=\C b_k$, orthogonal to $\hat a_k$. If $q_k=q_l$, the same reasoning gives $P_l L_k=\C a_l$, orthogonal to $\hat b_l$.
+
+We next show that $a_k\perp b_k$ at each $k$. For $u\in L_i$ and $v\in L_j$, expand $u\wedge v$ via \eqref{tight}. Only common neighbors contribute, with the term at $k$ equal to $P_k u\wedge P_k v$. Consequently
+\[
+ u\wedge v=\sum_{k\in K} z_k\,\hat a_k\wedge\hat b_k.
+\]
+For any prescribed $k$, choose $u,v$ with $P_k u,P_k v$ nonzero. Then $z_k\ne0$ and $\ip{v}{\hat b_k}\ne0$. Contract this equality against $v$ in the second slot, using $\hat a_l\perp L_j$. This gives
+\[
+ \|v\|^2u=\sum_{l\in K}z_l\ip{v}{\hat b_l}\hat a_l .
+\]
+Pair with $\hat b_k$. The left side vanishes, and \eqref{crossorth} eliminates every term except $k$. Hence $\hat a_k\perp\hat b_k$ and therefore $a_k\perp b_k$, as asserted.
+
+Group the $a_k$ by their end point $q_k$ and write $A_q$ for their span in a group. Distinct $A_q$ are orthogonal. Indeed if $q_k\ne q_l$ then either $L_k\perp L_l$ or $p_k=p_l$, in which case $P_k L_l=\C b_k\perp a_k$. Likewise the $B_p$ spanned by the $b_k$ with common $p_k=p$ are mutually orthogonal. Let $P_{A_q}$ and $P_{B_p}$ denote their projections, and set
+\[
+ \alpha_q=\tr(P_i P_{A_q}),\qquad
+ \beta_p=\tr(P_j P_{B_p}).
+\]
+These numbers are positive and their sums are at most $d_i,d_j$ respectively.
+
+Compute the trace of \eqref{tight}'s exterior-square identity on $L_i\wedge L_j$ using an orthonormal basis of products. At a common neighbor the two projected directions are orthogonal, so we obtain
+\begin{align*}
+ d_i d_j
+ &=\sum_{k\in K}\|P_i a_k\|^2\|P_j b_k\|^2\\
+ &\le\sum_{k\in K}\alpha_{q_k}\beta_{p_k}
+ \le\left(\sum_q\alpha_q\right)\left(\sum_p\beta_p\right)
+ \le d_i d_j .
+\end{align*}
+All inequalities are therefore equalities. Every pair of end points occurs. Moreover $\|P_i a_k\|^2=\alpha_{q_k}$ and $\|P_j b_k\|^2=\beta_{p_k}$. Each $\beta_p\le1$ and their sum is $d_j\ge2$, so at least two distinct $p$ occur. Take two $k,l$ having the same $q$ and different $p$. Both $a_k,a_l$ attain the full positive trace of the compression of $P_i$ to $A_q$. A positive operator with a unit vector attaining its trace has range contained in that vector's line. Hence $a_k,a_l$ are parallel, contradicting $\|P_kP_l\|<1$.
+
+There are thus no skew pairs. The directions $[x_i]$ are distinct and not all collinear: otherwise \eqref{linebound} and $k_i<n$ would contradict \eqref{sumk}. Two distinct intersecting lines determine a plane. A third line with direction outside it must pass through their intersection, and any line meeting all three must also pass through that point. This proves concurrency.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+Let $u$ be the common point and subtract $u$ from the new input $h$. The projected maps $D,D'$ now vanish on every $B_i$. In \eqref{cross}, with $v$ arbitrary and $w\in B_i$, this forces $D v\perp L_i$ for all $i$. Since \eqref{tight} implies $\sum_i L_i=E$, we have $D=0$. Repeat independently on a basis of the added coordinates. These adjusted coordinates span the desired complement, proving the assertion.
+\end{proof}
+
+\section{A restriction on possible examples}
+
+\begin{cor}
+Suppose a PPT matrix on a larger first input space is extreme and has full local ranks. No proper three-dimensional first-side compression of actual local ranks $(3,n)$ can simultaneously have rank $n+1$ and product-free range.
+\end{cor}
+\begin{proof}
+Theorem~\ref{main} gives a direct sum, and the added coordinates must give a nonzero summand by full local support. If the compression uses only a subspace of the second system, its unused second-side coordinates are zeros of every old row. The crossed Gram identity then forces the new columns at those unused coordinates to project to zero on the old Gram space. Thus the same splitting applies.
+\end{proof}
+
+\input{four-by-n}
+\input{five-final}
+\input{three-excess}
+\input{general-bound}
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{CD} L. Chen and D. Ž. Đoković.
+Properties and construction of extreme bipartite states having positive partial transpose. \emph{Comm. Math. Phys.} (2013).
+\href{https://doi.org/10.1007/s00220-013-1770-6}{doi:10.1007/s00220-013-1770-6}. \arxiv{1203.1364}.
+\bibitem{Fulton} W. Fulton. \emph{Intersection Theory}, second edition. Springer (1998), Chapter 6.
+\end{thebibliography}
+\end{document}
+

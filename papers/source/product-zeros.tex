@@ -1,0 +1,395 @@
+\documentclass[11pt]{article}
+\newcommand{\shorttitle}{Perfect nonlocality and powers of PPT channels}
+\input{notes-style}
+\hypersetup{pdftitle={Perfect nonlocality from product zeros and a PPT channel of entanglement-breaking index five}}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Pj}[1]{|#1\rangle\langle #1|}
+\newcommand{\M}{\mathcal M}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\EB}{\mathrm{EB}}
+\newcommand{\PPT}{\mathrm{PPT}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\sn}{\operatorname{SN}}
+\begin{document}
+\opening{QUANTUM INFORMATION}{Perfect nonlocality from product zeros and a PPT channel of entanglement-breaking index five}
+\noindent\textbf{Abstract.}
+We give a sufficient condition for a finite tensor power of a mixed state to win a finite two-player game perfectly when every classical strategy has positive error. It suffices that the kernel contain an unextendible family of product vectors, without mutual orthogonality. The proof converts a spanning condition into exact local measurements by sampling successive contractions of an arbitrary, possibly entangled, test vector. A second amplification works against answer tables that correlate all the copies. We construct states satisfying this criterion as Choi matrices of compositions of two positive-partial-transpose maps. Applying the zero-key theorem of \cite{OAI} gives perfect Bell nonlocality at zero distillable key in its public-protocol model. Independently of that theorem, we construct a trace-preserving PPT channel whose fourth power preserves some entanglement and whose fifth power is constant. The dimension is finite but very large.
+
+\section{Main results}
+
+Let $A,B$ be finite-dimensional complex Hilbert spaces. A \emph{product zero} of a positive operator $R$ on $A\otimes B$ is a pair of unit vectors $(a,b)$ such that $R(a\otimes b)=0$. A finite list of such pairs is \emph{unextendible} if no nonzero product vector is orthogonal to the entire list. There is no pairwise orthogonality requirement. We use complex product vectors even when the matrices are real.
+
+A finite two-player game has finite question and answer alphabets. Players receive their respective questions and may not communicate. A \emph{perfect separation} means success with probability one using local measurements on the specified state, while the optimum with shared randomness is strictly less than one. Equivalently, the quantum distribution has no positive local component in its support. Indeed a local distribution is a mixture of deterministic response tables. Conversely a deterministic table supported on positive entries can be subtracted with a sufficiently small positive coefficient, leaving a nonnegative nonsignalling remainder after normalization.
+
+\begin{thm}[Activation]\label{activation}
+If a state $R$ has an unextendible list of product zeros, some finite power $R^{\otimes N}$ gives a perfect separation. Conversely, any state giving a perfect separation already has such a list. Consequently, allowing a finite tensor power on both sides, the criteria are equivalent.
+\end{thm}
+
+The hypothesis is stronger than the condition that $\ran R$ contain no nonzero product vector. The proof needs the product vectors in $\ker R$ to witness the obstruction. It applies, in particular, to the normalized projectors on complements of orthogonal unextendible product bases \cite{UPB}. Such a projector has positive partial transpose (PPT), since partial conjugation preserves orthogonality of product vectors.
+
+\begin{thm}[Zero key and perfect play]\label{zero}
+There is a state on $\C^6\otimes\C^{10}$ for which a finite tensor power gives a perfect separation and every finite tensor power has zero distillable secret key under the completed public protocols of \cite[Definitions 4.1 and 5.1]{OAI}. The zero-key assertion uses \cite[Theorem 5.3]{OAI}. The perfect-play assertion does not.
+\end{thm}
+
+A map is PPT if it and its composition with output transpose are completely positive (CP). A CP map is entanglement breaking (EB) if applying it to one part of any bipartite positive operator gives a separable operator. Equivalently, its Choi matrix is separable. For a channel $\Theta$ let $n_{\EB}(\Theta)$ be the least positive integer $j$ for which $\Theta^{\circ j}$ is EB, or infinity if no such integer exists.
+
+\begin{thm}[Four links]\label{four}
+There are a finite $d$ and a trace-preserving PPT channel $\Theta:M_d(\C)\to M_d(\C)$ with $n_{\EB}(\Theta)=5$. In particular the assertions that every PPT channel has EB cube, and that any three PPT maps compose to an EB map, both fail.
+\end{thm}
+
+\paragraph{Context and dependencies.}
+The bipartite PPT violations of \cite{VB} give nonlocality. Perfect play requires exact support zeros. Renner et al.\ \cite[Theorem 2]{Renner} relate this requirement to antidistinguishability and prove finite-copy activation for pure entangled states. Our activation argument concerns mixed states and uses a two-stage amplification. The first stage excludes every hidden vector. The second excludes every deterministic response table.
+
+The September manuscript \cite{OAI} gives a counterexample to the PPT-square conjecture. Its Sections 6--7 already supply a $10$ by $10$ state that can be used in Theorem~\ref{activation}. Tomar \cite[Proposition 5.7]{Tomar} already gives a two-link example of dimensions $6,10,10$. We use a real pencil and include a reproducible construction in Section~\ref{seed}, adapting its symmetric and exterior power method. Our Section~\ref{encoding} adapts a \emph{different} construction from its Sections 9--10, using a perfect game on a shared PPT resource and adding two outer maps. The two-link nature of the resource then gives four maps. Park \cite{Park} discusses the PPT-cubed question and proves eventual entanglement breaking with a map-dependent index. Our example has finite index. The dimension-dependent $2(d-1)$ bound in \cite{TB} is consistent with this result.
+
+\section{Exclusion of subspaces}
+
+A POVM is a finite list of positive operators summing to the identity. We allow zero effects. An exclusion measurement for projections $(Q_i)$ is a POVM $(E_i)$ with $E_i Q_i=0$. Norms on matrices are operator norms.
+
+\begin{lem}[An exclusion criterion]\label{half}
+Suppose the orthogonal projections $Q_i$ and a probability vector $(p_i)$ satisfy $\sum_i p_i Q_i\preceq I/2$. Then an exclusion measurement exists. No larger constant works for all families. When $\|\sum_i p_i Q_i\|<1/6$, one can use an explicit linear inverse.
+\end{lem}
+\begin{proof}
+Put $R_i=I-Q_i$. The cone of all sums $\sum_i E_i$ with $E_i\succeq0$ supported in $\ran R_i$ is closed. Indeed in a convergent sequence of sums every summand has bounded trace and we can pass to a common subsequence. If the cone misses $I$, separation gives a Hermitian $W$ of negative trace with $R_i W R_i\succeq0$ for all $i$. Decompose into its negative and nonnegative spectral spaces and write
+\[
+ W=\begin{pmatrix}-X&0\\0&Y\end{pmatrix},
+ \qquad R_i=\begin{pmatrix}A_i&C_i^*\\C_i&D_i\end{pmatrix}.
+\]
+Here $\tr X>\tr Y$ and $X,Y\succeq0$. The first diagonal block gives $A_i X A_i\preceq C_i^*Y C_i$. Since $R_i^2=R_i$, we have $C_i C_i^*=D_i-D_i^2\preceq I/4$. With $\E$ denoting the weighted average, $\E A_i\succeq I/2$. Also $\E A_i^2\succeq(\E A_i)^2$ by expanding the square of the centered matrix. Thus
+\[
+ \tfrac14\tr X\le\tr(X\E A_i^2)
+ \le\tr(Y\E C_i C_i^*)\le\tfrac14\tr Y,
+\]
+a contradiction. For optimality take two distinct, nearly orthogonal but nonorthogonal lines in $\C^2$, with equal probabilities. The norm of the average tends to $1/2$, yet two positive operators on the complementary nonorthogonal lines cannot sum to $I$.
+
+For the explicit version put $M=\sum_i p_iQ_i$ and define $T(W)=\sum_i p_iR_iWR_i$ on Hermitian matrices. For $-I\preceq W\preceq I$ we have $-M\preceq\sum_i p_i Q_iWQ_i\preceq M$. Consequently $\|\id-T\|\le3\|M\|<1/2$. A Neumann series gives $\|T^{-1}(I)-I\|<1$, so $T^{-1}(I)$ is positive. Take $E_i=p_i R_iT^{-1}(I)R_i$.
+\end{proof}
+
+\section{Proof of the activation theorem}
+
+\subsection{Eliminating hidden vectors}
+Fix an unextendible list $(a_i,b_i)_{i=1}^m$ and let $Q_i=I-\Pj{a_i}$. Define
+\[
+ \delta=\min_{\substack{J\subseteq[m]\\\spn\{a_i:i\in J\}=A}}
+ \lambda_{\min}\left(\frac1{|J|}\sum_{i\in J}\Pj{a_i}\right)>0.
+\]
+The full set spans and the minimum runs over finitely many spanning sets. Choose $n$ so that $(1-\delta)^n<1/6$.
+
+Fix any $0\ne y\in B^{\otimes n}$. Starting with $z=y$, successively choose an index uniformly from
+\[
+ J(z)=\{i:(\langle b_i|\otimes I)z\ne0\}
+\]
+and replace $z$ by the corresponding contraction. At every step the $a_i$ with $i\in J(z)$ span $A$. Otherwise take a nonzero $u$ orthogonal to them. Contract all slots of $z$ except the first by a functional giving a nonzero $v\in B$. For every $i\notin J(z)$ we have $\langle b_i,v\rangle=0$. Thus $u\otimes v$ is orthogonal to the list, a contradiction.
+
+For a resulting word $s=(i_1,\ldots,i_n)$ put $b_s=\bigotimes_j b_{i_j}$ and $Q_s=\bigotimes_jQ_{i_j}$. Every word of positive probability satisfies $\langle b_s,y\rangle\ne0$. The conditional expectation of the next projection is at most $(1-\delta)I$. Tensoring this inequality with the fixed positive preceding factors, and conditioning backwards from the last slot, gives
+\begin{equation}\label{conditional}
+ \E Q_s\preceq(1-\delta)^n I.
+\end{equation}
+There is no assumption that $y$ is a product vector or that the successive choices are independent.
+
+Apply Lemma~\ref{half} on the words of positive probability. Each effect $E_s$ is supported in $\ker Q_s$, the sum of the subspaces with a prescribed factor $a_{i_j}$ in at least one slot $j$. After regrouping parties,
+\[
+ (\ker Q_s)\otimes b_s\subseteq \ker R^{\otimes n}.
+\]
+Therefore $\sigma_s=\tr_{A^{\otimes n}}((E_s\otimes I)R^{\otimes n})$ annihilates $b_s$, and $y\notin\ran\sigma_s$. This holds for every outcome.
+
+Only finitely many POVMs arise if the explicit inverse is used. Each sampling tree has depth $n$ and chooses a nonempty subset of $[m]$ at every internal node, with uniform conditional probabilities. One may simply keep every such tree for which the projection average has norm below $1/6$. Denote the measurements by $x\in X$ and the conditional operators by $\sigma_{a|x}$. For every deterministic table $f$,
+\begin{equation}\label{sw}
+ \bigcap_{x\in X}\ran\sigma_{f(x)|x}=\{0\}.
+\end{equation}
+Indeed any nonzero vector in that intersection would have been excluded by one of the trees. This is steerable weight one \cite{SW}. Any nonzero hidden-state part can be refined into deterministic responses, one of which would give a nonzero positive operator supported in such an intersection. Conversely a shared direction permits subtraction of a sufficiently small multiple of its rank-one projector on the selected responses.
+
+\subsection{Eliminating arbitrary response tables}
+Write $X=\{x_1,\ldots,x_r\}$ and $P_{a|x}$ for the support projections of the conditional operators. Pad the answer alphabets with zero effects as needed. By \eqref{sw},
+\[
+ \gamma=\max_{a_1,\ldots,a_r}\|P_{a_1|x_1}\cdots P_{a_r|x_r}\|<1.
+\]
+A product of orthogonal projections of norm one would preserve the norm of some unit vector at every step, so that vector would be in every selected range.
+
+Take $k$ blocks of $n$ copies. Alice is asked a word $u\in X^k$ and measures the blocks coordinatewise. For an arbitrary table $f$ on the entire word set put
+\[
+ P_u^f=\bigotimes_{j=1}^kP_{f(u)_j|u_j},\qquad M_f=\E_u P_u^f
+\]
+under the uniform law. Expanding the $r$th power using independent uniform words $u^1,\ldots,u^r$,
+\begin{align}
+ \|M_f\|^r
+ &=\|M_f^r\|\nonumber\\
+ &\le\E_{u^1,\ldots,u^r}\prod_{j=1}^k
+ \left\|\prod_{i=1}^r P_{f(u^i)_j|u^i_j}\right\|
+ \le \left(1-r^{-r}(1-\gamma)\right)^k. \label{averaged}
+\end{align}
+For each column of questions equal to $(x_1,\ldots,x_r)$ the corresponding norm is at most $\gamma$. In all other columns it is at most one. These upper bounds depend only on the independent columns of the question array. In particular $f$ can correlate all its answers.
+
+Choose $k$ so that $\|M_f\|<1/6$ simultaneously for all $f$. By Lemma~\ref{half}, on receiving $f$, Bob can output a word $v$ using a POVM whose effect at $v$ annihilates $P_v^f$. Use the exclusion game of \cite[Theorem 2]{Renner}. Give the players a uniform pair $(u,f)$. They lose precisely when Alice answers $f(u)$ and Bob answers $u$. Every deterministic classical strategy loses on at least one pair. Give Bob Alice's entire table, and give Alice Bob's reply to that table. The quantum strategy loses with probability zero because of the annihilation property.
+
+For the converse in Theorem~\ref{activation}, for each losing pair of answers at a question pair of positive probability take bases of the ranges of the corresponding effects. All tensor products of these basis vectors are product zeros since the positive tensor effect has zero expectation. A nonzero product vector orthogonal to all these zeros would allow the parties to choose, on every question, effects of positive expectation on the respective local vectors. This is a perfect deterministic strategy, a contradiction. \hfill$\square$
+
+
+\section{An unextendible family from two PPT maps}\label{seed}
+
+Write $P_u=\Pj{u}$ without assuming normalization. Our convention is
+\[
+ J(F)=\sum_{ij}E_{ij}\otimes F(E_{ij}),\qquad
+ \tr[(X\otimes Y)J(F)]=\tr[YF(X^{\mathsf T})].
+\]
+We write $T$ for matrix transposition and $F^\dagger$ for the Hilbert--Schmidt adjoint. In particular, simultaneous transposition $T\circ F\circ T$ conjugates the Kraus matrices of a CP map. Thus the PPT property is equivalent to $F$ and $F\circ T$ being CP. It is preserved under adjoints, tensor products, and CP pre- and post-composition. For post-composition use $T\circ H\circ F=(T\circ H\circ T)\circ(T\circ F)$.
+
+\subsection{A real pencil}
+
+\begin{lem}\label{pencil}
+For every $b\ge3$ there is a PPT map $L:M_3(\C)\to M_b(\C)$ with $L(P_{e_0})=I$ and $m=b(b+1)/2$ real projective points $x_i$ at which $L(P_{x_i})$ is singular. Here $e_0=(1,0,0)^{\mathsf T}$. For every $1\le j\le b-1$, any $d_j=\binom{j+2}{2}$ of the vectors $x_i^{\otimes j}$ span $\Sym^j(\C^3)$.
+\end{lem}
+
+\begin{proof}
+Choose real distinct $d_i'$ and let $D=\operatorname{diag}(d_i')$. The prime on $d_i'$ distinguishes these parameters from the dimensions $d_j$. Write $s=(s_i)$, $c=(c_i)$ and $h>0$. For the symmetric matrix $B$ put
+\[
+ B_{ii}=c_i,\qquad B_{ij}=h\,\frac{s_j-s_i}{d_i'-d_j'}\quad(i\ne j).
+\]
+The matrix
+\[
+ C=\begin{pmatrix} I&D&B\\ 0&\sqrt h\,\one^{\mathsf T}&-\sqrt h\,s^{\mathsf T}\end{pmatrix}
+\]
+has full row rank. All blocks of $C^{\mathsf T}C$ are symmetric. For the only nontrivial block use $DB-BD=h(\one s^{\mathsf T}-s\one^{\mathsf T})$. Thus $J(L)=C^{\mathsf T}C$ defines a PPT map fixed by either Choi partial transpose. For real $x=(a,t,1)^{\mathsf T}$ a product zero $x\otimes y$ is specified by
+\begin{equation}\label{pencil-eq}
+ (a I+tD+B)y=0,\qquad \sum_i(t-s_i)y_i=0,\qquad [y]\in\mathbb P^{b-1}.
+\end{equation}
+The last equation has been divided by $\sqrt h$. We continue these polynomial equations to $h=0$ and complex parameters, leaving the physical Gram matrix for positive real $h$ only.
+
+\paragraph{The initial branches.}
+Start at $h=0$ with $d_i'=2^i,\ c_i=(d_i')^2,\ s_i=d_i'$. The pairwise slopes $t_{ij}=-(c_i-c_j)/(d_i'-d_j')$ are distinct for unordered pairs and avoid the $s_i$. There are $b$ solutions labelled $i$, with $t=s_i$, $a=-td_i'-c_i$, $y=e_i$, and $\binom b2$ solutions labelled $ij$, with $t=t_{ij}$, $a=-td_i'-c_i$, and $y$ supported on $\{i,j\}$ with both entries nonzero and satisfying the last equation of \eqref{pencil-eq}. All are simple. In the chart $y_i=1$ at a singleton the first $b$ rows solve for $a$ and the other coordinates of $y$, after which the bottom equation has derivative one in $t$. At a pair, the first $b$ rows solve for $a,t$ and all $y_k$ outside $\{i,j\}$ since $d_i'\ne d_j'$ and $y_j\ne0$. The last row then solves for $y_j$. The implicit function theorem gives $m$ holomorphic germs, real on real parameters near the base point.
+
+\paragraph{Interchanging two branches.}
+For an ordered pair $i,j$, move $s_i$ at $h=0$ in the complex plane towards $t_0=t_{ij}$, avoiding other exceptional values. The explicit formulas track all the labels. At $s_i=t_0$ the branches $i$ and $ij$ collide, with all others simple. Put $t=t_0+z$, $w=t_0-s_j\ne0$ and $\Delta=d_j'-d_i'\ne0$. Holding $s_i=t_0$, eliminate $a$ and all $y_k$ for $k\ne i$ using row $i$, the rows outside $\{i,j\}$ and the bottom equation. The pivots are $1$, the remaining nonzero diagonal entries and $w$. This gives
+\[
+ y_k=O(h)\ (k\notin\{i,j\}),\quad
+ y_j=-z/w+O(z^2,h),\quad a=-td_i'-c_i+O(hz,h^2).
+\]
+Row $j$ becomes
+\[
+ -(\Delta/w)z^2+(w/\Delta)h+O(z^3,hz,h^2)=0.
+\]
+It has the form $h=z^2u(z)$ with $u(0)=\Delta^2/w^2\ne0$. A small loop about $h=0$ exchanges the two local roots, by taking the local coordinate $z\sqrt{u(z)}$.
+
+To connect the path with the loop, allow $s_i$ to vary again. By Weierstrass preparation the remaining equation is a unit times a monic quadratic in $z$ with coefficients analytic in $(s_i,h)$. Its discriminant has nonzero $h$-derivative at the collision by the expansion above. Use that discriminant as one local coordinate. Its nonvanishing locus in a small coordinate polydisc is path connected. The other labelled roots remain simple and separate there. Travel to the loop along such a path and return by its reverse. This interchanges precisely $i$ and $ij$. Exchanging $i$ with $j$ in the construction gives the transposition of $j$ and $ij$. These transpositions generate all permutations since their edges form a connected graph on the labels.
+
+\paragraph{Interpolation.}
+At $h=0$, the line $a+td_i'+c_i=0$ contains its own singleton and all $b-1$ pairs involving $i$. A form of degree at most $b-1$ vanishing at all the points must vanish identically on each of the $b$ distinct lines, which is impossible for a nonzero form. Thus at degree $j\le b-1$ some $d_j$ evaluations are independent. If any other determinant of $d_j$ evaluations vanished as a germ, continuation by the permutations just proved would make the former determinant vanish as a germ. Hence the finite product of all the required determinants is a nonzero holomorphic germ. It cannot vanish on an open real box near the base point with $h>0$. This proves simultaneous general position for a real choice, as well as persistence on an open neighborhood of that choice.
+\end{proof}
+
+\begin{prop}[Rectangular compositions]\label{two}
+Let $b=r+s$ with $r,s\ge2$ and $rs\ge b+1$. There exist PPT maps
+\[
+ M_{d_r}(\C)\longrightarrow M_{\binom br}(\C)
+ \longrightarrow M_{d_s}(\C)
+\]
+whose composite has a nonzero Choi matrix with an unextendible list of product zeros. The smallest parameter in this family has $b=5,\ r=2,\ s=3$ and dimensions $6,10,10$.
+\end{prop}
+
+\begin{proof}
+Use the symmetric and exterior power construction of \cite[Section 6]{OAI} with different degrees on the two sides. Let $U_j$ and $V_j$ denote the isometric inclusions of the symmetric power of $\C^3$ and the exterior power of $\C^b$ into their respective tensor powers, in standard real orthonormal bases. Define
+\[
+ S_j(X)=V_j^*\,L^{\otimes j}(U_j X U_j^*)V_j.
+\]
+Let $K:\bigwedge^s\C^b\to\bigwedge^r\C^b$ be the signed complementary-index unitary, chosen so that $\langle K\bar z,w\rangle$ is the coefficient of the standard volume element in $z\wedge w$. Set
+\[
+ R_s(X)=K S_s(X)^{\mathsf T}K^*,\qquad
+ \Phi=S_r\circ T,\qquad \Psi=R_s^\dagger.
+\]
+These maps are PPT. For real $x$ put $u_j=U_j^*x^{\otimes j}$. The Choi matrix $Z=J(\Psi\circ\Phi)$ satisfies
+\[
+ \langle u_r\otimes u_s,Z(u_r\otimes u_s)\rangle
+ =\tr[S_r(P_{u_r})R_s(P_{u_s})].
+\]
+For $W=\ran L(P_x)$ the two ranges on the right are $\bigwedge^r W$ and $K\overline{\bigwedge^s W}$. This follows by diagonalizing the positive matrix $L(P_x)$ and taking its antisymmetric tensor powers. When $x$ is one of the singular points of Lemma~\ref{pencil}, $\bigwedge^b W=0$, so the two ranges are orthogonal. Positivity gives the product zeros. At $x=e_0$ both matrices in the trace are identities, so $Z\ne0$.
+
+A nonzero vector on the first side can be orthogonal to at most $d_r-1$ of the corresponding $u_r$ vectors, and analogously on the other side. Since
+\[
+ \binom{b+1}{2}-(d_r+d_s-1)=rs-b-1\ge0,
+\]
+the two exceptional sets cannot cover the list.
+\end{proof}
+
+\paragraph{Two ways to check the input.}
+Appendix~\ref{cert} gives a small exact integer certificate for $b=5$, independent of analytic continuation. Alternatively, the twenty product zeros from \cite[Eq.\ (6.10) and Section 7]{OAI} work for its $10$ by $10$ Choi matrix. There any ten local directions span on each side, so at most $9+9$ indices can be covered by two proper hyperplanes.
+
+\subsection{The zero-key consequence}
+
+For any compatible CP maps $F,G$ put $F^\sharp=T\circ F^\dagger\circ T$. Direct expansion in matrix units gives
+\begin{equation}\label{choi-transfer}
+ J(G\circ F)=(F^\sharp\otimes G)(P_{\Omega}),\qquad
+ \Omega=\sum_i e_i\otimes e_i
+\end{equation}
+on the intermediate space. Thus $Z/\tr Z$ from Proposition~\ref{two} belongs to the represented class of \cite[Definition 2.4]{OAI}. The definition allows rectangular maps and positive rescaling. Tensor powers stay in the same class by tensoring the two factors separately. The uniform one-bit obstruction of \cite[Theorem 5.3]{OAI} gives zero distillable key. The allowed model includes finite local protocols with joint processing of arbitrarily many copies and authenticated two-way public discussion. Eve holds the input purification and the full public record, and no other shared private resource is supplied. We import this operational theorem, including its hypotheses. The zero-key result for states used here is distinct from the later two-channel capacity theorem of \cite{DBH}. PPT alone would not suffice. This proves Theorem~\ref{zero}.
+
+In particular, the perfect correlations do not by themselves certify a positive key rate against every realization. An adversary may use the realization above. Private local choices of settings, adaptive calls on independent copies and classical public postprocessing in the admitted model are all local protocols on those copies.
+
+\begin{cor}\label{noise}
+There are full-rank PPT states of zero distillable key in that model approaching the maximally mixed state in trace distance, and games on which the ratio of their winning probability to the classical value diverges.
+\end{cor}
+\begin{proof}
+Take the fixed perfect strategy on a tensor power supplied by Theorem~\ref{zero}. In the $j$-fold all-win repetition, the classical value $v_j$ decays exponentially by Raz's theorem \cite{Raz}. The tensor strategy wins with probability one. The represented class is convex. In a representation as in \eqref{choi-transfer} with two general local PPT maps on a pure input, use orthogonal local direct-sum flags for the different inputs, combine the vectors with square roots of the mixing weights, and let both maps discard all off-diagonal blocks. This gives the desired mixture, with each local map still PPT. Product states are represented by preparation maps. Mix the perfect state with the maximally mixed state, retaining the former with probability $\sqrt{v_j}$. The distance is at most $\sqrt{v_j}$, the success probability is at least $\sqrt{v_j}$ and the ratio is at least $1/\sqrt{v_j}$. The dimensions grow. We do not assert perfect play for the noisy states.
+\end{proof}
+
+
+\section{Adding two PPT maps to a perfect resource}\label{encoding}
+
+\begin{thm}[Composition principle]\label{general}
+Suppose a perfect separation is achieved by a state proportional to the Choi matrix of a composition of $m\ge1$ PPT maps. Then some trace-preserving PPT channel has EB index exactly $m+3$.
+\end{thm}
+
+We allow arbitrary finite intermediate dimensions. Only the channel at the end of the construction needs to preserve trace. The proof uses the orthogonality argument of \cite[Sections 9--10]{OAI} with two independent answer registers. Its key feature is that the center of the construction can itself be a composition.
+
+\begin{lem}\label{orth}
+For every integer $L\ge2$ there are $Q$ real unit vectors $u_q\in\R^K$ such that every set of at least $Q/K$ labels contains $L$ mutually orthogonal vectors.
+\end{lem}
+
+\begin{proof}
+Fix $t$ with $2^t\ge L$. For a prime $p$ let $d=4p$ and let $\mathcal U$ be the $2p$-subsets of $[d]$ containing 1. Write $b=|\mathcal U|=\binom{4p}{2p}/2$. Use unit vectors $(2\one_S-\one)/\sqrt d$. A pair is orthogonal exactly for intersection size $p$. A family containing no such pair has size at most $a=\sum_{i=0}^{p-1}\binom{4p}{i}$. Indeed over $\F_p$, the multilinear reductions of
+\[
+ \prod_{j=1}^{p-1}\left(\sum_{i\in S} z_i-j\right)
+\]
+evaluate diagonally with nonzero diagonal on its indicator vectors. Distinct sets in the family have intersection in $[1,2p-1]\setminus\{p\}$. The space of squarefree polynomials of degree at most $p-1$ has dimension $a$.
+
+On $\mathcal U^t$ take tensor products of the vectors, with $Q=b^t$ and $K=d^t$. A subset avoiding $2^t$ mutually orthogonal vectors has size at most $t(a/b)b^t$. To see the induction, call a first-coordinate fiber large if it contains $2^{t-1}$ mutually orthogonal suffixes. Two large fibers with orthogonal first coordinates would give the desired set. There are at most $a$ large fibers, and induction applies inside all others. Finally $a\le p(4e)^p$ and $b\ge16^p/(2(4p+1))$, so $t a/b<d^{-t}$ for sufficiently large $p$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{general}]
+Let the perfect state be $\omega$. Enlarge both local spaces by fixed private pure ancillas to realize all POVMs by projective measurements with question-dependent dilations. This preserves a factorization into $m$ PPT maps. Indeed for isometries $U,V$, multiplying a Choi matrix on both sides by $U\otimes V$ and its adjoint amounts to pre-composing the map by $X\mapsto U^{\mathsf T}X\bar U$ and post-composing by $X\mapsto VXV^*$. The positive normalization factor can be absorbed at one end. A finite tensor power has a factorization of the same length by tensoring corresponding factors and grouping parties.
+
+\paragraph{Question assignment.}
+Take $L$ at least two and at least both question-set sizes. Choose the family in Lemma~\ref{orth} and put $c_{qr}=u_q^{\mathsf T}u_r$. For each mutually orthogonal $L$-subset $S$ of the labels use one independent copy of $\omega$. Assign Alice questions to the labels in $S$ surjectively and do the same on Bob's side. Surjections can be chosen separately for each side and each $S$.
+
+Let $\Omega$ now denote the tensor product state of all these copies, with local dimensions $D_A,D_B$. At label $q$ Alice measures the tensor product of the assigned measurements on copies containing $q$, with identity on the rest. Write its projections as $A_{q,a}$, where $a$ is the tuple of answers. Define $B_{q,b}$ similarly. If $q\ne r$ and $c_{qr}\ne0$, labels $q,r$ share no copy, so the projections commute on each side. Within a label they commute as members of a projective measurement.
+
+\paragraph{The two outside maps.}
+Use disjoint label-answer alphabets $I_A,I_B$. Define the linear maps on their matrix units by
+\[
+ F_A(E_{(q,a),(r,a')})=c_{qr} A_{q,a} A_{r,a'},\qquad
+ F_B(E_{(q,b),(r,b')})=c_{qr} B_{q,b} B_{r,b'}.
+\]
+The Choi blocks for $F_A$ are Gram blocks of $\xi\mapsto u_q\otimes A_{q,a}\xi$. Hence the matrix is positive. Input partial transpose fixes the block matrix by the commutation property and the real symmetric coefficients. This proves that both maps are PPT, as are their adjoints.
+
+Write $\Omega=J(\Lambda_m\circ\cdots\circ\Lambda_1)$ with PPT factors. By \eqref{choi-transfer}, or the same calculation on matrix units, the operator
+\[
+ Z=(F_A^\dagger\otimes F_B^\dagger)(\Omega)
+\]
+is the Choi matrix of
+\[
+ F_B^\dagger\circ\Lambda_m\circ\cdots\circ\Lambda_1
+ \circ(T_{D_A}\circ F_A\circ T_{|I_A|}).
+\]
+The last parenthesis is a single PPT map by simultaneous transposition. We have exactly $m+2$ PPT factors.
+
+\paragraph{Entanglement witness by compression.}
+In the label-answer spaces put
+\[
+ w_q=\left(\sum_a e_{q,a}\right)\otimes\left(\sum_b e_{q,b}\right),
+ \qquad H_{qr}=\langle w_q, Z w_r\rangle .
+\]
+The answer sums on the two sides are separate. Completeness of each measurement gives $H_{qr}=c_{qr}^2\tr\Omega=c_{qr}^2$. Thus $\tr H=Q$ and
+\begin{equation}\label{gram}
+ \one^*H\one=\tr\left(\sum_q u_q u_q^{\mathsf T}\right)^2
+ \ge Q^2/K.
+\end{equation}
+The trace on the right denotes the trace of the squared matrix. The inequality is Cauchy--Schwarz on its eigenvalues.
+
+If $Z$ were separable, write $Z=\sum_i P_{x_i\otimes y_i}$. For one summand $x\otimes y$ set $z_q=\langle w_q,x\otimes y\rangle$. At any label with $z_q\ne0$ choose an $a(q)$ and a $b(q)$ with $x_{q,a(q)}\ne0$ and $y_{q,b(q)}\ne0$. For any two active labels $q,r$, including $q=r$, the corresponding diagonal element of $Z$ has a strictly positive contribution from this summand. Hence
+\[
+ \tr[\Omega(A_{q,a(q)}\otimes B_{r,b(r)})]>0.
+\]
+If there were at least $Q/K$ active labels, some orthogonal $L$-subset $S$ would consist of such labels. In its game copy take one representative label for each question on each side. The $S$-components of the selected answers then give two deterministic tables. Every pair of their answers has positive probability on that copy by marginalization. In particular they win every question pair of positive probability, contradicting the absence of a perfect classical strategy.
+
+Thus $|\supp z|<Q/K$. For each nonzero $z$, Cauchy--Schwarz gives $|\sum_q z_q|^2<(Q/K)\sum_q |z_q|^2$. At least one summand has nonzero $z$ since $\tr H=Q$. Summing over the separable decomposition contradicts \eqref{gram}.
+
+\paragraph{One trace-preserving channel.}
+Let the maps just obtained be $G_i:\mathcal L(H_{i-1})\to\mathcal L(H_i)$ for $1\le i\le s=m+2$. Choose $\lambda_i>0$ with $\lambda_i G_i^\dagger(I)\preceq I$. On $\bigoplus_{i=0}^s H_i\oplus\C|\perp\rangle$ measure the block. On block $i-1$ send the input forward by $\lambda_iG_i$ and send the missing trace to the absorbing flag using the positive effect $I-\lambda_iG_i^\dagger(I)$. Send the final block and the flag to the flag. The resulting map $\Theta$ is trace preserving and PPT, by addition of embedded PPT maps and positive-effect preparations.
+
+The corner from $H_0$ to $H_s$ of $\Theta^{\circ s}$ has Choi matrix $(\prod_i\lambda_i)Z$. Local compressions preserve separability, so that power is not EB. All earlier powers also fail to be EB since EB is preserved by subsequent CP maps. Every input is at the flag after $s+1$ steps. Thus the index is exactly $s+1$.
+\end{proof}
+
+\noindent\textit{Proof of Theorem~\ref{four}.}
+Use Proposition~\ref{two} and Theorem~\ref{activation} to obtain a perfect strategy. Its tensor-power state has a two-map PPT factorization. Theorem~\ref{general} with $m=2$ gives index five. \hfill$\square$
+
+\section{What the argument does and does not iterate}
+
+A consequence concerning the cones in \cite[Question 5.11]{Park} can be read directly from perfect play. Let $\mathcal D_k$ be the cone of matrices $X+Y^\Gamma$ where $X,Y$ are positive of Schmidt number at most $k$ and $\Gamma$ denotes transposition on Bob's side. Here Schmidt number at most $k$ means a sum of projectors on vectors of Schmidt rank at most $k$.
+
+\begin{prop}
+For some $\eta>0$ there are arbitrarily large dimensions $d$ for which a composition of two PPT maps admits a Choi matrix outside $\mathcal D_{\lfloor d^\eta\rfloor}$, after isometric embedding in equal local dimensions $d$.
+\end{prop}
+\begin{proof}
+Let $W_j$ be the positive winning operator of the repeated perfect strategy in Corollary~\ref{noise}, before mixing. Both $W_j$ and $W_j^\Gamma$ have expectation at most $v_j$ on unit product vectors. Indeed, transposing all Bob effects still gives measurements. A unit vector of Schmidt rank at most $k$ satisfies
+\[
+ P_\psi\preceq k\sum_i \lambda_i P_{a_i\otimes b_i}
+ \quad\text{if}\quad
+ \psi=\sum_i\sqrt{\lambda_i}\,a_i\otimes b_i
+\]
+in Schmidt form, by Cauchy--Schwarz. Hence every trace-one element of $\mathcal D_k$ has score at most $kv_j$. Compression back to the local supports of the game cannot increase this bound, using zero extensions of the operators. Since $v_j\le e^{-c j}$ for some $c>0$ and the larger local dimension is $D^j$ for fixed $D>1$, any $0<\eta<c/\log D$ works for large $j$.
+\end{proof}
+
+The bound here is an application for two-link states and does not optimize the exponent. The compression argument gives an entangled Choi matrix at the output. It does not show that its product zeros are unextendible. A separate companion manuscript, \emph{Unbounded entanglement-breaking index for PPT channels across dimensions}, treats arbitrarily large indices by a different induction using approximate product expectations and exact span conditions. The perfect game and zero-key statements here require no result from that manuscript.
+
+\appendix
+\section{A small arithmetic certificate}\label{cert}
+
+This appendix gives a second route to the input of Proposition~\ref{two} for $b=5$. The accompanying standard-library script \texttt{certify5.py} checks only the finite arithmetic described here. In the pencil use $h=1$, $d=(2,4,8,16,32)^{\mathsf T}$ as the diagonal of $D$, $s=d$, $B=D^2+I-\one\one^{\mathsf T}$. Write $H(t)=B+tD$ and $w(t)=t\one-d$. Form the matrix $K(t)$ with rows $w(t)^{\mathsf T} H(t)^j$, $0\le j<5$. The polynomial
+\[
+ p(t)=\det K(t)\big/\prod_{i<j}(d_j-d_i)
+\]
+is monic of degree $15$ by the row degree bounds and the Vandermonde leading coefficient. The script checks its integer coefficients by $16$ evaluations. Its signs alternate at
+\[
+ -49,-44,-38,-35,-29,-22,-19,-15,-11,-8,-2,3,6,12,24,33.
+\]
+The fifteen roots are real and simple. The reductions at $31,61,11$ are squarefree and have respective irreducible degree patterns $(15),(1,14),(2,13)$. These are checked by the gcd degrees with $t^{q^i}-t$ modulo each prime $q$. The first reduction implies irreducibility over $\mathbb Q$. The Frobenius cycle theorem gives a $14$-cycle fixing one point, hence double transitivity, and the thirteenth power of the third cycle type is a transposition. Thus the Galois group is $S_{15}$.
+
+At each root, $K(t)$ has rank four, since otherwise the determinant derivative would vanish. Its kernel line is $H(t)$-invariant by Cayley--Hamilton. Let $-a(t)$ be its eigenvalue. This gives a solution of \eqref{pencil-eq} over $\mathbb Q(t)$. To verify the interpolation property, in $\F_{31}[t]/(p)$ take
+\[
+ a_0=(0,28,4,7,5,21,20,0,9,21,16,11,0,8,20)
+\]
+in ascending coefficient order. The script checks that $y_i=(d_i^2+td_i+1+a_0)^{-1}$ exist, $\one^{\mathsf T} y=1$ and $w(t)^{\mathsf T}y=0$. Hence $K(t)y=0$ and $H(t)y=-a_0 y$. This is a valid reduction of the eigenvalue computation. In the ring $\mathbb Z[t]/(p)$ localized at the prime $(31)$ choose four rows of $K$ independent modulo 31. Adding $\one^{\mathsf T}$ gives a unit determinant since $\one^{\mathsf T}y=1$. The normalized kernel vector computed over this ring reduces to $y$, and the eigenvalue reduces accordingly.
+
+The coefficient rows of $a_0^i t^j$, ordered by $i=0,\ldots,4$ and $j=0,\ldots,4-i$, have determinant $9$ modulo 31. They therefore lift to a rational basis. Applying all fifteen embeddings gives an invertible evaluation matrix by the Vandermonde determinant. Keeping monomials of degree at most two or three gives ranks six and ten respectively. The group $S_{15}$ transports an independent subset of either size to every other subset of that size. This proves the required independence over $\C$.
+
+\paragraph{Accompanying data.}
+The integer array \texttt{state6x10.csv} is a local congruence of the unnormalized Choi matrix in monomial coordinates. Its trace is $26351799309769088016$, its rank is $45$, and its input and output partial transposes fix it. Divide by the trace to obtain a density matrix. The two files \texttt{link1.csv} and \texttt{link2.csv} are input-first Choi matrices of ranks $15$ and $20$. Their exact composition is the array above. The scripts \texttt{explicit5.py}, \texttt{kernel5.py} and \texttt{links5.py} reconstruct these arrays and test the product zeros. The arithmetic concerns the small input, not the entire iterated channel.
+
+\begin{thebibliography}{10}\small\raggedright
+\bibitem{UPB} C. H. Bennett, D. P. DiVincenzo, T. Mor, P. W. Shor, J. A. Smolin and B. M. Terhal.
+Unextendible product bases and bound entanglement.
+\emph{Phys. Rev. Lett.} 82 (1999), 5385--5388. \arxiv{quant-ph/9808030}.
+\bibitem{DBH} S. Das, S. Bäuml and K. Horodecki.
+The composition of any two PPT channels is key breaking. \arxiv{2612.02372}, 2026.
+\bibitem{OAI} OpenAI. \emph{Entanglement with zero distillable secret key in local dimension ten}.
+Research manuscript, 27 September 2026.
+\href{https://github.com/openai/math/tree/main/preprints/Entanglement-with-zero-distillable-secret-key-in-local-dimension-ten-September-27-2026}{Manuscript and verification materials}.
+\bibitem{Park} S.-J. Park. Every PPT channel has finite entanglement breaking index.
+\arxiv{2608.13551}, 2026.
+\bibitem{Raz} R. Raz. A parallel repetition theorem.
+\emph{SIAM J. Comput.} 27 (1998), 763--803.
+\href{https://doi.org/10.1137/S0097539795280895}{doi:10.1137/S0097539795280895}.
+\bibitem{Renner} M. J. Renner, E. P. Lobo, A. Konderak, R. Augusiak and A. Acín.
+All pure entangled states can lead to fully nonlocal correlations.
+\arxiv{2604.26605}, 2026.
+\bibitem{SW} P. Skrzypczyk, M. Navascués and D. Cavalcanti.
+Quantifying Einstein--Podolsky--Rosen steering.
+\emph{Phys. Rev. Lett.} 112 (2014), 180404. \arxiv{1311.4590}.
+\bibitem{TB} D. Turturean and N. Bao.
+Entanglement breaking after $2(d-1)$ PPT maps. \href{https://github.com/physical-superintelligence/oqp-batch-2026/tree/main/ppt-composition-bound}{PSI manuscript and proof artifacts}, October 2026.
+\bibitem{Tomar} T. S. Tomar.
+On the minimal dimension of range-criterion counterexamples to the PPT-square conjecture. \href{https://hexagonmath.org/2611.00387v1}{Hexagon 2611.00387v1}, 12 November 2026.
+\bibitem{VB} T. Vértesi and N. Brunner. Disproving the Peres conjecture by showing Bell nonlocality from bound entanglement.
+\emph{Nature Commun.} 5 (2014), 5297.
+\href{https://doi.org/10.1038/ncomms6297}{doi:10.1038/ncomms6297}.
+\end{thebibliography}
+\end{document}
+

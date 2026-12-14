@@ -1,0 +1,151 @@
+\documentclass[11pt]{article}
+\newcommand{\shorttitle}{Flat bilinear maps and commuting completions}
+\input{notes-style}
+\hypersetup{pdftitle={A codimension criterion for separability of flat bilinear forms}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\codim}{codim}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Ga}{\Gamma}
+\begin{document}
+\opening{REAL ALGEBRA AND QUANTUM INFORMATION}{A codimension criterion for separability\\of flat bilinear forms}
+
+\noindent\textbf{Abstract.}
+A positive semidefinite real matrix on a tensor product, invariant under partial transpose, is the Gram matrix of a flat bilinear form. We prove that it is a sum of exactly its rank many real product projectors if a natural rank-drop locus has complex codimension at least three. This gives an obstruction to low-rank entangled states in the range of the minimum-rank conjecture of Leinaas, Myrheim and Sollid. The proof interprets a Jacobi identity as a linear equation in exterior powers. Restriction to projective planes gives a constant symmetric completion, and a second Jacobi identity kills its residual commutators. A corollary forces large algebraic families of low-Schmidt-rank directions in the range of any exception.
+
+\section{The statement}
+
+Let $A,B,E$ be Euclidean spaces of dimensions $a,b,r$, respectively, and let $C:A\times B\to E$ be a bilinear map whose values span $E$. Suppose that
+\begin{equation}\label{flat}
+ \langle C(u,y),C(v,z)\rangle=\langle C(u,z),C(v,y)\rangle
+ \quad(u,v\in A,\ y,z\in B).
+\end{equation}
+This is the Euclidean flatness condition for a bilinear form \cite{flat}. In the tensor product basis the Gram matrix $\rho=C^{\mathsf T} C$ has rank $r$, is positive semidefinite and is fixed by either partial transpose. Conversely these are exactly the real Gram matrices with \eqref{flat}. We assume full local ranks, meaning $C(u,B)=0$ forces $u=0$, and $C(A,y)=0$ forces $y=0$. We write $C(U,V)$ for the linear span of the indicated values when both arguments are spaces.
+
+A generic $u_0\in A$ gives an injective $C(u_0,\cdot)$. Indeed take $u_0$ at which its rank is maximal. For any $v$, a vector $y$ of its kernel has a differentiable continuation $y(t)$ in the kernels at $u_0+tv$ by constant rank, or by solving a fixed nonvanishing minor. Differentiation gives $C(v,y)\in C(u_0,B)$, whereas \eqref{flat} gives $C(v,y)\perp C(u_0,B)$. Thus $C(v,y)=0$ for all $v$, as needed. The analogous statement holds on the other side, in particular $r\ge\max(a,b)$.
+
+For such a $u_0$ define the following complex projective locus, using the complexification of $C$:
+\begin{equation}\label{bad}
+ Z_{u_0}=\{[y]\in\PP(B_\C): C(u_0,B_\C)+C(A_\C,y)\ne E_\C\}.
+\end{equation}
+An empty locus has infinite codimension. Call a matrix real separable if it is a sum of real rank-one product projectors, allowing unnormalized vectors.
+
+\begin{thm}\label{main}
+Suppose $a,b\ge3$. If $\codim Z_{u_0}\ge3$ for even one such real $u_0$, then $\rho$ is real separable. In fact it is a sum of exactly $r$ nonzero real rank-one product projectors.
+\end{thm}
+
+The most relevant dimensions have $r\le a+b-3$. The conjecture in \cite[Conjecture 2(ii)]{CD} excludes extreme entangled PPT states of these ranks for full local dimensions $a,b$. Our result concerns the real partial-transpose-invariant class under an additional geometric condition. It is not an exclusion for the whole PPT cone.
+
+Choose coordinates so $C(u_0,y)=(y,0)$ in $E=\R^b\oplus\R^s$, $s=r-b$, by an invertible change on $B$ and an orthogonal change on $E$. Complete $u_0$ to a basis $u_0,u_1,\ldots,u_p$ of $A$, where $p=a-1$, and write
+\[
+ C(u_i,y)=(M_i y,N_i y),\qquad 1\le i\le p .
+\]
+Here $M_i$ is $b\times b$ and $N_i$ is $s\times b$. Flatness says precisely
+\begin{equation}\label{comm}
+ M_i=M_i^{\mathsf T},\qquad
+ [M_i,M_j]+N_i^{\mathsf T}N_j-N_j^{\mathsf T}N_i=0 .
+\end{equation}
+The locus \eqref{bad} is where the $s\times p$ matrix
+$N(y)=[N_1y\ \cdots\ N_py]$ fails to have row rank $s$.
+
+\section{Two linear identities on a projective plane}
+
+Use a complex vector space $P$ of dimension $p$. Suppose $n^1(y),\ldots,n^s(y)\in P^*$ are linear forms in a variable $y\in B_\C$, valued in the indicated covector space. Greek superscripts label covectors and are not powers.
+
+\begin{lem}\label{lift}
+Suppose the locus where the $n^\alpha(y)$ are dependent has codimension at least three in $\PP(B_\C)$, with $b\ge3$. Let $T^\alpha(y)\in\bigwedge^2 P^*$ be homogeneous of common degree $d=0$ or $1$ in $y$, and suppose
+\begin{equation}\label{kos}
+ \sum_\alpha n^\alpha(y)\wedge T^\alpha(y)=0.
+\end{equation}
+For $d=0$ all $T^\alpha$ vanish. For $d=1$ there are unique constant covectors $D_{\alpha\beta}=D_{\beta\alpha}\in P^*$ with
+\begin{equation}\label{liftformula}
+ T^\alpha(y)=\sum_\beta n^\beta(y)\wedge D_{\alpha\beta}.
+\end{equation}
+\end{lem}
+\begin{proof}
+At a point of full rank choose the $n^\alpha$ as the first covectors of a basis. Equation \eqref{kos} eliminates all components of $T^\alpha$ using two complementary covectors. For components using one complementary covector it says exactly that their coefficient matrix on the first $s$ indices is symmetric. For components using only the first $s$ covectors the map
+\[
+ (D_{\alpha\beta})_{\rm sym}\longmapsto
+           \big(\textstyle\sum_\beta n^\beta\wedge D_{\alpha\beta}\big)_\alpha
+\]
+has kernel $D_{\alpha\beta}=\sum_\gamma h_{\alpha\beta\gamma}n^\gamma$, where $h$ is a completely symmetric three-index array. Indeed vanishing of the wedge first forces all complementary coefficients to vanish and then symmetry in the last two indices. In the first $s$ covectors its image lies in the kernel of \eqref{kos} and fills it by dimension:
+\[
+ s\binom{s+1}{2}-\binom{s+2}{3}
+    =s\binom{s}{2}-\binom{s}{3}.
+\]
+The final wedge map is onto the three-forms in those covectors. This proves solvability and describes all ambiguities wherever the covectors are independent. All local choices are regular on a chart of nonzero minor, by making that basis change there.
+
+Take a projective plane avoiding the rank-drop set, possible by the dimension hypothesis. On this plane local solutions $D$ have homogeneous degree $d-1$. On overlaps their differences are uniquely represented by symmetric arrays $h$ of degree $d-2$ as above. These arrays satisfy the additive cocycle identity because the representation is injective. They can be removed by changes on the individual charts, since
+\[
+ H^1(\PP^2,\cO(d-2))=0 .
+\]
+Thus the local $D$ glue to global sections of $\cO(d-1)$. These are constants when $d=1$, and zero for $d=0$. The glued result is unique, since any difference would give a global section of $\cO(d-2)$, which is zero.
+
+For clarity, the cohomology fact here is the elementary projective-space calculation \cite{coh}. On each standard affine chart we may first find a regular solution, since the nonvanishing minors cover the chart. Clear denominators of the minor-wise solutions with sufficiently high powers of the minors, then take a polynomial combination of those powers equal to one by the weak Nullstellensatz. On the three pairwise intersections expand a cocycle in homogeneous Laurent monomials of degree $d-2$. A negative exponent is allowed only at an inverted coordinate. A monomial with two negative exponents can appear on only one pairwise intersection, so the cocycle equation on the triple intersection makes its coefficient zero. A monomial with one negative exponent can appear on only the two pairs through that index, with matching coefficients up to signs. It is the coboundary of a term on that single chart. There are no monomials without negative exponents in these degrees. This gives the claimed gluing directly.
+
+Fix a projective line in one good plane. On that line any two constant solutions agree, since an ambiguity would be a global section of $\cO(-1)$ on the line. For $d=1$ every other good plane through that line therefore yields the same constants. For $d=0$ each such plane already gives vanishing. The join of the line with the rank-drop locus has dimension at most $1+(b-4)+1=b-2$ when the locus is nonempty. Any point outside the join and the line spans a good plane with it. Thus the conclusions hold on a dense open set and then everywhere by polynomiality.
+\end{proof}
+
+\section{Completing the commutators}
+
+If $s=0$, \eqref{comm} already gives commuting real symmetric matrices. Otherwise let $n_i^\alpha(y)=(N_i y)_\alpha$ in the basis of $P=\C^p$, and put
+\[
+ B_{ij}^\alpha(y)=\big((N_iM_j-N_jM_i)y\big)_\alpha .
+\]
+These are the coordinates of two-forms $B^\alpha(y)$. Apply the Jacobi identity to $M_i,M_j,M_k$ and evaluate on $y$ by $y^{\mathsf T}(\cdot)y$. Substituting \eqref{comm} and using symmetry of each $M_i$ gives
+\begin{equation}\label{first}
+ \sum_\alpha n^\alpha(y)\wedge B^\alpha(y)=0 .
+\end{equation}
+Indeed the three terms after removal of their common factor two are the cyclic sum of
+$\langle N_k y,(N_i M_j-N_jM_i)y\rangle$ with the bilinear extension of the real inner product.
+
+Apply Lemma~\ref{lift} in degree one and put $(D_i)_{\alpha\beta}=(D_{\alpha\beta})_i$. The matrices $D_i$ are symmetric, and real by uniqueness and conjugation. Formula \eqref{liftformula} gives
+\[
+ N_iM_j-N_jM_i=D_jN_i-D_iN_j.
+\]
+Consequently the real symmetric matrices
+\[
+ H_i=\begin{pmatrix}M_i&N_i^{\mathsf T}\\N_i&D_i\end{pmatrix}
+\]
+have commutators supported in their bottom right blocks. Denote those skew-symmetric blocks by $Z_{ij}$. The lower left block of the Jacobi identity for the $H_i$ gives
+\[
+ Z_{ij}N_k+Z_{jk}N_i+Z_{ki}N_j=0 .
+\]
+For each fixed row $\alpha$ of $Z$, take $T^\beta_{ij}=(Z_{ij})_{\alpha\beta}$. This is \eqref{kos} in degree zero. Lemma~\ref{lift} makes all $Z_{ij}$ zero.
+
+Take a simultaneous real orthonormal eigenbasis $w_1,\ldots,w_r$ of the $H_i$ and write $\lambda_{il}$ for the eigenvalue of $H_i$ on $w_l$. With $x=\sum_{i=0}^p x_i u_i$ the $l$th Gram row in this basis is
+\[
+ \langle w_l,C(x,y)\rangle
+   =\left(x_0+\sum_{i=1}^p\lambda_{il}x_i\right)
+                      \langle w_l,(y,0)\rangle .
+\]
+Every row is a product functional. None vanishes identically, since the values of $C$ span $E$. Summing their squares and reversing the local changes proves Theorem~\ref{main}. \hfill$\square$
+
+\section{A constraint on low-rank directions}
+
+Complexify the range of $\rho$, identifying its vectors with $a\times b$ matrices. Its projectivization is naturally $\PP(E_\C^*)$, with the direction $[w]$ corresponding to the matrix $C_w$ of $(x,y)\mapsto w(C(x,y))$. Write $\mathcal R_h$ for the locally closed rank-exactly-$h$ stratum in this projective space. The matrix rank of a bipartite vector is its Schmidt rank.
+
+\begin{cor}\label{lowrank}
+If $\rho$ in Theorem~\ref{main} is not real separable, there is some $h\ge1$ and an irreducible family in $\mathcal R_h$ of complex dimension at least $\max(h,2h-2)$ whose left kernels sweep out a dense subset of $\PP(A_\C)$. If $r\le a+b-3$, then necessarily $h\le\lfloor(a+b-2)/2\rfloor$. Interchanging the parties gives the analogous conclusion for right kernels, possibly with a different family.
+\end{cor}
+\begin{proof}
+At every regular real $x$ the rank-drop set \eqref{bad} has dimension at least $b-3$, by Theorem~\ref{main}. The incidence of triples $([w],[x],[y])$ satisfying $x^{\mathsf T}C_w=0$ and $C_w y=0$ therefore has a component dominant over $[x]$ of dimension at least $(a-1)+(b-3)$. Indeed the regular real points are Zariski dense and upper semicontinuity of projective fiber dimension gives this bound at general complex $x$. Stratify by rank and take the dense stratum in such a component. Over any rank-$h$ matrix the fibers for $[x]$ and $[y]$ have dimensions $a-h-1,b-h-1$. Thus the matrix family has dimension at least $2h-2$. Dominance over $[x]$ also requires dimension at least $h$. Finally $2h-2\le r-1\le a+b-4$ gives the stated upper limit.
+\end{proof}
+
+\begin{cor}
+For a non-real-separable matrix under the same hypotheses, if $r\le a+b-3$ and the product directions in its complex range form a finite set, then its range contains a positive-dimensional family of Schmidt-rank-$h$ vectors for some $h\ge2$, of projective dimension at least $2h-2$ with the dominance property above.
+\end{cor}
+
+\paragraph{What remains.}
+The hypothesis on the rank-drop set is essential to the gluing argument. When a codimension-two component is present, there need not be a projective plane missing it. The result gives no separability conclusion in that case. The argument does not assume that a general complex PPT operator can be put in the real flat form. This is an AI-generated research manuscript awaiting independent mathematical review.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{flat} M. Dajczer and M. I. Jimenez. Genuine infinitesimal bendings of submanifolds. Section 2 of \arxiv{1904.10409}.
+\bibitem{CD} L. Chen and D. Ž. Đoković. Properties and construction of extreme bipartite states having positive partial transpose. \arxiv{1203.1364}. See also \href{https://doi.org/10.1007/s00220-013-1770-6}{the published article}.
+\bibitem{coh} The Stacks Project. Cohomology of projective space. \href{https://stacks.math.columbia.edu/tag/01XS}{Section 30.8}.
+\end{thebibliography}
+\end{document}

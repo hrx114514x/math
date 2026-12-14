@@ -1,0 +1,20 @@
+\section{A dimension bound at general excess}\label{generalexcess}
+
+\begin{thm}
+For $d\ge2$, a full-local-rank extreme PPT state of dimensions $(a,n)$ and rank $n+d$ satisfies $a\le3d-2$.
+\end{thm}
+\begin{proof}
+For a first subspace $U$ write $m=\dim U$, $q$ for the second local dimension of its compression, and $s=\dim C(U,B)-q$. Under further first compression $s$ cannot increase. Indeed, if the second dimension drops by $j$, take a $j$-dimensional space of lost second directions in the old second support. Its Gram image on the old first side is orthogonal to the new Gram image by product-zero orthogonality, and has dimension at least $j$ by the local-rank bound.
+
+We need two consequences of the preceding arguments. Decompose the compression by second-side direct sums into pure products and irreducible positive-excess cores of actual dimensions $(t_i,q_i)$ and ranks $q_i+s_i$, $\sum_i s_i=s$.
+\begin{enumerate}
+\item The number of parallel classes of pure summands whose first functionals lie outside the sum of the core first supports is at most $d-s$. The mixed equations isolate each such class as in Section~\ref{twocore}, and a normal block for all added inputs would split a product. For a general added input the negative-index budget after shifting by the old second kernel is $d-s$ as in Lemma~\ref{compressed-three}. These statements also apply when there is no core. Thus $m\le d-s+\sum_i t_i$.
+\item When $s\le1$ we have $m\le d$. For $s=0$ use the first assertion. For $s=1$ suppose $m>d$. The separable core case with first rank at least three has at least $m$ classes and the hyperplane restriction can lose at most one negative direction; the budget is $d-1$. A product-free three-dimensional core splits by Proposition~\ref{four-core} applied on each added input. For a two-dimensional core there are at least $m-2\ge d-1$ external groups. They must number exactly $d-1$, exhausting the negative index. As in Lemma~\ref{compressed-three}, the inner difference $K$ is zero. The residual on a negative $(d-1)$-plane is injective, hence onto its $(d-1)$-dimensional target. Its inner restriction therefore vanishes by cancellation. The same regularity off codimension two gives a common change of representatives and a splitting. These arguments need no modification for $d=2$.
+\end{enumerate}
+Suppose $a\ge3d-1$. Start with $U=A$ and maintain $m\ge d-1+2s$. At any stage $s\ge2$ some core has $t_i\ge s_i+2$. Otherwise the first bound gives $m\le d-s+\sum_i(s_i+1)\le d+s<d-1+2s$.
+
+If that core has a product in its range, restrict to the kernel of its first functional, at cost one first dimension. Its rank drops by at least one without loss of second support because a rank-one slice contradicts second-side irreducibility. Otherwise take a largest first zero fiber in that core. It exists by the projective dimension bound; by \cite[Theorem 36(i)]{CD} in the strictly subcritical case, or by existence in the critical case, its codimension $p$ satisfies $2\le p\le s_i+1$. Compress $U$ to the inverse image of that fiber, losing $p$ dimensions. The same estimate as \eqref{maxrectbound} inside the core reduces its excess by at least $p-1$. Other summands cannot increase their excess. Thus the stated invariant persists until we first reach $s'\le1$.
+
+If $s'=1$ then $m'\ge d+1$, a contradiction. If $s'=0$ the last step had cost at most $s+1$, giving $m'\ge d+s-2$. As $m'\le d$, only $s=2,p=3,m=d+3$ is possible. This requires a single product-free core of excess two. Its first rank is at least $m-(d-2)=5$ by the first bound. But the product-free case with minimum second-input slice rank three was excluded at the end of the proof of Theorem~\ref{excess-three-main}, without assuming extremality of that core. This is the final contradiction.
+\end{proof}
+

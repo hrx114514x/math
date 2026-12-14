@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\newcommand{\shorttitle}{A dimension bound for extreme PPT matrices}
+\input{notes-style}
+\hypersetup{pdftitle={A dimension bound for the minimum rank of extreme PPT matrices}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\spn}{span}
+\begin{document}
+\opening{QUANTUM INFORMATION AND GEOMETRY}{A dimension bound for the minimum rank\\of extreme PPT matrices}
+
+\noindent\textbf{Abstract.}
+For a nonproduct extreme positive-partial-transpose matrix of actual local ranks $a,n$ and rank $n+d$, we propose the bound $a\le3d-2$ for $d\ge2$. In particular the lower bound grows with the smaller local dimension as well as the larger one. A first-side compression reduces the surplus of global rank over second local rank by at least one while losing at most twice that decrease in first dimension. At small surplus the one-sided rigidity and normal-block methods of a companion paper give a sharper bound. For arbitrary PPT edge states we give the sharp bound $a\le3d$ and classify its equality cases. The inequality alone does not need the three-dimensional rigidity theorem.
+
+\section{Statements}
+
+All matrices are complex. Write $\rho=C^*C$ for a positive matrix on $A\otimes B$ using a surjective linearization $C:A\otimes B\to E$, and use $C$ also for the bilinear map. Assume full local ranks $a=\dim A$, $n=\dim B$. The PPT condition means that the partial transpose $\rho^{\Gamma_A}$ is positive. We write $C'$ for its Gram map on $\bar A\otimes B$. The basic identities are
+\begin{equation}\label{pair}
+ \langle C'(\bar x,y),C'(\bar z,w)\rangle
+   =\langle C(z,y),C(x,w)\rangle,\qquad
+ C(x,y)=0\ \Longrightarrow\ C(x,B)\perp C(A,y).
+\end{equation}
+Use the analogous orthogonality on the primed side. Extremality refers to the PPT cone, or equivalently to normalized states after dividing by the trace.
+
+\begin{thm}\label{main}
+Suppose $\rho$ is extreme and has rank $n+d>1$.
+\begin{enumerate}
+\item For all $d\ge1$ one has $a\le3d$.
+\item Using the one-sided rigidity result of \cite{low}, for all $d\ge2$ one has $a\le3d-2$.
+\end{enumerate}
+\end{thm}
+The local-rank bounds and separability at equality in \cite[Theorem 9 and Proposition 10]{CD} exclude $d\le0$ here. Interchanging the local spaces is permitted throughout. In particular for $6\le a\le n$ the exclusion of $d=1,2$ in \cite{CD,low} gives
+\[
+ \rank\rho\ \ge\ n+\left\lceil\frac{a+2}{3}\right\rceil .
+\]
+The conjectural bound in \cite[Conjecture 2(ii)]{CD} is $n+a-2$. The same conclusions apply to the partial transpose, since it takes extreme rays to extreme rays and preserves local ranks.
+
+\section{A descent for compressions}
+
+For a first-side subspace $U\subseteq A$ let
+\[
+ V(U)=\{y:C(U,y)=0\},\qquad q(U)=n-\dim V(U),\qquad
+ s(U)=\dim C(U,B)-q(U).
+\]
+Here images of pairs of spaces denote linear spans. Thus $q(U)$ is the actual second local rank of the compression, and $s(U)\ge0$ by the PPT local-rank bound. The first local rank is $\dim U$. We allow the zero space and put $s(0)=0$.
+
+\begin{lem}\label{mono}
+If $U'\subseteq U$, then $s(U')\le s(U)$.
+\end{lem}
+\begin{proof}
+Take a complement $Z$ of $V(U)$ in $V(U')$. The image $C(U,Z)$ is orthogonal to $C(U',B)$ by \eqref{pair}. The compression on $U\otimes Z$ has full second support by construction, so its rank is at least $\dim Z=q(U)-q(U')$. Both images are in $C(U,B)$, proving the assertion.
+\end{proof}
+
+Split a nonzero compression into a direct sum along the second space, after an invertible change of its coordinates, until each summand is second-side irreducible. Discard the unused second directions. Ranks and second local ranks add. In particular $s(U)$ is the sum of the individual nonnegative surpluses. A summand of zero surplus is a direct sum of pure products with independent second factors by \cite[Proposition 10]{CD}. We call each remaining positive-surplus summand a core. A core of actual local ranks $t,b$ has rank $b+e$ for some $e\ge1$ and $t\ge2$. It has no rank-one slice obtained by fixing a second input, since \cite[Proposition 38]{CD} would split off a pure second-side summand. The effective first input of each core is a quotient of $U$ by its unused directions. Lemma~\ref{mono} applies separately to every summand under further restriction, including when its first dimension drops to zero.
+
+\begin{lem}\label{step}
+When $s=s(U)>0$ there is $U'\subset U$ of codimension $p\ge1$ such that $s'=s(U')<s$ and
+\begin{equation}\label{decrease}
+ p\le (s-s')+1\le 2(s-s').
+\end{equation}
+\end{lem}
+\begin{proof}
+Pick one core $(t,b,e)$. If $t\le e+2$, restrict its effective first input to a line and take the inverse image in $U$. A one-dimensional first input has zero surplus, so $p=t-1\le e+1$, as desired.
+
+If $t\ge e+3$, take a largest first zero fiber in the core over a nonzero second vector. Such a zero exists by the projective dimension theorem since $b+e<t+b-2$. Denote this first space by $L$, its codimension by $p$, and its entire common second kernel by $V_0$ of dimension $v$. The absence of rank-one slices gives $p\ge2$. The bilinear map on the first quotient by $L$ and on $V_0$ has no product zero, by maximality. Its image has dimension at least $p+v-1$ by the projective dimension theorem. It is orthogonal to the image of the compression to $L$, by \eqref{pair}. The latter compression therefore has surplus at most
+\[
+ b+e-(p+v-1)-(b-v)= e+1-p .
+\]
+Taking the inverse image of $L$ in $U$ costs $p$ dimensions and decreases this core's surplus by at least $p-1$. All other surpluses are nonincreasing.
+\end{proof}
+
+\section{The number of external classes}\label{classes}
+
+Fix $U$ with $m=\dim U$, $s=s(U)$, $V=V(U)$ and $q=n-\dim V$. Let $t$ be the dimension of the span in $U^*$ of the first functionals of all the cores. Pure product summands with first functional outside this span are external. Group them by proportionality, giving $g$ classes. We claim
+\begin{equation}\label{count}
+ m-t\le g\le d-s .
+\end{equation}
+The first inequality follows by full first support. We include the argument for the second, which uses the extremality of the \emph{original} matrix.
+
+For a complement $H$ of $U$ and $h\in H$, project $C(h,\cdot)$ and $C'(\bar h,\cdot)$ to the two old Gram spaces from $U$, obtaining $D_h,D'_h$. They vanish on $V$ by \eqref{pair}. The external groups are separate blocks in each projected map. To see this, use a second coordinate basis in which the old map on an external group $G$ is $\lambda_G(u)b_G$ and its primed map is $\overline{\lambda_G(u)}b_G$. Against a distinct class, choose an old input killing one functional but not the other in the crossed Gram equation \eqref{pair}. This makes the off-block projections vanish. Against the inner part use an input killing all the core functionals but not $\lambda_G$. This first kills the projections of inner columns to the external space. Returning to arbitrary old inputs kills the reverse projections since the old inner columns span their Gram spaces. On $G$ the mixed equation gives square matrices $M_G(h)$ and $M_G(h)^*$ for the unprimed and primed projections.
+
+For general $h$ the map $C(h,\cdot)$ is injective on $V$. Indeed the restrictions to $V$ do not depend on adding an element of $U$ to $h$. On the full system a general slice is injective by the following elementary argument. At a point of maximum slice rank, every vector in its kernel continues locally in the kernels by solving a fixed nonzero minor. Differentiation puts its entire first-side image inside the slice image, contradicting \eqref{pair} unless it is an unused second direction. For $U=A$ we have $V=0$ and no residual.
+
+The unprimed residual outside the old Gram space takes values in dimension $\dim V+d-s$. Shift representatives of $B/V$ by $V$ so that this residual is orthogonal to $C(h,V)$. Its remaining rank is at most $d-s$. The diagonal Gram identity at $h$ now shows that
+$D_h^* D_h-(D'_h)^*D'_h$ on the quotient has negative index at most $d-s$, since the primed residual Gram is positive. Each nonnormal external block contributes a negative eigenvalue through its nonzero trace-zero commutator. A block normal for all $h$ is impossible. Polarization would give $[M_G(h)^*,M_G(k)]=0$ for all $h,k$, so the family would be simultaneously unitarily diagonalizable. One Gram row on this block, on the entire input, is then a product functional with its first partial conjugate a row on the primed side. Subtracting its two matching projectors contradicts extremality. Normality is a real algebraic condition, so we may take $h$ general with every external block nonnormal. This proves \eqref{count}.
+
+\paragraph{First consequence.}
+Start with $A$ and repeat Lemma~\ref{step} to surplus zero. The dimension lost is at most $2d$. At the end $t=0$ and \eqref{count} gives dimension at most $d$. This proves $a\le3d$.
+
+\section{Sharper stopping bounds}
+
+We now use the rigidity paper \cite{low}. For $d=2$ the bound $a\le4$ is precisely the rank exclusion of \cite{low}. Fix $d\ge3$. We show that
+\begin{equation}\label{stop}
+ s(U)\le1\ \Longrightarrow\ \dim U\le d,\qquad
+ s(U)=2\ \Longrightarrow\ \dim U\le d+2.
+\end{equation}
+
+\paragraph{Surplus one.}
+Suppose $m\ge d+1$. The zero case is already excluded. The unique core at surplus one has first rank at most three by \cite[Theorem 43]{CD} and the local-rank bounds. If it has first rank three and product-free range, the rigidity argument of \cite{low} removes this core as a PPT summand, using the old mixed Gram equations against the other pure summands. This argument imposes no upper bound on $d$. If the core has first rank three and a product in its range, it has a pure-product expansion of length equal to rank by \cite[Proposition 39]{CD}, or by separability at the larger local rank. The normal-block argument of \cite{low} then applies on a single hyperplane of the product coordinates. It gives at least $m$ classes and loses at most one negative direction in passing to that hyperplane. There are only $d-1$ unprimed residual dimensions after the shift, so $m-1\le d-1$, a contradiction.
+
+For a first-rank-two core we detail why the last case of the same proof scales with $d$. There are at least $m-2\ge d-1$ external classes. By \eqref{count} equality holds and all $d-1$ negative directions are used by their commutators. The inner projected Gram difference is therefore positive. It is zero by the inner rank comparison in \cite{low}, in the subsection on a two-dimensional first support: that comparison depends only on the inner support and a single added row. On a negative $(d-1)$-space of the external part the unprimed residual must be injective and thus onto the remaining $(d-1)$-dimensional target. It follows that the shifted inner residual is zero. Otherwise add an external vector to cancel a nonzero inner residual, contradicting positivity of the corrected difference.
+
+These shifts can be made simultaneously. On the fixed inner space the residual equation is $N_h b\in N_h V$, where $N_h=C(h,\cdot)-D_h$. The exceptional set where $N_h$ loses injectivity on $V$ has codimension at least two in $H$. Indeed the first kernels at nonzero second vectors in $V$ take only finitely many values by the finite rectangular product-zero description of \cite{low}. They contain $U$ and have codimension at least two by the rank-one slice obstruction. Thus the unique solution $v_b(h)\in V$ to $N_h v_b(h)=N_h b$ has rational coordinates homogeneous of degree zero regular outside codimension at least two. It is constant since a nonconstant reduced homogeneous fraction of degree zero has a pole on a hypersurface. Replacing $b$ by $b-v_b$ on the inner second inputs splits off the inner PPT summand in the original system. This finishes the first assertion of \eqref{stop}.
+
+\paragraph{Surplus two.}
+Suppose $m\ge d+3$. No core can have a product in its range: compressing away its first factor drops the rank by at least one without losing second support of that core, by the absence of rank-one slices. The other summands are covered by Lemma~\ref{mono}. This would give surplus at most one with dimension at least $d+2$. If there are two cores of surplus one, restrict the effective first input of one to a line, losing at most two dimensions, again impossible by the first assertion of \eqref{stop}.
+
+There is therefore a single product-free core with first rank $t$, second rank $b$ and rank $b+2$. By \eqref{count} we have $t\ge m-(d-2)\ge5$. Take a largest first zero fiber of this core. Its codimension is two or three by the proof of Lemma~\ref{step}. Codimension two reduces the surplus by at least one at cost two, impossible as before. In codimension three the compression to any largest fiber has surplus zero. Its first dimension is $t-3\ge2$. Apply the normal-block calculation inside this core. There can be at most two classes since the residual after shifting has dimension two. A class normal in every added direction gives a product row of the core, excluded by hypothesis. Hence $t-3=2$ and there are two classes at every largest fiber. The final spanning argument of \cite{low}, in the subsection on the last two-dimensional old space, then gives a product row of the core as well. In that argument the only use of extremality before the final splitting is to exclude a product Gram row, and the projection giving the splitting itself supplies such a row. This proves the second part of \eqref{stop}.
+
+\paragraph{Conclusion.}
+Induct on $s=s(U)$ to show $\dim U\le d+2s-2$ for $s\ge2$. The case $s=2$ is \eqref{stop}. For $s\ge3$ use Lemma~\ref{step}. If the next surplus $s'$ is at least two, use induction and the bound $p\le2(s-s')$. Otherwise $\dim U'\le d$ and $p\le s+1\le2s-2$. Taking $U=A$ gives $a\le3d-2$, proving Theorem~\ref{main}. \hfill$\square$
+
+\input{rank-equality}
+
+\section{Scope}
+The first bound uses only the elementary compression argument, normal blocks, and classical low-rank PPT facts. The improvement by two in the dimension bound uses the companion manuscript. Neither argument settles the full minimum-rank conjecture. This is an AI-generated mathematical research draft awaiting independent review.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{CD} L. Chen and D. Ž. Đoković.
+Properties and construction of extreme bipartite states having positive partial transpose.
+\arxiv{1203.1364}. \href{https://doi.org/10.1007/s00220-013-1770-6}{Published article}.
+\bibitem{low}\emph{Low ranks of extreme PPT states and one-sided rigidity}. Companion draft, supplied as \texttt{three-by-n.pdf}.
+\bibitem{tiles} C. H. Bennett et al. Unextendible product bases and bound entanglement. \arxiv{quant-ph/9808030}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,67 @@
+\section{Two active lines with a common label}\label{crossing}
+
+Keep the coordinates of Section~\ref{singleline}. Suppose the only active lines have label sets $I_1,I_2$ meeting in the label $0$, and let $K=I_1\cup I_2$. Assume
+\begin{equation}\label{twotight}
+ \dim(U_{I_i}\cap W_{I_i})=2\quad(i=1,2).
+\end{equation}
+We use the basic notation $E_J=\C^J$ for a coordinate subspace. No orthogonality of these spaces is assumed.
+
+\begin{thm}\label{two}
+Under \eqref{twotight}, if all labels lie in $K$, or if no character off $K$ belongs to the linear span of the characters on $K$, the matrix $\rho$ is not extreme.
+\end{thm}
+
+\begin{proof}
+We start with the input coordinates.
+The joint character values project onto a three-dimensional space on $K$, since the two distinct lines meet. On each line they span the two-dimensional space of affine functions of its line coordinate. By \eqref{twotight},
+\[
+ \dim U_K+\dim W_K\le
+ \sum_{i=1}^2(\dim U_{I_i}+\dim W_{I_i})-2=|K|+3 .
+\]
+The two subtracted dimensions express consistency at coordinate zero in each input. Conversely $U_K+W_K=E_K$ and their intersection contains the three character directions. Thus equality holds. Each input space on $K$ consists of \emph{all} pairs of its line projections agreeing on the common coordinate.
+
+Every output off $K$ is an ordinary product. Each output inside $K$ is a bilinear function of just the two restricted inputs there. If there are external labels, the argument for Proposition~\ref{lineprop} applies to this entire block. Indeed the dimension of the projected intersection and the projected character rank now both equal three. In particular \eqref{outside} holds with $O=K^c$ and the intersection on $O$ has nonzero evaluation at every external point by the span assumption. The same one- and two-label separations prove the block PPT and split off all the external products. We need therefore consider just $K$.
+
+\paragraph{Two local bilinear maps.}
+In each $\Theta_i$ of Section~\ref{singleline}, group the entries not involving $i$ by their lines. Complete each such skew block by the entries involving $i$ which make the constant vector lie in the radical. The sum is the original form by uniqueness. The affine line coordinate is also in the radical, by \eqref{zero} with $c_j=2$. At the common label this procedure splits its correction into the two line corrections. Each individual correction is isotropic on the two corresponding projected input spaces. To check this at the common label, lift two inputs on one line and extend each by its constant shared value on the other line. That line contributes zero since constants are in the radical. Now use isotropy of the full form.
+
+We obtain maps $F_i:U_{I_i}\times W_{I_i}\to E_{I_i}$ by adding the corresponding corrections to the ordinary products within each line. For affine character values $s$ on the line,
+\begin{equation}\label{diag}
+ F_i(s,v)=s\cdot v,\qquad F_i(u,s)=u\cdot s ,
+\end{equation}
+where the dots are coordinatewise multiplication. In particular every $F_i$ spans its entire target by taking $s=\mathbf 1$. The complete map is
+\[
+ C(u,v)=F_1(u_{I_1},v_{I_1})+F_2(u_{I_2},v_{I_2})-u_0v_0 e_0 ,
+\]
+using the slice coordinates as inputs. Each $F_i$ has a regular pair at $(\mathbf1,\mathbf1)$, its kernel directions there are the identical affine values on both sides, and the corresponding operators $R_s$ are diagonal by \eqref{diag}. In particular they include one with simple spectrum. These assertions use only the bilinear map, independently of whether its Gram matrix is PPT.
+
+Write $P$ for the product projector corresponding to the linear functional $p(u,v)=u_0v_0$, choosing a basis on each input containing this coordinate as the first coordinate. We also use $P$ for its version on either line. We record two facts about these maps.
+
+\begin{enumerate}
+\item The values $F_i(u,v)$ for $u_0=0$ span $E_{I_i}$ if the common output has a nonzero correction on this line. If its correction is zero, these values span $E_{I_i\setminus\{0\}}$. The same holds with $v_0=0$.
+
+Indeed any functional $z$ killing these values gives $zF_i(u,v)=u_0\,b(v)$. At $u=\mathbf1$ this gives $b=z|_{W_{I_i}}$. On $U_{I_i}$ it gives $z(u)=u_0 b(\mathbf1)$ by taking $v=\mathbf1$. For any affine $s$ on the line, \eqref{diag} gives $z(s\cdot v)=s_0 z(v)$ and $z(s\cdot u)=s_0 z(u)$, since $b(s)=z(s)=s_0 b(\mathbf1)$. The input spaces span $E_{I_i}$. Taking $s$ with distinct entries forces $z$ to be supported at $0$. This works precisely when that output has no correction.
+
+\item If $F_i$ has nonzero common correction and has a PPT Gram matrix in any positive definite target metric, its partial transpose cannot contain the common product in its range. By Theorem~\ref{cyclic} this would put $p$ in the row span of $F_i$, excluded by the first fact. The cyclic proof works without injective slices in other coordinates since regularity and the diagonal action at the specified pair suffice.
+
+If the common correction is zero and the common coordinate is removed by a linear quotient whose kernel has nonzero zeroth coordinate, the resulting map $G_i$ cannot satisfy $|p|\le c\|G_i\|$ on product inputs for any constant $c$. Here the inequality means pointwise evaluation. At $(\mathbf1,\mathbf1)$ the derivative of $F_i$ is onto. The derivative of $p$ is the zeroth coordinate of that derivative and therefore does not factor through the derivative of the quotient, contrary to Lemma~\ref{boundedder}.
+\end{enumerate}
+
+\paragraph{Orthogonality at the shared label.}
+Take a first input supported on $I_1\setminus\{0\}$ and a second input supported on $I_2\setminus\{0\}$. Their product is zero. The PPT product-zero identity therefore makes the two output spans of the first fact orthogonal. In particular at most one of the two common corrections can be nonzero.
+
+We use the following elementary observation. For two Hermitian forms $Z_i$ supported on the two rectangles of local coordinate spaces meeting at just the common product line, $Z_1+Z_2\succeq0$ implies
+\[
+ Z_1+tP\succeq0,\qquad Z_2-tP\succeq0
+\]
+for some real $t$. The private diagonal blocks must be positive. Their couplings to the common line belong to their respective ranges. Subtract the two Schur complement costs from the scalar diagonal at the common line, using the inverses on the ranges. The remainder is nonnegative and can be divided in any proportions. The observation applies unchanged to partial transposes. Such coordinate rectangles are available by the first paragraph, using the common coordinate and independent complements to its kernel in the dual descriptions of the inputs.
+
+\paragraph{One nonzero common correction.}
+Say this occurs on the first line. The two orthogonal spaces are $E_{I_1}$ and $E_{I_2\setminus\{0\}}$. Thus $\rho$ is the sum of two positive Gram matrices, the first from $F_1$, the second from $F_2$ with coordinate zero deleted. Their partial transposes sum to a positive matrix. Apply the observation to them. A nonzero shift would require one partial transpose to dominate a positive multiple of the common product. On the first side this would contradict the first statement of fact 2. On the second side testing product vectors would contradict the last statement of fact 2. Hence the shift is zero and the two positive summands are PPT.
+
+\paragraph{Two zero common corrections.}
+The two off-common coordinate spaces are orthogonal. Project $e_0$ to each one and take its remaining orthogonal part. In the squared norm of the output this gives a sum
+\[
+ \rho=Z_1+Z_2+\beta P,\qquad \beta>0,
+\]
+where each $Z_i$ is the Gram matrix of $F_i$ followed by the orthogonal projection to $E_{I_i\setminus\{0\}}$. The projection on that line has a one-dimensional kernel whose zeroth coordinate is nonzero. By fact 2 neither $Z_i^{\Gamma_A}$ can dominate a positive multiple of $P^{\Gamma_A}$. Apply the observation to the transposed sum, allocating the total $\beta$ between the two blocks. Both allocations must be nonnegative, so they give a PPT splitting of the original matrix as well. In all cases both private blocks are nonzero and the resulting summands are nonproportional.
+\end{proof}

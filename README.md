@@ -1,18 +1,24 @@
 # 数学研究与 Lean 验证
 
-这里整理两类成果：数学建模论文，以及用 Lean 4 核验数学研究稿的源码和证书。**源码可以直接在 GitHub 上看**，也可以克隆仓库或下载完整验证包。
+这里整理数学研究原稿，以及用 Lean 4 对照核验这些原稿的源码和证书。**源码可以直接在 GitHub 上看**，也可以克隆仓库或下载完整验证包。
 
-## 1997 MCM B：怎么让 29 名董事更充分地交流？
+## 研究原稿
 
-**[A Well-Mixed Day: Designing and Repairing a Board Meeting](A_Well_Mixed_Day_Public.pdf)** 研究七轮讨论的分组和临时缺席后的排程修复。好的安排既让更多人相遇，也不让少数人总碰到同一批人。
+这些是本次 Lean 核验实际对照的 **2026 年 12 月 13 日数学研究稿**。[原稿目录](papers/)包含 26 份 PDF、LaTeX 源码和相关文字补编。
 
-- 推荐的 **方案 A** 覆盖了 406 对里的 391 对，每个人至少遇到 26 位同事，同一对最多同桌三次。它的平方相遇成本为 820。
-- **方案 E** 覆盖了全部 180 对内部董事与外部董事的组合，并保留每人至少遇到 26 位同事的保证。
-- 论文把可行安排和最优性分开：在只最小化平方成本的版本里，是否能做到 816 或 818，仍未断定。
+| 从哪里读 | 对应问题 |
+| --- | --- |
+| [中文研究简报](papers/pdf/overview.pdf) | 方向概览、主要结果和稿件入口 |
+| [Füredi–Kahn–Seymour 加权匹配](papers/pdf/fks.pdf) · [精确抽样](papers/pdf/fks-sampling.pdf) | 非均匀超图的匹配与有理抽样 |
+| [PPT 通道复合](papers/pdf/ppt-index.pdf) · [乘积零点](papers/pdf/product-zeros.pdf) | 纠缠破坏指数与乘积零点 |
+| [极端 PPT 态的最低秩](papers/pdf/three-by-n.pdf) · [一般维数秩界](papers/pdf/rank-bound.pdf) | 低秩结构、极端性与明确的达到例 |
+| [拟阵交](papers/supplements/matroids_alt/exact_sparse.pdf) · [Frankl 熵补编](papers/supplements/frankl_entropy/) · [Pratt 树定量稿](papers/supplements/pratt/output/pdf/quantitative.pdf) | 另外三条验证线及原始参数 |
+
+原稿保留原文和署名。哪些命题已有 Lean 证明、哪些只核了部分条件或段落，见下方验证表和[逐稿覆盖清单](lean/data/latest-manuscript-crosswalk.md)。
 
 ## Lean 4 形式化验证
 
-这里公开的是 **V127** 快照，包含 **6,643 个 Lean 源文件**。它与上面的建模论文是两项不同的工作；验证包不代表建模论文已经全部形式化。
+这里公开的是 **V127** 快照，包含 **6,643 个 Lean 源文件**。它记录的是已核验的范围，不代表所有原稿都已完整形式化。
 
 | 从哪里看 | 内容 |
 | --- | --- |

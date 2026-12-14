@@ -1,0 +1,34 @@
+\section{Integer capacities without a change of rank}\label{capacities}
+
+The same constants hold for vertex capacities. The following reduction applies to any rank-dependent marginal guarantee at most one with unit guarantee for singletons. We include the details because splitting fractional incidences indiscriminately can select different copies of the same original edge in one matching.
+
+\begin{cor}\label{capcor}
+Let $b_v$ be nonnegative integers and let $0\le x_e\le1$ satisfy $\sum_{e\ni v}x_e\le b_v$. There is a random subfamily containing each edge at most once, with degrees at most $b_v$, and inclusion probability $g_{|e|}x_e$ at every edge.
+\end{cor}
+\begin{proof}
+Ignore zero variables. We first round the edges of size at least two and then insert the singleton edges into the free capacity. At a vertex $v$ write $L=\sum_{e\ni v,\ |e|\ge2}x_e=B+u$ with $B$ integral and $0\le u<1$. Use $B$ unit slots and, if $u>0$, one slot of fractional load at most $u$. Slots are clones of $v$, each with capacity one in the matching instance. We need each nonsingleton edge to be unsplit at at least one of its vertices.
+
+\paragraph{Choosing unsplit endpoints.}
+At each edge choose two distinct eligible endpoints. At each vertex sort its eligible incident edges by nonincreasing $x_e$, and pair consecutive entries $1,2$ then $3,4$ and so on, leaving the last alone if necessary. Form an auxiliary bipartite graph between edges and these pairs or single entries. Each left vertex has degree two, each right vertex degree at most two. Hall's condition holds by counting incidences. Match every left vertex and designate the endpoint of its matched pair as the edge's unsplit endpoint.
+
+At a fixed vertex let $a_1\ge a_2\ge\cdots$ be the sizes of the designated jobs, namely $x_e$ of the edges assigned here. At most one per pair was chosen. Consequently
+\begin{equation}\label{bins}
+ a_1+2\sum_{j\ge2}a_j\le L.
+\end{equation}
+Indeed $a_j$ is at most entry $2j-1$ of the sorted eligible list, and entry $2j-2$ is at least as large as $2j-1$ for $j\ge2$.
+
+These jobs fit the prescribed slots without splitting. We use the elementary fact that jobs of individual size at most one and total size at most $r/2$ fit in $r-1$ unit slots for integers $r\ge2$. In a packing using the fewest slots, every two used slots have combined load greater than one, so $r$ or more slots would contradict the total. Equivalently, repeatedly merge any pair that fits.
+
+If $B=0$, use the fractional slot. If $B=1$ and the jobs do not all fit in the unit slot, \eqref{bins} implies $a_1>1-u$, so the remaining jobs have total less than $u$. For $B\ge2$, put $a_1$ in the fractional slot if $a_1\le u$. The remaining total is at most $(B+1)/2$ and fits $B$ unit slots. Otherwise put $a_1$ in a unit slot. The remaining total is below $B/2$ and fits $B-1$ unit slots. The case of no designated job is immediate.
+
+\paragraph{Splitting the other incidences.}
+Fill the remaining slot capacities fractionally with the other jobs, independently at each vertex. For each edge $e$ use one interval of length $x_e$, partitioned at an endpoint according to its allocated slots there. Take the common refinement of these subdivisions across its endpoints. Each nonempty piece is a hyperedge on the indicated clones with fractional value its length. Its rank is unchanged. All the pieces of $e$ share the designated clone and thus cannot be selected twice. Apply Theorem~\ref{main} and forget the clone labels. Summing the inclusion probabilities of the pieces gives the desired marginal on $e$.
+
+\paragraph{Single vertices.}
+At $v$ the total desired mass of singleton edges is at most $b_v-B-u$. Let $M$ be the number of free units after the preceding step. It is always at least $b_v-B-1$, and with probability at least $1-u$ it is at least $b_v-B$, since the probability of using the fractional slot is at most $u$. The bound also holds if the fractional slot is absent. Thus for any $j$ singleton edges, their total desired mass is at most $\E\min(j,M)$. This is clear for $j\le b_v-B-1$ by the individual upper bounds, and for $j\ge b_v-B$ by the total bound.
+
+For completeness these are exactly the cut conditions of a flow problem. Connect a source to each singleton with its desired capacity, each singleton to each possible free count $m$ with capacity $\Pr(M=m)$, and each such count to the sink with capacity $m\Pr(M=m)$. For a subset of $j$ singleton nodes the usable cut capacity through the counts is $\sum_m\min(j,m)\Pr(M=m)$. A saturating flow, divided at each positive-probability count by its probability, gives conditional probabilities in $[0,1]$ summing to at most $m$. This polytope has integral vertices by the two-coordinate perturbation argument, so the probabilities can be realized by a random subset of size at most $m$. Perform this conditionally at each vertex.
+
+The reduction uses polynomially many slots and pieces for a finite ground set, since capacities can first be capped at the number of incident edges. It is a polynomial reduction for rational inputs whenever a matching distribution of polynomial support is available. Finite distributions used in conditional insertions can be coupled by taking common refinements of intervals and compressed by linear dependence.
+\end{proof}
+

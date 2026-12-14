@@ -1,0 +1,477 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{18344A}\definecolor{sea}{HTML}{006B71}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{A multiscale bound for prime chains}}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace December 2026}
+\fancyfoot[C]{\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\wt}{\mathfrak w}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Prime}{\mathbb P}
+\newcommand{\ls}{\log^*}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\title{\vspace{-1.4cm}\color{ink}\bfseries A multiscale bound for prime chains via residue tests at two time scales}
+\author{\small AI-generated research draft for independent mathematical review}
+\date{\small 13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the backwards multiplier process of the prime-chain sieve we exhibit a local obstruction to keeping the cost low over many disjoint ranges of prime factors. A long prefix of a block supplies entropy on a family of residue coordinates. For the shorter continuation, the additive large sieve controls first and second moments at those coordinates. A matching argument handles exceptional pairs. As consequences, the infinite process has no stationary law with finite logarithmic cost, and the companion upper bound for the typical height of Pratt trees improves from $O(T\log T)$ to $O(T\log T\exp(-\gamma\ls T))$ for some absolute $\gamma>0$, where $T=\log\log x$. This improvement is extremely slow. For every fixed $a>0$ we obtain a power saving for the number of chains from any prime $q$ with endpoint at most $qX$ and at least $a\log X$ links. This draft has not been peer reviewed.
+\end{abstract}
+
+\section{Main results}
+
+Write $q\prec r$ for primes with $q\mid r-1$. The height $H(p)$ is the largest number of links in a chain ending at $p$. Let $L_\lambda(n)$ be the number of iterations of the Carmichael function required to reach $1$. Use natural logarithms, and let $\ls t$ be the least number of iterated logarithms needed to reach a value at most $1$. Write
+\[
+ L=\log x,\qquad T=\log L,\qquad R=\log T,\qquad F=\ls T.
+\]
+
+\begin{theorem}\label{main}
+Using the good-path and exception estimates of the companion draft \cite{short}, there is an absolute $\gamma>0$ such that with $G=\exp(\gamma F)$ we have, for each fixed $D>0$,
+\[
+ \#\{p\le x:H(p)>C_D T R/G\}
+ +\#\{n\le x:L_\lambda(n)>C_D T R/G\}\ll_D xL^{-D}
+\]
+for a suitable $C_D$, with $p$ running over primes and $n$ over positive integers.
+\end{theorem}
+
+The denominator $G=\exp(\gamma F)$ grows more slowly than every positive power of $R$. The proof gives only an upper bound. In particular the conjectured normal order $eT$ for $H(p)$ \cite[Conjecture 2]{fkl} is not established. The inputs of the companion draft are published theorems. We require neither a generalized Riemann hypothesis nor the recent distributional preprints on shifted primes.
+
+The backwards process is defined on a finite set of prime coordinates containing $2$, or on all the primes. A state $b$ has one nonzero coordinate $b_p\bmod p$ for every available prime. Write $D(b)=\{p:b_p=1\}$ and $d(b)=\prod_{p\in D(b)}p$. Where $d(b)$ is finite, the transition chooses a positive integer $m$ and a new state $a$ with
+\[
+ \operatorname{rad}(m)=d(b),\qquad ma_p+1=b_p\pmod p
+\]
+at all available coordinates. Each eligible pair has probability $1/m$. Indeed there are $\phi(d(b))$ predecessors for each $m$, and $\sum_{j\ge1}p^{-j}=1/(p-1)$. Equivalently the exponents of the dividing primes are independently chosen with probabilities $(p-1)p^{-j}$ for $j\ge1$, and the free coordinates of $a$ are independently uniform. In particular $m\ge2$. The finite rule is the smooth-multiplier part at exponent one of the transfer matrix in \cite[\S2]{fkl}.
+
+\begin{theorem}\label{stat}
+On all prime coordinates there is no stationary probability supported on states with finite $d(b)$ and satisfying $\mathbb E\log d(b)<\infty$.
+\end{theorem}
+
+A compactness reduction of the height problem suggested studying this stationary law \cite{station}. The quantitative argument here uses finite blocks directly and does not invoke compactness.
+
+\section{A block of low cost}
+
+Write $B_i$ for the state after $i$ steps, $m_i$ for the multiplier from $B_{i-1}$ to $B_i$. Set $M_0=1,C_0=0$ and
+\[
+ M_j=\prod_{i=1}^j m_i,\qquad C_j=\sum_{i=0}^{j-1}M_i\quad(j\ge1).
+\]
+Then $B_0=C_j+M_j B_j$ coordinatewise and $0\le C_j<M_j$.
+\begin{lemma}\label{decode}
+For a fixed initial state $b$ and a pair of integers $M,C$, at most one admissible word has $(M_j,C_j)=(M,C)$. Its probability is at most $\operatorname{rad}(M)/M$. In either the finite or infinite process, for any squarefree $P$ supported on the available primes and any vector $v$ modulo $P$,
+\[
+ \Pr(B_j\bmod P=v,\ M_j=M\mid B_0=b)
+ \le (M/P+1)\operatorname{rad}(M)/M .
+\]
+\end{lemma}
+\begin{proof}
+The pair $M,C$ determines $m_1=\gcd(M,C-1)$. Indeed, if $M'=M/m_1$ and $C'$ is the offset of the suffix, then $C-1=m_1 C'$, and $C'$ is a unit at every prime of $M'$ since $B_1=C'+M' B_j$. Thus $(C',M')=1$, also for the empty suffix. Iterate. For each fixed word the endpoint has at most $\prod_{p\mid M}(p-1)$ choices, as coordinates off the prime support of $M$ are determined. Each endpoint determines the intermediate states by the defining relations, and each path has probability $1/M$. Finally $C\equiv b-Mv\bmod P$ for a prescribed endpoint, so it admits at most $M/P+1$ possibilities.
+\end{proof}
+
+
+Let $n$ be a large integer and define the cost
+\[
+ \mathcal I_n=(\sqrt{\log n},\exp(n^2)],\qquad
+ c_n(m)=\sum_{p\in\mathcal I_n} v_p(m)\log p ,
+\]
+where $p$ is prime and $v_p(m)$ is its exponent. Consider a block of $4n+s+J$ transitions with
+\[
+ s=\lceil10\log n\rceil,\qquad J=\lfloor\log n\rfloor .
+\]
+Call the first $4n$ steps the prefix and the last $s+J$ the continuation. For an absolute $\eta>0$ to be fixed, call the block light if
+\begin{equation}\label{light}
+ \begin{array}{lll}
+ \text{prefix:}&\sum\log m\le n^2,&\sum c_n(m)\le\eta n,\\
+ \text{continuation:}&\sum\log m\le(\log n)^2,&\sum c_n(m)\le\eta\log n.
+ \end{array}
+\end{equation}
+
+\begin{lemma}\label{local}
+There exist absolute $\eta,\delta>0$ and $n_0$ such that for every $n\ge n_0$, in the process on the primes up to $y\ge 2n$, a light block has probability at most $1-\delta$ from every starting state. The same holds on all primes whenever the process is defined almost surely on this block.
+\end{lemma}
+
+\paragraph{Products and low states.}
+We prove the lemma over the next three sections. Set $\eps=1/100$, $\eta=10^{-4}$. Put $G_n=\{p:n<p\le2n\}$, $N_n=|G_n|$, and $P_n=\prod_{p\in G_n}p$. By the prime number theorem $N_n\sim n/\log n$ and $\log P_n\sim n$. Call the coordinates up to $\sqrt n$ the low state $e$. There are $\exp(o(n))$ such states.
+
+On a light prefix there are at most $e^{2\eta n}$ possibilities for $M_{4n}$ and $\operatorname{rad}(M_{4n})\le e^{2\eta n}$ for large $n$. Indeed there is no prime above $\exp(n^2)$ in the product. The part on $\mathcal I_n$ is at most $e^{\eta n}$, and the part on primes up to $\sqrt{\log n}$ has at most $(1+n^2/\log2)^{\sqrt{\log n}}=\exp(o(n))$ possibilities and radical $\exp(o(n))$. The same argument with $(\log n)^2$ in place of $n^2$ shows that on a light continuation every subproduct has at most $n^\eps$ possibilities and radical at most $n^\eps$, using $(1+(\log n)^2/\log2)^{\sqrt{\log n}}=n^{o(1)}$.
+
+By Lemma~\ref{decode}, from any initial state the probability of a light prefix ending at a given residue vector modulo $P_n$ is at most $2 e^{4\eta n}/P_n$, since $2^{4n}>P_n$. In particular we may, for each low state $e$, specify a set of at most $P_n\exp(-n/20)$ bad vectors modulo $P_n$. The probability of a light prefix ending in the bad set specified by its terminal low state is
+\begin{equation}\label{badcost}
+ \le 2\exp((4\eta-1/20)n+o(n))=o(1).
+\end{equation}
+
+\section{A virtual continuation}
+
+Fix the low state $e$ at the end of a prefix. Run a virtual continuation using only the primes up to $\sqrt n$, starting at $e$. Restart the notation $M_i,C_i$ at the beginning of this continuation. Write $\mathbb E_e$ for virtual expectation, $\mathcal G$ for the event that this continuation satisfies its two inequalities in \eqref{light}, and $w_e=\Pr_e(\mathcal G)$.
+
+The full and virtual continuations may use the same randomness at each low coordinate. On a light full continuation no multiplier can contain a prime greater than $\sqrt n$: the upper cutoff in $\mathcal I_n$ exceeds every multiplier, and a single such prime would contribute more than $\tfrac12\log n$. Thus a light full continuation implies $\mathcal G$ with the same word, and for its actual starting vector $v=B_{4n}\bmod P_n$ we have
+\begin{equation}\label{avoid}
+ C_{s+j}\not\equiv v_p\bmod p\qquad (p\in G_n,\ 1\le j\le J)
+\end{equation}
+because $p$ divides no multiplier and the state coordinates stay nonzero. We will bound the probability of $\mathcal G$ together with \eqref{avoid}. The virtual law depends only on $e$.
+
+Use $\mathrm e(t)=\exp(2\pi i t)$.
+\begin{lemma}\label{fourier}
+Uniformly in $e$ and $1\le j,l\le J$ we have
+\begin{align}
+ \sum_{p\in G_n}\sum_{a=1}^{p-1}
+ \left|\mathbb E_e\ind_\mathcal G\,\mathrm e(aC_{s+j}/p)\right|^2
+   &\ll n^{4\eps},\label{single}\\
+ \sum_{\substack{p,q\in G_n\\p\ne q}}\ \sum_{a=1}^{p-1}\sum_{b=1}^{q-1}
+ \left|\mathbb E_e\ind_\mathcal G\,\mathrm e(aC_{s+j}/p+b C_{s+l}/q)\right|^2
+   &\ll n^{4\eps}.\label{pair}
+\end{align}
+For $j\ne l$, each $p\in G_n$ and any $x\bmod p$,
+\begin{equation}\label{same}
+ \Pr_e(\mathcal G,\ C_{s+j}\equiv C_{s+l}\equiv x\bmod p)
+ \ll n^{-2+4\eps}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $j\le l$ by symmetry. Partition $\mathcal G$ by the product $M=M_{s+j}$ and the product $N=M_{s+l}/M$; there are at most $n^{2\eps}$ choices. In each part write
+\[
+ C_{s+j}=C,\qquad C_{s+l}=C+M D,\quad 0\le C<M,\quad 0\le D<N,
+\]
+where $D$ is the offset of the intervening word and $D=0$ for the empty word. Write $f(C,D)$ for the probability of this pair in the specified part. The two successive words are uniquely determined by their products and offsets. By Lemma~\ref{decode} applied twice and the Markov rule,
+\[
+ f(C,D)\le n^{2\eps}/(MN).
+\]
+For fixed $D$, the phases in \eqref{pair} are constant multiples of $\mathrm e(C(a/p+b/q))$. These are primitive fractions of denominator $pq$, each occurring at most twice. Their distinct values modulo one have spacing at least $(2n)^{-4}$. Apply Cauchy's inequality in $D$ and the additive large sieve \cite{mv} in $C$. The bound for the sum of squares for this part is
+\[
+ \ll N(M+(2n)^4)\sum_{C,D} f(C,D)^2
+ \ll n^{2\eps}\sum_{C,D} f(C,D)
+\]
+since $M\ge 2^s\ge n^6$. Now Cauchy's inequality over the parts proves \eqref{pair}. For \eqref{single} take $l=j$ and use the single-frequency list with spacing at least $(2n)^{-2}$.
+
+If $j<l$, then $D\ge1$. Also $p\nmid M$ in the virtual process, so the congruences in \eqref{same} require $C\equiv x\bmod p$ and $p\mid D$. There are at most $2M/p$ choices of $C$ and $N/p$ of $D$. Apply the same bound on $f$ and sum over the product pairs.
+\end{proof}
+Define $\mathcal S_p$ to be the residues $x\bmod p$ for which at some $j$
+\[
+ \left|\Pr_e(\mathcal G,\ C_{s+j}\equiv x\bmod p)-w_e/p\right|>1/(4p).
+\]
+For $p<q$ let $\mathcal S_{pq}$ consist of pairs $(x,y')$ for which, for some $j,l$, the absolute value of
+\begin{equation}\label{cross}
+ \mathbb E_e\ind_\mathcal G
+    \left(\ind_{C_{s+j}\equiv x\bmod p}-\frac1p\right)
+    \left(\ind_{C_{s+l}\equiv y'\bmod q}-\frac1q\right)
+\end{equation}
+exceeds $1/(pq)$. These sets depend only on $e$ and $n$. By Parseval and Lemma~\ref{fourier},
+\begin{equation}\label{counts}
+ \sum_{p\in G_n}\frac{|\mathcal S_p|}{p}\ll J n^{4\epsilon},
+ \qquad
+ \sum_{p<q\in G_n}\frac{|\mathcal S_{pq}|}{pq}\ll J^2 n^{4\epsilon}.
+\end{equation}
+For example, for fixed $p,q,j,l$ the sum over $(x,y')$ of the squared quantities in \eqref{cross} is $1/(pq)$ times the sum over nonzero $a,b$ of the squared transforms. The threshold costs $(pq)^2$, which gives the second estimate after division by $pq$ and summation.
+
+\section{From exceptional pairs to a uniform obstruction}
+
+For each low state $e$ and vector $v\bmod P_n$, mark $p$ when $v_p\in\mathcal S_p$ and draw an edge $pq$ when $(v_p,v_q)\in\mathcal S_{pq}$. Call the vector bad if at least $k=\lceil N_n/8\rceil$ vertices are marked or if there is a matching of $k$ edges. Under the auxiliary uniform measure on \emph{all} residues modulo $P_n$ the coordinates are independent. A union bound over unordered matchings gives
+\[
+ \Pr\{\text{a matching of size }k\}
+ \le\frac{1}{k!}
+   \left(\sum_{p<q\in G_n}\frac{|\mathcal S_{pq}|}{pq}\right)^k
+ \le \left(\frac{O(J^2 n^{4\eps})}{k}\right)^k.
+\]
+First take products only for the disjoint pairs of a matching, then extend the numerical sum over all ordered lists. The analogous bound holds for marked vertices by \eqref{counts}. As $k\sim n/(8\log n)$ and $4\eps=0.04$, for sufficiently large $n$ the union costs at most $e^{-n/20}$. The actual low state and high coordinates need not be independent: \eqref{badcost} now discards all light prefixes ending at these bad vectors with total probability $o(1)$.
+
+\begin{proof}[Completion of Lemma~\ref{local}]
+Fix a remaining light prefix and the endpoint from which its continuation starts. If $w_e<1/2$, the continuation can be light with probability at most $1/2$. Otherwise discard the marked vertices and both endpoints of a maximal matching. There remain at least $N_n/2$ unmarked primes $G'$ with no edges among them. In the virtual law let
+\[
+ Z=\ind_\mathcal G\sum_{p\in G'}\sum_{j=1}^J
+                  \ind_{C_{s+j}\equiv v_p\bmod p}.
+\]
+The single-coordinate tests give $\mathbb E_e Z\gg N_n J/n\gg1$. For distinct primes and any two times the joint probability with $\mathcal G$ is at most $3/(pq)$ by expanding \eqref{cross} and using the two single-coordinate bounds. The same-prime, different-time contribution is bounded by \eqref{same}. Thus
+\[
+ \mathbb E_e Z^2\ll 1+ N_n^2 J^2/n^2+ N_n J^2 n^{-2+4\eps}\ll1.
+\]
+By Cauchy's inequality there is a fixed positive lower bound on the probability of $Z>0$. This contradicts \eqref{avoid} whenever the full continuation is light in the coupling. Together with the $o(1)$ prefix cost this proves the uniform bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{stat}]
+Under the proposed stationary law, $\mathbb E\log m\le 2\mathbb E\log d(B_0)<\infty$, by the geometric exponents. Thus $\mathbb E c_n(m)\to0$ by dominated convergence. Stationarity and Markov's inequality imply that all four inequalities of \eqref{light} hold with probability tending to one. This contradicts Lemma~\ref{local}.
+\end{proof}
+
+
+\section{Several target intervals and a variable clock}\label{many}
+
+The next version of Lemma~\ref{local} shortens the windows by a factor $\mu$. We compensate by observing about $\mu$ disjoint prime intervals. This permits a multiplicative gain at each stage of an induction on truncated logarithmic cost.
+
+For $n$ large put $v=\log n$, and take $1/2\le\mu\le\sqrt v$. Set
+\[
+ k=\lceil\mu\rceil,\quad n_i=1000^{i-1}n,\quad
+ G_i=\{p:n_i<p\le 2n_i\},\quad N_i=\lceil4n_i/\mu\rceil
+ \quad(1\le i\le k).
+\]
+Here and in this section only, $G_i$ denotes the target interval at scale $n_i$. In particular $n_k=n^{1+o(1)}$. Let
+\[
+ s=\lceil 10v/\mu\rceil,\qquad J=\lfloor v/\mu\rfloor,
+ \qquad b=N_k+s+J<n^2.
+\]
+Consider a block of $b$ steps in the smooth process on primes up to $y\ge2n_k$. The pivot is the state after $N_k$ steps. For any word $I$, put
+\[
+ M(I)=\prod_{j\in I}m_j,\qquad
+ B(I)=\sum_{j\in I}\sum_{p>\sqrt v}v_p(m_j)\log p.
+\]
+A block is called admissible for this test when it has both properties below:
+\begin{enumerate}
+\item For at least half of the indices $i$, the word $I_i$ of the last $N_i$ steps before the pivot satisfies
+\[
+  \log M(I_i)\ge 3n_i,\qquad \log M(I_i)\le n_i^2,\qquad
+       B(I_i)\le\eta n_i.
+\]
+\item For the continuation $I$ of $s+J$ steps after the pivot,
+\[
+ \log M(I)\le v^2,\qquad B(I)\le\eta v,
+ \qquad\text{and}\qquad \log M(I_{\rm first})\ge 8v,
+\]
+where $I_{\rm first}$ comprises the first $s$ steps of $I$.
+\end{enumerate}
+
+\begin{lemma}\label{multi}
+There is an absolute $\delta_0>0$ such that the probability of an admissible block from any initial state is at most $1-\delta_0$, uniformly in the indicated parameters.
+\end{lemma}
+
+\begin{proof}
+Use exactly the low coordinates up to $\sqrt n$ at the pivot. Define $\mathcal G$ using the continuation requirements in property 2 and run the same virtual process as in Section 3. If the full continuation satisfies these requirements it has no multiplier divisible by a prime above $\sqrt n$, and so it agrees with the virtual continuation. The bound on the number of possible subproducts and their radicals is again $n^\eps$; also $M_{s+j}\ge e^{8v}=n^8$ on $\mathcal G$. Therefore the proof of Lemma~\ref{fourier} applies to the union of all the target intervals, with the same exponents in $n$: the reciprocal frequency spacing costs $O(n_k^4)=n^{4+o(1)}$. Define the bad single residues and bad pairs as in \eqref{cross}--\eqref{counts}. The two sums in \eqref{counts}, over the whole union, are at most $n^{5\eps}$ for large $n$.
+
+For each $i$, apply the matching argument of Section 4 within $G_i$, obtaining an exceptional proportion at most $\exp(-n_i/20)$. We must also control edges to earlier intervals. Fix the pivot residues at all earlier intervals, denoting them by $x_p$. Mark a value $z\bmod q$ at $q\in G_i$ additionally if, for some $a<i$, at least $n_a^{1-7\eps}$ primes $p\in G_a$ have $(x_p,z)\in\mathcal S_{pq}$. If $L_q$ is the number of additionally marked values, then
+\[
+ \sum_{q\in G_i} \frac{L_q}{q}
+ \le \sum_{a<i} n_a^{-1+7\eps}
+       \sum_{p\in G_a,\ q\in G_i}\frac{|\mathcal S_{pq}|}{q}
+ \le 2n_k^{7\eps}n^{5\eps}\le n_i^{14\eps}
+\]
+for large $n$. The single-vertex factorial bound from Section 4 shows that at most a fraction $\exp(-n_i/20)$ of vectors have at least $\lceil |G_i|/8\rceil$ additionally marked vertices. Taking a union over low states and \emph{all} earlier target assignments costs
+\[
+ \exp\left(o(n)+\sum_{a<i}(1+o(1))n_a\right)\le \exp(n_i/100).
+\]
+Thus the possible bad vectors for group $i$ have proportion at most $\exp(-n_i/30)$.
+
+Even though the $I_i$ overlap, we may condition separately for each $i$ on the state just before $I_i$. By property 1, each qualifying word has product at least $e^{3n_i}$, with at most $e^{2\eta n_i}$ possible values and radical at most $e^{2\eta n_i}$. These last bounds follow by separating the primes up to $\sqrt v$, whose exponents are at most $n_i^2/\log 2$. Hence, by Lemma~\ref{decode}, the probability that any qualifying group has a bad pivot vector is at most $\sum_i 2e^{(4\eta-1/30)n_i}=o(1)$. Nothing is conditioned on the pivot values of other groups in this use of Lemma~\ref{decode}.
+
+For a remaining pivot keep the qualifying groups. In each, remove single and additional marks and both endpoints of a maximal internal matching. At least $|G_i|/3$ vertices remain. For $w_e\ge 1/2$ define $Z$ as in Section 4 on the retained coordinates. We have $\mathbb E_e Z\gg J k/v\gg 1$ and $\mathbb E_e Z\ll 1$ because $|G_i|/n_i\asymp 1/v$ uniformly. The good pairs contribute $O(1)$ to its second moment, and the same-prime off-diagonal terms contribute $o(1)$ by \eqref{same}. For a bad cross-pair we use the pointwise bound
+\[
+ \Pr_e(\mathcal G,\ C_{s+j}\equiv x\bmod p,\ C_{s+l}\equiv z\bmod q)
+ \ll n^{4\eps}/(pq).
+\]
+Indeed, in the proof of Lemma~\ref{fourier} with the products $M,N$ fixed, each $D$ permits at most $2M/(pq)$ possible $C$ by the Chinese remainder theorem. Now sum $n^{2\eps}/(MN)$ over these choices, the $N$ possible offsets $D$, and the at most $n^{2\eps}$ product pairs. This also applies when $j=l$. For any two retained groups $a<i$ the number of bad edges is at most $|G_i| n_a^{1-7\eps}$. Their contribution over all groups and times is
+\[
+ \ll k^2 J^2 n^{4\eps} n^{-7\eps}=o(1).
+\]
+The Cauchy argument of Section 4 now gives a fixed failure probability. If $w_e<1/2$ a failure probability of at least $1/2$ is immediate. This proves the lemma.
+\end{proof}
+
+\section{Geometric gain in truncated cost}
+
+For $A\ge1$ set $g_A(m)=\min(\log m,A)$. We prove an induction assertion about the smooth probability kernel at exponent one, uniform over its starting state. Let $A_0$ be a sufficiently large absolute number and set
+\[
+ n_j=\left\lceil\exp(\exp(10A_{j-1}))\right\rceil,\qquad
+ A_j=n_j^5 \quad (j\ge1).
+\]
+In this section $n_j$ denotes this sequence of base scales. The intervals in Lemma~\ref{multi} will be instantiated separately within each induction step.
+
+\begin{lemma}\label{geometric}
+There is a fixed $\rho>0$ such that, for $\mu_j=(1+\rho)^j/2$, for the kernel on all primes $p\le y$, whenever $y\ge A_j$ and $h\ge A_j$,
+\[
+ \Pr\left(\sum_{i=1}^h g_{A_j}(m_i)\le\mu_j h\right)
+ \le\exp(-h/A_j).
+\]
+\end{lemma}
+\begin{proof}
+At $j=0$ this holds since $\log 2>1/2$. Assume it at $j-1$ and abbreviate $n=n_j$, $A=A_{j-1}$, $v=\log n$ and $\mu=\mu_{j-1}$. We will choose $0<\rho<1$ sufficiently small. Since $v\ge\exp(10 A)$ and $\mu\le A$, all requirements on $\mu,n,y$ in Lemma~\ref{multi} hold. Use $N_i,s,J,b,k$ and the groups of that lemma, temporarily denoting their scales by $n_i'=1000^{i-1}n$.
+
+Call a word of length $l$ deficient if its old cost $\sum g_A$ is at most $\mu l$. We record a consequence of the induction hypothesis. For any sufficiently small fixed $\tau>0$ and every $l\in\{s,N_1,\ldots,N_k\}$, the probability that more than $\tau h$ full subwords of length $l$ are deficient is at most $\exp(-c_\tau h/A)$. In fact, split the starting positions according to their residue modulo $l$. For some residue a fraction at least $\tau/2$ of its $h/l+O(1)$ disjoint words must be deficient. For any specified list of $m$ deficient words, successive conditioning bounds the probability by $\exp(-ml/A)$. The union over the choices costs at most $l\,2^{h/l+1}$, absorbed since $l/A$ is large and $h\ge n^5$. Taking the union over the $k+1$ lengths and over the event that the whole path is deficient still costs $O(\exp(-c'_\tau h/A))$. All constants here can be chosen independently of $j$ by fixing $A_0$ sufficiently large.
+
+Outside these events, suppose the new total cost is at most $(1+\rho)\mu h$. Then the nonnegative excess
+\[
+ E_i=g_{n^5}(m_i)-g_A(m_i)
+\]
+has sum at most $\rho\mu h$. Consider each full block of length $b$ in this path. Except for $\tau h$ blocks the first $s$ continuation steps have old cost above $\mu s\ge10v$. For each group $i$ except for $\tau h$ block positions the last $N_i$ prefix steps have old cost above $\mu N_i\ge4 n_i'$. These imply the lower bounds on the corresponding untruncated costs.
+
+If the sum of $E_i$ on a prefix word of length $N_i$ is at most $\eta n_i'/2$, its untruncated log cost is at most $(n_i')^2$. Indeed no individual logarithm can reach the new cap, and $A N_i+\eta n_i'/2\le(n_i')^2$. Likewise an excess at most $\eta v/2$ on the continuation implies untruncated cost at most $v^2$. In either case all factors on primes $p>\sqrt v$ have combined log cost at most twice the excess, because $\log\sqrt v\ge5 A$. This gives the required bounds on $B(I)$.
+
+Each step belongs to at most $N_i$ prefix words of length $N_i$ and at most $s+J$ continuations. Therefore, per group, the number of failures of its upper conditions is at most
+\[
+ \frac{2N_i\rho\mu h}{\eta n_i'}\ll\rho h/\eta .
+\]
+The same estimate holds for the continuation. Adding the lower-condition failures, and counting a block as a prefix failure only when more than half the groups fail, shows that at most $C(\tau+\rho/\eta)h$ blocks are not admissible, with an absolute $C$.
+
+Partition full blocks by their starting positions modulo $b$. Some residue has $m=h/b+O(1)$ disjoint blocks with at most a fraction $\lambda=2 C(\tau+\rho/\eta)$ of failures, since $h\ge n^5$ and $b<n^2$. By Lemma~\ref{multi} and successive conditioning the probability is at most
+\[
+ b\exp(m\mathcal H(\lambda))(1-\delta_0)^{m(1-\lambda)},
+ \qquad
+ \mathcal H(\lambda)=-\lambda\log\lambda-(1-\lambda)\log(1-\lambda).
+\]
+Here take the worst $m$ over residues. Choose $\tau$ and then $\rho$ so small that $\lambda<1/2$ and $\mathcal H(\lambda)+(1-\lambda)\log(1-\delta_0)<0$. The bound is $O(\exp(-c h/n^2))$. Together with the earlier discarded probability this is at most $\exp(-h/n^5)$ on fixing $A_0$ sufficiently large. This closes the induction.
+\end{proof}
+
+\section{Returning to the unrestricted transfer matrix}
+
+Let $j=\lfloor F/10\rfloor$. For all sufficiently large $T$ we have $A_j\le R^{1/4}$. Indeed four logarithms of $A_i$ give a value at most $A_{i-1}$, so $\ls A_j\le \ls A_0+4j$, whereas $\ls(R^{1/4})\ge F-2$ eventually. There are absolute $c_3,\gamma>0$ such that $\mu_j/4\ge c_3\exp(\gamma F)$. Write $G=\exp(\gamma F)$.
+
+Consider now the units modulo $P=\prod_{p\le T}p$ with transition matrix of \cite[\S2]{fkl}. From $b$ to $a$ with $ma+1\equiv b\bmod P$ give the edge weight $m^{-s'}$, where
+\[
+ s'=1+\frac K R,\qquad K=4\log R.
+\]
+There is no smoothness requirement. For $d=(b-1,P)$ each $m$ with $(m,P)=d$ admits $\phi(d)$ choices of $a$. The total row weight is
+\[
+ \prod_{p\mid d}\frac{p-1}{p^{s'}-1}
+ \prod_{p>T}(1-p^{-s'})^{-1}\le \exp(O(R^{-4})).
+\]
+Partial summation using $\pi(t)\ll t/\log t$ bounds the prime tail by $\exp(O(e^{-K}/K))$. Its difference from one is $O(R^{-4})$. Thus the total weight from each row of transitions involving a prime above $T$ is $O(R^{-4})$.
+
+\begin{lemma}\label{mass}
+For all $h\ge T$, from every initial state the total weight of paths of $h$ steps satisfying
+\begin{equation}\label{budget}
+ \sum_{i=1}^h\log m_i\le c_3 Gh
+\end{equation}
+is at most $\exp(-c_4 h/R^{1/4})$ for some absolute $c_4>0$ and large $T$.
+\end{lemma}
+
+\begin{proof}
+Use disjoint blocks of length $b=\lceil10 A_j\rceil$. Call a block cheap when its $g_{A_j}$ cost is at most $b\mu_j$. On words containing only primes up to $T$, the weight is bounded by the smooth probability at exponent one, so cheap blocks have row weight at most $e^{-10}$ by Lemma~\ref{geometric}. All other words in a block together cost $O(bR^{-4}\exp(O(bR^{-4})))=o(1)$ by specifying one nonsmooth position. Thus the weight of a cheap block is at most $e^{-9}$ for large $T$. Under \eqref{budget} at least half the $\lfloor h/b\rfloor$ full blocks are cheap. The union over choices costs at most $2^{\lfloor h/b\rfloor}$; the unrestricted remainder and other positions contribute at most $\exp(O(hR^{-4}))$. Multiplication of row bounds proves the claim.
+\end{proof}
+
+\section{Passage back to actual primes}\label{application}
+
+Choose $Y=\exp(A T R)$ with $A$ sufficiently large depending on $D$. We use the good labels and the weight $\wt(r)=1/(r(\log r)^\sigma)$ from \cite[Section 6]{short}. We recall the precise transfer needed. Except for a set of top primes $p\in[Y,x]$ with reciprocal sum $O_D(L^{-D-2})$, all paths in $[Y,x]$ ending at $p$ pass only through good vertices and have at most $A T$ links. This is the first step in the proof of \cite[Corollary 8]{short}; its good-path bound (9) also gives for a good $r\ge Y$
+\[
+ \sum_{\text{good paths from }r\text{ to }p\le x}\frac{\wt(p)}{\wt(r)}
+ \ll L^{1/2}.
+\]
+In particular, a family of possible vertices below $Y$ of reciprocal mass $B$ leads to a set of top primes of reciprocal mass at most $O(B L^{\sigma+3/2})$ after those exceptions are removed, provided the family consists of the last labels below $Y$. Indeed the one crossing has total relative mass at most $\sum_{m\le x}1/m\ll L$, and $1/p\le L^\sigma\wt(p)$. The same bound includes paths ending below $Y$.
+
+Consider a segment wholly in $(T,Y)$ with $h$ links. Its multipliers satisfy
+\[
+ \sum\log m_i\le\log Y= A T R.
+\]
+If $h\ge A T R/(c_3 G)$ this implies \eqref{budget}, with $h\ge T$ eventually. Starting from a specified bottom prime $q$ counts in a column of the transfer matrix. The sum over that column is bounded by $\phi(P)$ times the maximum row sum in Lemma~\ref{mass}. Indeed every actual segment gives a residue path in reverse order; the starting prime $q$ and the multiplier word determine the entire actual segment. If $r$ is the last vertex, then
+\[
+ \frac qr\le\left(\prod m_i\right)^{-1}
+       \le Y^{s'-1}\left(\prod m_i\right)^{-s'}.
+\]
+After summing $1/q$ over possible bottom primes, the reciprocal mass of the terminal vertices of all such segments of this length is bounded by
+\[
+ (1+\log Y)\,\phi(P)Y^{s'-1}\exp(-c_4 h/R^{1/4}).
+\]
+Here $\log\phi(P)=O(T)$ and $(s'-1)\log Y=4 A T\log R$. The saving has exponent at least $c_4 A T R^{3/4}/(c_3 G)$, which dominates $T\log R$. Summing over $h\ll \log Y$ and allowing the crossing and upper paths thus costs $O_D(L^{-D-2})$ in reciprocal mass. Apply this to the entire segment in $(T,Y)$, so that its terminal vertex is the last vertex below $Y$. Below $T$ there are only $O(\log T)$ links by doubling, plus at most two crossings in total. The asserted height bound now follows by multiplying the reciprocal exceptional mass by $x$.
+
+\paragraph{Carmichael iteration.}
+The height of a chain alone does not bound all costs of prime powers. We give the additional estimates. Put $W=\exp(T R/G)$. For a prime power $q^j\mid r-1$ at a prime $r$ call it excessive if $q^j> W$ and $j\ge2$. The primes $r\le x$ with some such divisor have reciprocal mass
+\[
+ \ll L\sum_{\substack{q^j>W\\ j\ge2}} q^{-j}
+ \ll L W^{-1/2},
+\]
+by counting $r=1+m q^j$. For $q\le\sqrt W$ the geometric sum at each $q$ is at most $2/W$; for larger $q$ sum $2/q^2$. The integers $n\le x$ themselves divisible by such a power number $O(xW^{-1/2})$.
+
+If the excessive vertex $r$ is in $(T,Y)$, we must allow any remaining portion of the segment before the crossing. For each fixed such $r$, use the unrestricted row-sum estimate, with the same conversion to a column, for $0\le h\ll\log Y$. This multiplies the starting reciprocal mass by at most
+\[
+ O(1+\log Y)\,\phi(P)Y^{s'-1}\exp(O((\log Y)R^{-4}))
+ =\exp(O_A(T\log R)).
+\]
+If $r\ge Y$, just apply the good-path estimate after the first exceptional labels have been discarded. If $r\le T$ an excessive divisor is impossible. Thus the top primes reached from these vertices have reciprocal mass $O_D(L^{-D-2})$, since $T R/G$ dominates $T\log R$. All integers divisible by one of the discarded top primes now cost $O_D(xL^{-D})$.
+
+The stopping time of $\lambda$ at a least common multiple equals the maximum of the stopping times of its arguments. This follows from the prime-power formula for $\lambda$, which also gives $L_\lambda(m)=O(1+\log m)$ deterministically. Follow any branch in the remaining integers. Until it first reaches a prime power of exponent at least two, each step is a link between distinct primes. At that first prime power the entire remaining cost is $O(\log W)$, since its size is at most $W$. This gives the second assertion of Theorem~\ref{main}. \hfill$\square$
+
+
+\section{A uniform consequence for chains from a fixed starting prime}\label{uniform}
+
+The finite-kernel estimate also gives a separate consequence that does not use the companion draft. For the smooth kernel on the primes up to $y$, every stationary probability $\nu_y$ satisfies
+\begin{equation}\label{finite}
+ \mathbb E_{\nu_y}\log d(B_0)\gg \exp(\gamma\ls y)
+\end{equation}
+with some absolute $\gamma>0$. Indeed take $j=\lfloor(\ls y)/10\rfloor$, so $A_j\le y$ for sufficiently large $y$. Lemma~\ref{geometric}, integrated in the initial state and with the length tending to infinity, gives $\mathbb E_{\nu_y}\log m\ge \mu_j$. Use $\mathbb E(\log m\mid B_0)\le 2\log d(B_0)$. No uniqueness or irreducibility assertion is required.
+
+Let $N(X;q)$ count prime chains with specified bottom prime $q$ and top at most $qX$, including the trivial chain. Use $\log_j$ for $j$ successive logarithms.
+
+\begin{corollary}\label{fixedstart}
+For some absolute $\gamma>0$, uniformly in $q$, as $X\to\infty$,
+\[
+ N(X;q)\le X\exp\left(\frac{\log X}{\log_2 X}
+ \left(\log_3 X-2\log_4 X-\gamma\ls X+O(1)\right)\right).
+\]
+\end{corollary}
+
+\begin{proof}
+The proof refines the row argument of \cite[Theorem 1]{fkl}. In this section write $L=\log X$, $T=\log L$, $R=\log T$ and take $y=L/T^2$. Put
+\[
+ j=\lfloor (\ls T)/10\rfloor,\quad b=\lceil 10 A_j\rceil,\quad
+ G=\exp(\gamma\ls T),
+\]
+\[
+ K=R-2\log R-\gamma\ls T+C,\qquad s'=1+K/\log y ,
+\]
+with $\gamma$ as small as required for $\mu_j\gg G$ and $C$ a sufficiently large absolute constant. We have $b\ll R^{1/4}$ and $K\sim R$. As in Section~7, the nonsmooth part of a row has mass at most
+\[
+ \Delta\ll e^{-K}/K\ll e^{-C}GR/T
+\]
+for all sufficiently large $X$. The full row has mass at most $1+\Delta$.
+
+In a smooth block of length $b$, under the exponent-one probabilities the chance that the log product exceeds $b\mu_j$ is at least $1-e^{-10}$ by Lemma~\ref{geometric} (the untruncated cost is no smaller). Weighting at exponent $s'$ reduces the mass of such words by a factor at most $\exp(-(s'-1)b\mu_j)$. Thus the smooth block has row sum at most $1-c bGR/T$ with some absolute $c>0$, since $bGR/T=o(1)$. The nonsmooth part of the block costs at most $b\Delta(1+\Delta)^{b-1}$. Choose $C$ to absorb this error. Summing the row bounds for all possible lengths by splitting into full blocks and a final incomplete block costs $O(T/(GR))$.
+
+For $q>y$, convert to a column at cost at most $\prod_{p\le y}p=\exp(O(y))$. A chain with multipliers $m_i$ and top at most $qX$ has $\prod m_i\le X$, so the count is at most $X^{s'}\exp(O(y))\,O(T/(GR))$. For $q\le y$ a chain has an initial part with labels at most $y$. There are at most $2^{\pi(y)}$ choices of that part since the labels are strictly increasing. Disregard its multiplier weight, which is at most one. The first crossing link costs at most $\sum_{m\ge1}m^{-s'}\ll T$, and the remaining path admits the same uniform column bound. Chains without a crossing are included by increasing the constant. Finally
+\[
+  (s'-1)L=\frac LT\left(R-2\log R-\gamma\ls X+O(1)\right)
+\]
+because $\log y=T-2R$, $R^2/T=o(1)$ and $\ls X=\ls T+2$. The remaining costs have logarithm $O(y+\log T)=O(L/T)$. This proves the bound.
+\end{proof}
+
+The term $-2\log_4 X$ is already available by optimizing the classical one-row treatment of the tail $O(e^{-K}/K)$. The additional saving $\gamma\ls X$ uses the multiscale estimate. This still falls short of the uniform linear bound conjectured in \cite[Conjecture 1]{fkl}.
+
+\section{Power savings for exceptionally long chains}
+
+A different choice of transfer scale gives a uniform power saving. This consequence uses neither the typical-height estimate nor the good-path estimates of the companion draft. Let $N_{\ge h}(X;q)$ count prime chains from the specified prime $q$ to endpoints at most $qX$, with at least $h$ links.
+
+\begin{corollary}\label{slow}
+For each $a>0$ there exists $\delta_a>0$ such that uniformly over all prime roots $q$ and $X\ge2$,
+\begin{equation}\label{slowbound}
+ N_{\ge a\log X}(X;q)\ll_a X^{1-\delta_a}.
+\end{equation}
+Possibly decreasing $\delta_a$, one also has
+\[
+ \#\{p\le x:H(p)\ge a\log p\}
+ +\#\{n\le x:L_\lambda(n)\ge a\log n\}\ll_a x^{1-\delta_a}.
+\]
+\end{corollary}
+
+\begin{proof}
+In Section~7 we can take $T$ to be an arbitrarily large \emph{fixed} parameter, with $R=\log T$, $G=\exp(\gamma\ls T)$. Fix it depending only on $a$ so that Lemma~\ref{mass} applies and
+\[
+ c_3 G\ge 2/a,\qquad s'-1=4\log R/R\le c_4 a/(4R^{1/4}).
+\]
+For $q>T$ each chain with $h\ge (a/2)\log X$ and endpoint at most $qX$ has multiplier product at most $X$, hence satisfies \eqref{budget}. For large $X$ we have $h\ge T$. Converting the matrix estimate to a column costs at most the fixed factor $\prod_{p\le T}p$. Therefore the number of these chains is
+\[
+ \ll_a X^{s'}\sum_{h\ge(a/2)\log X}\exp(-c_4 h/R^{1/4})
+ \ll_a X^{1-c_4 a/(4R^{1/4})}.
+\]
+If $q\le T$, there are at most $\pi(T)$ initial steps up to and including the first crossing of $T$. In a chain of length at least $a\log X$ this leaves at least $(a/2)\log X$ subsequent links for all large $X$. The number of initial portions up to the last label below or equal to $T$ is bounded in terms of $a$. Sum the crossing weight at exponent $s'>1$ at cost $O_a(1)$ and bound the remaining column by the same geometric series, with the single conversion factor $X^{s'}$ for the entire chain. Bounded $X$ is harmless uniformly in $q$ by the finite list of possible multipliers, with length bounded by $1+\log X/\log 2$. This proves \eqref{slowbound}.
+
+A path realizing $H(p)$ starts at two. Apply \eqref{slowbound} on $x^{1/2}<p\le x$ with $a/2$ in place of $a$, and bound smaller labels trivially.
+
+For integers $x^{1/2}<n\le x$, fix $0<\theta<1/2$ so small that $L_\lambda(v)\le(a/4)\log x$ for $v\le W=x^\theta$ and all sufficiently large $x$. Initial powers and reached powers exceeding $W$ with exponent at least two are treated as in Section~8. The initial exceptions cost $O(xW^{-1/2})$, and the primes $r$ introducing these powers have total reciprocal mass $O(W^{-1/2}\log x)$. For each $r$ the possible prime tops form a subset of endpoints of chains from $r$. By Corollary~\ref{fixedstart}, $N(U;r)\ll_\eta U^{1+\eta}$ uniformly for $U\ge1$. A sum by dyadic ratios therefore bounds the reciprocal mass of these endpoints up to $x$ by $O_\eta(x^\eta/r)$. Taking $\eta=\theta/4$ and summing over $r$, the number of integers divisible by such tops is $O_a(x^{1-\theta/4}\log x)$.
+
+In the remaining integers, the stopping-time bound $L_\lambda(n)\ge a\log n$ would force a prime divisor $p$ with $H(p)\ge(a/4)\log x-1$, by following a branch until the first proper prime power or termination. For large $x$ this implies both $H(p)\ge(a/8)\log p$ and $p\ge x^{a\log 2/16}$ by doubling. By the bound just proved on prime tops and dyadic summation, such divisors have reciprocal sum $O_a(x^{-\delta})$ for some $\delta>0$. This proves the final assertion.
+\end{proof}
+
+In particular, the set of top primes with $H(p)\ge a\log p$ has convergent reciprocal sum for every fixed $a>0$. This does not exclude a single infinite chain of bounded average logarithmic multiplier.
+
+\paragraph{Scope.}
+The factor $\exp(\gamma\ls T)$ is a genuine asymptotic saving. The proof uses a very sparse list of available scales. It does not give a useful explicit numerical bound at practical sizes or the conjectured leading constant. The finite block argument, including its two-time probability estimate and the variable-clock induction, is the new step relative to the stationary-law reduction. The main logarithmic-order conjecture remains open in this work.
+\begin{thebibliography}{9}
+\bibitem{fkl} K. Ford, S. V. Konyagin and F. Luca,
+\href{https://arxiv.org/abs/0904.0473}{Prime chains and Pratt trees},
+\emph{Geom. Funct. Anal.} \textbf{20} (2010), 1231--1258.
+\bibitem{mv} H. L. Montgomery and R. C. Vaughan,
+\href{https://doi.org/10.1112/S0025579300004708}{The large sieve},
+\emph{Mathematika} \textbf{20} (1973), 119--134.
+\bibitem{short} \emph{Short branches in prime chains and a bound for the typical height of Pratt trees}, companion research draft, 13 December 2026.
+\bibitem{station} \emph{A compactness obstruction to a logarithmic-order improvement}, companion research note, 13 December 2026. This note motivated the finite block argument.
+\end{thebibliography}
+\end{document}

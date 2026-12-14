@@ -1,0 +1,53 @@
+\section{The minimum rank when the smaller local rank is five}\label{five}
+
+We now pass from a single added first-side input to a whole complementary space. The argument uses a maximal rectangular subspace of the product-zero locus.
+
+\begin{thm}\label{five-main}
+For $a\ge5$ and $n\ge3$ there is no extreme PPT matrix with actual local ranks $(a,n)$ and rank $n+2$.
+\end{thm}
+
+In particular, for $n\ge5$ the least rank of an extreme PPT matrix with actual local ranks $(5,n)$ is $n+3$. The lower ranks through $n+1$ are excluded by \cite[Theorems 9 and 43 and Proposition 10]{CD}. Existence at $n+3$ is \cite[Theorem 57]{CD}. Thus Theorem~\ref{five-main} gives the lower bound in \cite[Conjecture 2(ii)]{CD} throughout this infinite family. The condition on actual local ranks is essential.
+
+\subsection{The maximal rectangle}
+
+Suppose to the contrary that $\rho$ is such an extreme PPT matrix. We use $A,B$ for the full first and second spaces, and $C,C'$ for their two Gram maps as in \eqref{gram}. Choose $0\ne y\in B$ maximizing the dimension of the zero space $U=\{u:C(u,y)=0\}$. Define
+\[
+ V=\{v:C(U,v)=0\},\qquad A=U\oplus H,\quad B=V\oplus Q,\quad
+ p=\dim H,\quad v=\dim V,\quad q=n-v .
+\]
+We use $v$ also for the dimension when no vector is indicated. By \cite[Theorem 36(i)]{CD} we have $\dim U\ge a+n-1-(n+2)=a-3$, since $n+2<a+n-2$. The rank-one obstruction of \cite[Proposition 38]{CD} gives $p\ge2$. Hence $p=2$ or $3$, and $\dim U\ge2$. The space $V$ contains $y$ and is proper by full first support.
+
+For each nonzero $h\in H$ the map $C(h,\cdot)$ on $V$ is injective. Otherwise some nonzero vector of $V$ is killed by all of $U+\C h$, contrary to maximality. Thus the product-free kernel bound on $H\otimes V$ gives $\dim C(H,V)\ge p+v-1$. By product-zero orthogonality $C(H,V)\perp C(U,B)$. The compression to $U\otimes B$ has actual local ranks $(\dim U,q)$, and by the local-rank inequality
+\begin{equation}\label{maxrectbound}
+ q\le\dim C(U,B)=q+s\le n+2-(p+v-1)=q+3-p .
+\end{equation}
+In particular $s=0$ or $1$; in the latter case $p=2$ and $\dim U\ge3$.
+
+Write $D_h$ and $D'_h$ for the orthogonal projections of $C(h,\cdot)$ and $C'(\bar h,\cdot)$ onto their respective old Gram spaces $C(U,B)$ and $C'(\bar U,B)$. They vanish on $V$. Put $N_h=C(h,\cdot)-D_h$ and write $F=C(U,B)^\perp$ inside the onto unprimed Gram space. Thus $N_h$ takes values in $F$, $\dim F=v+2-s$, and $N_h|_V$ is injective when $h\ne0$.
+
+\input{satellite-many}
+
+\subsection{The remaining case at \texorpdfstring{$s=1$}{s=1}}\label{five-two}
+
+Apply the second-side direct-sum decomposition from Section~\ref{four} to the old compression on $U\otimes Q$. The preceding arguments at $s=1$ already exclude a separable irreducible core with first local rank at least three, and a product-free irreducible core of first local rank three. These exhaust the cores of first local rank at least three, by \cite[Proposition 39 and Theorems 42 and 43]{CD} and the elementary local-rank bounds as in Section~\ref{four}. Here $q=2$ causes no extra case: then rank $q+1=3$ and first local rank at least three force equality with that larger local rank, where the pure-product decomposition is available. A first local rank of one cannot support a core with positive excess. Thus we may assume that the core has first support two.
+
+Use the fixed split into inner and external coordinates of Section~\ref{twocore} on $Q$. Explicitly, let $P\subseteq U^*$ be the two-dimensional span of the first functionals of the core. The inner space $B_{\rm in}\subseteq Q$ consists of the core coordinates and all product coordinates whose first functionals belong to $P$. Group the remaining product coordinates according to proportional first functionals, obtaining the external groups. At least one external group occurs, since $\dim U\ge3$. The mixed equations \eqref{cross} on the old second-side quotient show that $D_h,D'_h$ split on this same partition for every $h$, with external blocks $M_G(h),M_G(h)^*$ in the normalization of Section~\ref{twocore}.
+
+For each fixed $h\ne0$ change the representatives of $Q=B/V$ by subtracting the unique elements of $V$ that make their $N_h$ images orthogonal to $N_h(V)$. This is possible by injectivity and does not affect the old maps or either projected map. The resulting unprimed residual has rank at most one, since $\dim F=v+1$. It is therefore given by one scalar row $w_h$ in this complement, possibly zero. Restrict the full PPT matrix to the old first directions and $h$ on this complement. The diagonal identity gives \eqref{coreschur} with $w=w_h$ for these inputs. At most one external block is nonnormal for each $h$. If any external block is normal for every $h$, its whole family is simultaneously unitarily diagonalizable by the polarization argument above and a matching pure product row splits off in the full matrix. This is impossible. Since the normality loci are real algebraic, there must be exactly one external group, and it is nonnormal for $h$ in a dense open subset.
+
+For each $h$ in that subset, the nonnormal block already supplies a negative direction. So the inner difference $K$ of Section~\ref{twocore} is positive semidefinite. The proof of \eqref{coreincrement} and the subsequent comparison apply with the same inner spaces: they use only one added row, an old first support of dimension two on $B_{\rm in}$ and rank one above its second dimension. They give $K=0$. The cancellation argument after \eqref{coreincrement} therefore implies $w_h|_{B_{\rm in}}=0$. In the original fixed complement this says
+\begin{equation}\label{commonshift}
+ N_h b\in N_h(V)\qquad (b\in B_{\rm in}).
+\end{equation}
+It holds for every $h\ne0$ by continuity, or by vanishing of the maximal augmented minors.
+
+A single change of representatives suffices for \emph{all} $h$. For fixed $b\in B_{\rm in}$, let $v_b(h)\in V$ be the unique solution of $N_h v_b(h)=N_h b$. On each nonzero-minor chart Cramer's rule gives a regular homogeneous function of degree zero in $h$. These agree on overlaps by uniqueness. Thus $v_b(h)$ is a global regular map from $\mathbb P H$ to $V$, hence constant. The resulting $v_b$ depends linearly on $b$. Replace the inner space by $\{b-v_b:b\in B_{\rm in}\}$. The full Gram map on that space takes values in the old inner Gram space, by \eqref{commonshift} and the block description of $D_h$. On $V$ and the external group its outputs are orthogonal to that space. This is a nontrivial second-side direct sum, contradicting extremality.
+
+\input{five-last}
+
+\begin{proof}[Conclusion of Theorem~\ref{five-main}]
+The case $s=1$ is excluded by the preceding analysis of all possible irreducible cores. For $s=0$ with $\dim U\ge3$, the simultaneous normal-block argument applies. The only remaining parameters are $s=0,\dim U=2,p=3,a=5$, excluded in the last subsection. This proves the theorem.
+\end{proof}
+
+For $a,n\ge6$ the argument excludes rank $n+2$ and the symmetric rank $a+2$. It does not by itself exclude every rank below $a+n-2$ in those dimensions.
+

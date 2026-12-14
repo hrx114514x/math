@@ -1,0 +1,52 @@
+\subsection{The last two-dimensional old space}\label{fivelast}
+
+It remains to exclude an extreme full-local-rank matrix of rank $n+2$ with a largest first zero fiber $U$ of dimension two, $p=3$, $s=0$. Thus the full first dimension is five and $\dim C(U,B)=q=n-v$. We give the counting argument explicitly.
+
+\paragraph{A spanning fact at critical rank.}
+Let $F:\C^m\times\C^b\to E_0$ be bilinear with $m\ge3$, $b\ge2$ and $\dim E_0=m+b-2$. Assume its first slices are nonzero at every nonzero first input. Suppose that the kernel of $F(\cdot,y)$ has dimension at most one at every nonzero $y$ and that the projective product-zero set is a finite union
+\[
+ \bigcup_i\{[x_i]\}\times\PP B_i,\qquad
+ B_i=\ker F(x_i,\cdot),\qquad k_i=\dim B_i>0 .
+\]
+Use distinct $[x_i]$. Assume also that at every product zero the two derivative images from the two factors are disjoint. This holds for a PPT Gram map by the product-zero orthogonality. Then the $x_i$ span $\C^m$.
+
+To prove it, on $\PP^{m-1}\times\PP^{b-1}$ the zero scheme of the $m+b-2$ sections of $\OO(1,1)$ is clean along these disjoint components. The normal derivative has rank $(m-1)+(b-k_i)$ by the assumptions. The normal bundle on $\PP B_i$ is
+$\OO^{\oplus(m-1)}\oplus\OO(1)^{\oplus(b-k_i)}$.
+The same excess intersection calculation as in Lemma~\ref{count} gives
+\begin{equation}\label{wholecount}
+ \sum_i\binom{m+k_i-2}{m-1}=\binom{m+b-2}{m-1}.
+\end{equation}
+In fact the quotient by the normal derivative has total Chern class $(1+H)^{m+k_i-2}$ on the component, where $H$ denotes the hyperplane class.
+
+Suppose all the $x_i$ belong to a hyperplane. Restrict to that hyperplane on the first side, then project the output by a general one-dimensional kernel to dimension $m+b-3$. The two derivative images on each old component now span a space of dimension $(m-2)+(b-k_i)$. The union of its projectivizations on that component has dimension at most
+$(k_i-1)+(m-2+b-k_i-1)=m+b-4$, strictly below $\dim\PP E_0=m+b-3$. The projection therefore preserves the normal injection. Those components alone contribute
+\begin{equation}\label{smallcount}
+ \sum_i\binom{m+k_i-3}{m-2}\le\binom{m+b-3}{m-2}.
+\end{equation}
+For the inequality, perturb the projected section generally. The clean components give the indicated number of nearby zeros by the normal quotient calculation. All further zeros contribute nonnegatively. This argument does not require that the projection create no other zeros. Since $k_i<b$ by the nonzero-slice assumption, the ratio of the summands in \eqref{wholecount} and \eqref{smallcount} is
+$(m+k_i-2)/(m-1)<(m+b-2)/(m-1)$, strictly less than the ratio of the two totals. This contradicts \eqref{wholecount}, proving the spanning assertion.
+
+\paragraph{Two classes at every largest fiber.}
+For any largest first zero fiber $U'$ of dimension two, write $V'$ for its common second kernel and $q'=n-\dim V'$. The map on $(A/U')\otimes V'$ has no product zero by maximality, hence rank at least $3+\dim V'-1$ by the projective dimension theorem. Its Gram image is orthogonal to $C(U',B)$, forcing $\dim C(U',B)=q'$ by the local-rank bound. Thus the old compression is given by $q'$ pure products with second factors forming a basis. Its first functionals span a two-dimensional space, so they fall into at least two proportionality classes. If there were three or more, the negative-index and simultaneous-normality argument in Section~\ref{manyinputs} for $s=0$ would split a matched product row. That argument needs only three classes, regardless of the dimension of the old first space. Consequently there are exactly two classes at every such $U'$.
+
+In particular, if $0\ne u\in U'$ has $\ker C(u,\cdot)$ strictly larger than $V'$, it kills exactly one of the two classes. Writing $P_u$ for orthogonal projection onto $C(u,B)$, we have
+\begin{equation}\label{rigidslice}
+ P_u C(z,\cdot)\in\C\, C(u,\cdot)\qquad(z\in U').
+\end{equation}
+Indeed the surviving class has proportional first functionals, and the two classes give orthogonal Gram images. This is an identity of maps on the original $B$, independent of the chosen basis.
+
+\paragraph{Applying the spanning fact.}
+Return to $U$. Take independent $u_1,u_2$ in $U$ so that $u_1$ kills the first class and $u_2$ the second. Set $B_*=\ker C(u_1,\cdot)$ and $b_*=\dim B_*$. This space is $V$ together with the first class of second coordinates, so $b_*\ge2$. Consider
+\[
+ F:(A/\C u_1)\times B_*\longrightarrow C(u_1,B)^\perp,\qquad
+ F([z],y)=C(z,y).
+\]
+The product-zero identity gives the stated codomain. Its dimension is
+$n+2-(n-b_*)=b_*+2$, the critical value for $m=4$. The quotient can be realized by a complementary subspace, so the Gram matrix is PPT. No nonzero first input gives a zero slice: outside $U$ the slice on $V$ is injective, and in $U/\C u_1$ the nonzero input acts nontrivially on the first class. At each nonzero $y\in B_*$ the kernel in the first input has dimension at most one, since the original first kernel has dimension at most two and already contains $u_1$. The finite rectangle description of PPT product zeros therefore gives exactly the vertical components required for \eqref{wholecount}.
+
+Their first directions span the quotient. Lift each such direction to $z_i\in A$. For a corresponding nonzero $y_i\in B_*$ the space $\spn\{u_1,z_i\}$ is the entire original first zero fiber over $y_i$, by maximality of its dimension. Its common second kernel is a proper subspace of $B_*$ since $F([z_i],\cdot)$ is nonzero. Apply \eqref{rigidslice} to each lifted direction using the \emph{same} fixed $u_1$. By spanning and linearity,
+\[
+ P_{u_1} C(z,\cdot)\in\C\, C(u_1,\cdot)\qquad(z\in A).
+\]
+
+Finally this identity splits the matrix along the first input. The projection has the form $\ell(z)C(u_1,\cdot)$ with $\ell(u_1)=1$. Thus $C(\ker\ell,B)$ is orthogonal to $C(u_1,B)$. Relative to the first-side direct sum $\C u_1\oplus\ker\ell$ the two principal blocks are nonzero PPT summands. This contradicts extremality and excludes the last case.

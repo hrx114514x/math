@@ -1,0 +1,411 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{18344A}
+\definecolor{sea}{HTML}{006B71}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Prime chains and short links}}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace December 2026}
+\fancyfoot[C]{\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{inputH}{Cofactor estimate H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\wt}{\mathfrak w}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bigO}{O}
+\newcommand{\llog}{\log\log}
+\newcommand{\Prime}{\mathbb P}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\title{\vspace{-1.4cm}\color{ink}\bfseries Short branches in prime chains and a bound for the typical height of Pratt trees}
+\author{\small AI-generated research draft for independent mathematical review}
+\date{\small 13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each fixed $D>0$, we give an argument that the height of the Pratt tree of a prime $p$ is $O_D(\log\log p\,\log\log\log p)$ apart from $O_D(x/(\log x)^D)$ exceptions up to $x$. The proof controls the propagation of exceptional prime labels under the successor relation $q\mid r-1$. An upper sieve based on moments of primitive fractions treats large multipliers $(r-1)/q$. For small ones we group rooted paths at two stopping times. A two-variable sieve penalizes decreases in successive multiplier scales and controls the sum over whole paths. The same argument bounds the number of iterations of the Carmichael function needed to reach one by the same order for almost all integers. All external theorems used as inputs are published. This is an unrefereed draft.
+\end{abstract}
+
+\section{Statement and strategy}
+
+Write $q\prec r$ for primes $q,r$ with $q\mid r-1$. A chain is a sequence $q_0\prec q_1\prec\cdots\prec q_k$. We measure height by the number of edges, so $H(2)=0$ and $H(r)=1+\max_{q\prec r} H(q)$ for $r>2$. The convention of counting vertices changes the answer by one. For $Y\ge2$, let $H_{\ge Y}(p)$ be the maximum length of a chain ending at $p$ and lying entirely in $[Y,\infty)$, or zero for $p<Y$.
+
+Ford, Konyagin and Luca \cite[Theorem 4 and Conjecture 2]{fkl} proved that $H(p)\le(\log p)^{0.9503}$ for almost all primes, and conjectured normal order $e\log\log p$. The following bound reduces the gap on the scale of iterated logarithms, leaving the normal-order question open.
+
+\begin{theorem}\label{main}
+For fixed $D>0$ put $L=\log x$, $T=\log L$ and $Y=\exp(C_D T\log T)$. Then
+\[
+ \#\{x<p\le2x:H_{\ge Y}(p)>C_D T\}\ll_D xL^{-D}
+\]
+for a sufficiently large constant $C_D$. In particular,
+\[
+ \#\{p\le x:H(p)>C'_D\log\log p\,\log\log\log p\}\ll_D x(\log x)^{-D},
+\]
+where $p$ runs over primes at least $17$.
+\end{theorem}
+
+Bansemer and Breyer \cite[\S\S8.12--8.13]{bb} highlight the difficulties caused by very close successive primes on a chain and by exceptional moduli in a tree with many branches. We need only a one-sided estimate for successors, for which we develop an upper sieve with an adjustable moment order. The proof does not use the distribution hypotheses of \cite{bb}, the Riemann hypothesis or a conjectural prime-tuple estimate.
+
+On dyads $Q<q\le 2Q$ write $\ell=\log Q$, $U=\log\ell$. Call a set of primes $\calE$ negligible if for an absolute $c_0>0$ and all sufficiently large $Q$,
+\begin{equation}\label{ex}
+ \#\{q\in\calE:Q<q\le2Q\}\ll Q\exp(-c_0\ell/U).
+\end{equation}
+Finite unions and changes at finitely many primes preserve this property. It suffices to prove it on dyads with $Q$ a power of two, adjusting $c_0$ as needed.
+
+For a link $r=mq+1$ with $q>2$, write $u=\log q$ and call the link \emph{tiny} if $m\le u^b$, \emph{large} otherwise. The constant $b>30$ will be fixed in Section~\ref{s:large}. A block consists of one large link followed by an arbitrary run of tiny ones. We bound the sum of the weights
+\[
+ t^j\frac{\wt(r)}{\wt(q)},\qquad
+ \wt(s)=\frac{1}{s(\log s)^\sigma},
+\]
+for blocks of $j$ links from $q$ to $r$, summed over $j,r$ and the paths, with $1<t<2$ sufficiently close to $1$ and $\sigma$ sufficiently large. Our aim is a bound strictly less than one whenever the paths avoid a negligible set of prime labels.
+
+Three estimates are required. First, we control the total weight of the first link alone. Next, the weight of paths starting with a tiny step is controlled by a tree moment, using two stopping times. Finally, for nonempty tiny runs following a large step we sieve the entire block and exploit the ratio of successive multiplier scales. We give a parameter order at the end so that these estimates can be combined.
+
+\section{A high-moment upper sieve}\label{s:large}
+
+We require a one-sided estimate for the number of prime successors in one multiplier dyad. The argument below also gives an independent estimate for the upper tail of these counts.
+
+\begin{lemma}\label{ap}
+There is an absolute $B_0>10$ with the following property. Put $v=\log M$, $B_0 U\le v\le2\ell$, and $1\le H\le\ell/4$. Except for $O(Qe^{-H})$ primes $Q<q\le2Q$,
+\[
+ \#\{M<m\le2M:mq+1\in\Prime\}\ll M\left(
+ \frac{1+H/v}{\ell}+\frac{1}{v(1+\log(v/U))^2}\right).
+\]
+The constants are absolute.
+\end{lemma}
+\begin{proof}
+Write $w=1+\log(v/U)$, $k=\lceil 1000 H/v\rceil$, and
+\[
+ \log Z=\min\left(\frac{\ell}{8k},\,v w^2\right),\qquad z=Z^\xi
+\]
+for a sufficiently small fixed $\xi>0$. Then $\log Z\gg v$ and $k\ll1+\ell/v$. All constants in the argument are independent of $B_0$, which is fixed sufficiently large at the end.
+
+\paragraph{Upper weights.}
+There exist real weights $\lambda_s$ supported on squarefree $s\le Z$ with $\omega(s)\ll U^2$, such that
+\begin{equation}\label{upper}
+ |\lambda_s|\le1,\quad \sum_s\frac{\lambda_s}{s}\ll\frac{1}{\log Z},\quad
+ \ind_{(n,\prod_{p\le z}p)=1}\le\sum_{s\mid n}\lambda_s.
+\end{equation}
+Indeed split primes up to $z$ into $(z^{2^{-j-1}},z^{2^{-j}}]$, $j\ge0$. In each nonempty band use the even inclusion-exclusion truncation at $J_j=2(C+j)$ with an absolute large integer $C$. The truncated factors are nonnegative, so the product gives an upper bound. They have disjoint prime supports, giving coefficients of modulus at most one. Their product is supported on $s\le z^{\sum_j J_j2^{-j}}\le Z$ by the choice of $\xi$. There are $O(\log\ell)$ bands, giving the asserted bound on $\omega(s)$. Each reciprocal prime mass is bounded by an absolute constant by Mertens' theorem and each full product $\prod_p(1-1/p)$ over a band is bounded below. The truncated density thus costs a relative factor $1+O(2^{-J_j})$ since the omitted terms are bounded by $\sum_{i>J_j}C_1^i/i!$ for an absolute $C_1$. Multiplication gives the density bound in \eqref{upper}.
+
+We also use a more precise description. Each such $s$ has at most $J\ll w^2$ prime factors exceeding $\ell$, and its part composed of primes $\le\ell$ is at most $\exp(O(Uw))$. Indeed there are $O(1+\log^+(\log z/U))=O(w)$ bands down to the first with lower endpoint below $\ell$. At this crossing band and below, the logarithm of the product retained from band number $h$ counted from the crossing, beginning at $h=0$, is $O((w+h)U2^{-h})$. This covers also $z\le\ell$. Both bounds pass to divisors of $s$.
+
+\paragraph{An extension to all residues.}
+For each prime $p$ use the permutation $b\mapsto-b^{-1}$ of the nonzero residues and send $0$ to $0$. For squarefree $s$ let $w_s(q)$ be the image of $q$ under these permutations at every $p\mid s$, combined by the Chinese remainder theorem. This is a permutation modulo $s$, compatible under restriction to divisors. For prime $q>Q$ and $s\le Z$, we have $s\mid mq+1$ precisely when $m\equiv w_s(q)\pmod s$. The majorant we obtain from \eqref{upper} is
+\[
+  U(q)=\sum_s\lambda_s\sum_{M<m\le2M}\ind_{m\equiv w_s(q)\pmod s}.
+\]
+We define it this way for \emph{every} integer $q$, requiring the majorization of the prime count only for the primes in our dyad. This distinction permits comparison with genuinely uniform residues in the moment calculation.
+
+Write $e(x)=e^{2\pi i x}$, $V_r(a)=\sum_{M<m\le2M} e(am/r)$, and $c_r=\sum_{r\mid s}\lambda_s/s$. Fourier expansion and reduction of the fractions give
+\[
+ U(q)=V_1(0)c_1+
+ \sum_{1<r\le Z} c_r\sum_{a\bmod r}^{*} V_r(a)e(-a w_r(q)/r).
+\]
+A star denotes coprimality to $r$. Only squarefree $r$ with the preceding support restrictions occur, and $|c_r|\ll\ell/r$. The constant term is $O(M/\log Z)$. For $1<r\le M^{1/4}$, complete periods give $|V_r(a)|\le r$ on the primitive frequencies. Their combined contribution is $O(\ell M^{1/2})=o(M/\ell)$ uniformly. Let $F$ denote the remaining sum, with $r>M^{1/4}$.
+
+\paragraph{Averaging the moment.}
+Expand $|F(q)|^{2k}$, giving denominators $r_1,\ldots,r_{2k}$ with least common multiple $D$ and frequencies $a_i\bmod r_i$. Changing signs in the conjugated half permits us to use the single congruence
+\begin{equation}\label{cong}
+ \sum_{i=1}^{2k}\frac{a_i}{r_i}\in\mathbb Z.
+\end{equation}
+The frequency sum over $Q<q\le2Q$ is $Q$ times the indicator of \eqref{cong}, plus $O(D)$, since $w_D$ permutes all residues. For each $r$ the sum of absolute coefficients is $O(\ell M)$. Since $D\le Z^{2k}$ and there are at most $Z^{2k}$ denominator tuples, the total endpoint error is at most
+\begin{equation}\label{pererr}
+ Q^{1/2}(C_2\ell M)^{2k}.
+\end{equation}
+
+It remains to bound the term supported by \eqref{cong}. Each prime dividing $D$ must occur in at least two denominators by the primitivity of the frequencies. Fix such a tuple of denominators, then take absolute values and relax primitivity, keeping \eqref{cong}. Exactly $\prod_i r_i/D$ tuples remain. Indeed, writing the fractions in independent coordinates modulo $p$ for each $p\mid D$, one linear equation with all coefficients nonzero holds among the occurrences of $p$. Choose all but one local coordinate freely, then solve for the last.
+
+\paragraph{Recovering many independent coordinates.}
+There is a subset $I\subset[1,2k]$ with $|I|\ge k/3$ for which
+\[
+ d_i:=\prod_{\substack{p\mid r_i\\p\mid r_j\ \mathrm{for\ some}\ j\notin I}}p
+   \ \ge\ r_i^{1/4}\qquad(i\in I).
+\]
+To prove this, first include each index with probability $1/2$ independently. Conditional on including $i$, each of its primes has probability at least $1/2$ of occurring outside the random set. The expected logarithm of the displayed product is at least $(\log r_i)/2$, while its maximum is $\log r_i$. Thus at least a third of the conditional probability has product at least $r_i^{1/4}$. In expectation there are at least $k/3$ successful indices. Retaining just those indices for a suitable outcome can only increase their products.
+
+In the uniform distribution on the relaxed solutions of \eqref{cong}, for every prime used in one of the $d_i$ choose the last, dependent coordinate outside $I$. Choose the other dependent coordinates arbitrarily, one per remaining prime. Condition on all free coordinates except those at $(i,p)$ with $i\in I$ and $p\mid d_i$. The selected $a_i$ are then independent, each uniform in one residue class modulo $r_i/d_i$ within $\mathbb Z/r_i\mathbb Z$. This follows since any prime of a selected denominator that is not used for $d_i$ occurs only inside $I$, and has no unconditioned coordinates. The dependent coordinates outside $I$ need not be independent.
+
+Averaging $|V_{r_i}(a_i)|^2$ over the indicated class leaves only pairs of integers congruent modulo $d_i$, up to phases of modulus one. Thus its conditional mean is at most
+\[
+ 2M(1+2M/d_i)\ll M^{2-1/16},
+\]
+as $d_i\ge r_i^{1/4}>M^{1/16}$. Apply Cauchy's inequality to each selected slot, independence to their product, and the trivial bound $2M$ at other slots. The contribution of the denominator tuple to the normalized main term is at most
+\[
+ \frac{(C_4\ell M)^{2k}}{D}\exp(-k v/96).
+\]
+Here the factor $\prod r_i$ in the number of solutions cancels the denominators of the bounds for $c_{r_i}$.
+
+\paragraph{Summation.}
+The sum of $1/D$ over denominator tuples is bounded by
+\[
+ \exp(O(kUw))(J+1)^{2k}(2kJ)^{2kJ}
+ \left(1+\sum_{p\le Z}\frac1p\right)^{2kJ}
+ \le \exp(O(kU w^2)).
+\]
+Use the preceding size bound to count the small-prime part of each denominator and discard its contribution to $1/D$. For the remaining parts choose the lengths of the factor lists, partition their positions according to equal primes, and sum a single weight $1/p$ per class. Distinctness may be dropped in this last numerical sum. By Markov's inequality and \eqref{pererr}, the number with $|F(q)|>M/\ell$ is
+\[
+ \ll Q\exp(-kv/96+O(kU w^2))+Q^{1/2}\exp(O(k U)).
+\]
+Fix $B_0$ sufficiently large that $U w^2/v$ is uniformly small for $v/U\ge B_0$. The first exponent is at most $-kv/200\le-5H$, and the second term is at most $Q^{2/3}$, since $kU\ll U+\ell/B_0$. This proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{long}
+One can fix $b>30$ and $\sigma\ge1$ so that, outside a negligible set of primes $q$,
+\begin{equation}\label{lb}
+ \sum_{q\prec r\ {\rm large}}\frac{\wt(r)}{\wt(q)}\le 1/64 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $b>2B_0$. On $Q<q\le2Q$ use dyadic multiplier intervals $(M,2M]$. All intervals meeting the large range satisfy $v=\log M\ge bU/2$. For $v\le2\ell$ apply Lemma~\ref{ap} with $H=\eta_0\ell/U$ for fixed small $\eta_0>0$. The union over $O(\ell)$ intervals preserves negligibility. For $v>2\ell$ the Brun--Titchmarsh inequality \cite[Theorem 2]{mv} gives a pointwise bound $O(M/v)$. Since a link in the interval has mass ratio at most $M^{-1}(u/(u+v))^\sigma$, the total is at most an absolute constant times
+\[
+ \sum_{v=j\log2,\ j\ge1}\frac{u^\sigma}{(u+v)^{1+\sigma}}
+ +\frac{\eta_0}U\sum_{1\le j\le3\ell}\frac1j
+ +\sum_{\substack{v=j\log 2\\v\ge bU/2}}\frac{1}{v(1+\log(v/U))^2}
+ \ll\frac1\sigma+\eta_0+\frac1{\log b}.
+\]
+Choose $b,\sigma$ sufficiently large and $\eta_0$ sufficiently small.
+\end{proof}
+
+\section{Two sieve estimates for paths}\label{s:path}
+
+Fix $b$ as in Lemma~\ref{long}. All constants from now on may depend on this fixed choice. In counting rooted trees we fix the residue of the initial vertex modulo
+\[
+ P_0=\prod_{p\le\sqrt{\ell}}p .
+\]
+Write $Y_0=\sqrt{\ell}$, so $\log Y_0=U/2$ and $P_0=\exp(o(\ell))$. Every prime label in a realized tree is bigger than $Y_0$.
+
+\begin{lemma}\label{forms}
+Let $1\le k\le c_1\ell/U$ for an absolute sufficiently small $c_1$. Suppose $L_i(n)=a_i n+b_i$, $1\le i\le k$, are pairwise nonproportional with positive integral $a_i\le\exp(\ell^3)$ and nonnegative integral $b_i\le\exp(\ell^3)$. The number of $Q<n\le2Q$ in a prescribed residue class modulo $P_0$ for which all $L_i(n)$ are prime is at most
+\begin{equation}\label{sforms}
+ \frac{Q}{P_0}\left(\frac{C_6 k U}{\ell}\right)^k
+\end{equation}
+with an absolute constant $C_6$.
+\end{lemma}
+
+\begin{proof}
+The integer $\Delta=\prod_i a_i\prod_{i<j}|a_i b_j-a_j b_i|$ is positive with $\log\Delta=O(\ell^5)$. Each prime $\ell^6<p\le z=\exp(\xi_1\ell/k)$ not dividing $\Delta$ excludes exactly $k$ classes and is coprime to $P_0$. Here $\xi_1$ is an absolute small constant and then $c_1$ is taken small enough to ensure $z>\ell^6$. For a squarefree product $s$ of the selected primes the count in the prescribed class lying in forbidden classes at all the primes of $s$ is
+\[
+  \frac{Q}{P_0}\frac{k^{\omega(s)}}s+O(k^{\omega(s)}).
+\]
+Use the band construction of \eqref{upper} with truncation orders $J_j=2(C_7k+j)$. The sum of $k/p$ on each band is $O(k)$ and the density product on that band is at least $\exp(-O(k))$. The omitted tail is therefore a relative $O(2^{-J_j})$ on taking $C_7$ sufficiently large, by the exponential series. With $\xi_1$ sufficiently small, the support lies in $s\le Q^{1/4}$, and $k^{\omega(s)}\le s$ gives total endpoint error $O(Q^{1/2})$. The density product is at most
+\[
+ \prod_{\substack{\ell^6<p\le z\\p\nmid\Delta}}(1-1/p)^k
+ \le \left(\frac{C_8 U}{\log z}\right)^k
+\]
+by Mertens' estimate and $\sum_{p\mid\Delta,\ p>\ell^6}1/p\ll1/\ell$. The endpoint error is absorbed since $k\log(\ell/(kU))=O(\ell/U)$ and $P_0=\exp(o(\ell))$.
+\end{proof}
+
+A multiplier belongs to index $i\ge0$ if $V_i\le\log m<2V_i$, with $V_i=2^i\log 2$. We use two tests on links of a path. The \emph{local test} requires every label to be coprime to $P_0$, starting with any fixed unit residue. The \emph{prime test} requires every label to be prime and starts at an arbitrary odd prime. We sum the weight $\prod (t/m)$ over multipliers with specified indices, where $1<t<2$ is arbitrary. This weight dominates the path weight in Section~1.
+
+\begin{lemma}\label{tv}
+For $j\ge1$ successive indices $i_1,\dots,i_j$, the sum with the prime test is bounded by
+\begin{equation}\label{descent}
+ C^j 2^{-\frac12\sum_{h<j}(i_h-i_{h+1})_+}.
+\end{equation}
+For the local test the same estimate holds, with $C=C_b$, when $V_{i_h}\le 4bU$ for every $h$. As consequences:
+\begin{enumerate}[label=(\roman*),itemsep=2pt]
+\item Up to the same index cutoff $4bU$, either test gives a sum over all $j$-step paths bounded by $C_b^j U^{1/4}$.
+\item With the local test, a first step in $bU/2\le\log m\le FU$, $F\ge b$, followed by $j\ge1$ steps under the cutoff, has total weight at most $F C_b^{j+1}$.
+\item With the prime test, a first step with $\log m\ge FU$, $F\ge 8b$, followed by $j\ge1$ steps under the cutoff, has total weight at most $F^{-1/4} C_b^{j+1}$.
+\end{enumerate}
+All the bounds are uniform in the initial admissible label. In (ii) and (iii) only the last $j$ steps are under the cutoff.
+\end{lemma}
+
+\begin{proof}
+Here are details of the two-step estimate. Fix an initial label $n$ and first multiplier index with scale $V$. For a single step $m$, impose the exclusions $nm+1\not\equiv0\bmod p$ up to $z=\exp(\xi_2 V)$ in the prime test, and up to $z=\min(Y_0,\exp(\xi_2 V))$ in the local test. Write $W_V=V$ and $W_V=\min(V,U)$ respectively. Over a dyad $M<m\le2M$ inside the index range, the count is $\ll M/W_V$. If the next multiplier $h$ is fixed, impose the same exclusions on $h(nm+1)+1$ as well. The count is then
+\[
+ \ll \frac{M}{W_V^2}\frac{h}{\phi(h)} .
+\]
+Indeed, at $p\nmid n$ the two classes are distinct unless $p\mid h$, in which case only the first is forbidden. With the prime test we may omit $p=n$ at a bounded cost, and with the local test there is no such prime. These upper bounds follow from the same band construction in dimension one or two with $\xi_2$ small and support at most $M^{1/4}$: for $p\ge3$ use $1-2/p\le(1-1/p)^2$, omitting $2$ altogether. The endpoint error $O(M^{1/2})$ is harmless. Truncated dyads are bounded by full dyads or the same sieve on their subinterval, and bounded $V$ is covered trivially.
+
+There are $O(V)$ dyads. Thus a first step of scale $V$ costs $O(V/W_V)$ in harmonic weight, while a pair of scales $V,W$ costs
+\begin{equation}\label{pair}
+ \ll \frac{VW}{W_V^2}
+\end{equation}
+by summing $1/\phi(h)$ for $W\le\log h<2W$. The latter sum is $O(W)$ by the identity $h/\phi(h)=\sum_{d\mid h}\mu^2(d)/\phi(d)$ and convergence of $\sum_d 1/(d\phi(d))$. On the stated ranges individual steps therefore cost $O_b(1)$ and pairs cost $O_b(\min(1,W/V))$. Of the odd and even adjacent pairs choose the disjoint system covering at least half the sum of the descents. Sum the disjoint singles and pairs in path order, using uniformity in the starting label, to obtain \eqref{descent}.
+
+Put $\mathrm{TV}=\sum_{h<j}|i_{h+1}-i_h|$. The power of two in \eqref{descent} is exactly $2^{-\mathrm{TV}/4+(i_j-i_1)/4}$. Summing first the differences with their geometric weights and then $2^{-i_1/4}$ gives (i), since $2^{i_j}\ll_b U$. For (iii) the first index instead satisfies $2^{i_1}\gg FU$, so the last sum is $O((FU)^{-1/4})$.
+
+For (ii), sum the initial scale over $bU/4\le V\le FU$. Its single cost is $O_b(F)$, and its first pair with scale $W$ costs $O_b(F W/U)$ by \eqref{pair}, since the sum of $V$ over these indices is $O(FU)$. Regard the initial index as fixed at the highest index of scale at most $4bU$. The same odd-even pairing proof then works with an extra overall factor $F$; the sum over the differences is geometric with no boundary loss since the last index cannot exceed this chosen initial one.
+\end{proof}
+
+\section{Stopping the tiny runs}\label{s:tiny}
+
+Within a tiny run from an initial prime $q$, write $u=\log q$. Stop at the first ratio $r/q\ge u^4$, giving the \emph{first frontier}. The \emph{second frontier} is reached after exactly $h=\lfloor\xi_3\log u\rfloor$ further tiny steps, with $\xi_3>0$ small and absolute. Paths that terminate earlier simply do not reach this frontier. Write $A(q)$ for the total weight $t^j q/r$ of paths of $j$ tiny steps ending strictly before the second frontier, including the empty path. Let $F(q)$ be the total weight of paths stopped on the second frontier. These definitions sum over prime labels, initially without exclusions. Every one of these paths has length at most $10\log u$ and all its labels are at most $q\exp(O_b((\log u)^2))$. Indeed the multiplier is at least two, the overshoot at the first frontier is at most $u^{b+1}$, and for the next $h$ steps the logarithm of the label stays below $2u$ by induction.
+
+\begin{lemma}\label{tiny}
+One can fix $1<t<2$ and $\xi_3>0$ so that $A(q)\le u^{1/4}$ for all large $q$, and $F(q)\le u^{-1}$ except on a negligible set. After discarding these exceptions and all sufficiently small primes, let $B(q)$ be the total weight $t^j q/r$ over tiny paths through retained primes starting at a retained $q$. Then
+\[
+ B(q)\le A(q)+2u^{-1/2}\le u^{1/2}.
+\]
+The statement persists under further exclusions.
+\end{lemma}
+
+\begin{proof}
+Take $t=2^\eta$ with $\eta>0$ small. The uniform bound of Ford, Konyagin and Luca \cite[Theorem 1]{fkl} gives $O_\eta(R^{1+\eta})$ paths from any prime $q>2$ to endpoints at most $Rq$, for $R>20$; smaller $R\ge2$ are covered by the bounded number of possible multiplier lists. As $2^j\le r/q$, summing over dyads gives total weight $O_\eta(R^{2\eta})$. The first frontier ratios are at most $u^{b+5}$. Take $\eta$ so small that $2(b+5)\eta<1/16$. The cost of all continuations of at most $h$ steps after a fixed first frontier vertex, measured from it, is $\le u^{1/16}$ for large $u$ by Lemma~\ref{tv}(i), upon fixing $\xi_3$ sufficiently small. Therefore $A(q)\le u^{1/4}$. Each first frontier vertex carries weight at most $u^{-4(1-\eta)}$ and all its second frontier descendants have combined weight at most $u^{-3}$ measured from $q$.
+
+On $Q<q\le2Q$ take $k=\lfloor\delta_1\ell/U^2\rfloor$, with $\delta_1>0$ to be chosen. If $F(q)>u^{-1}$, then the sum of products of weights of ordered $k$-tuples of second frontier paths with distinct first frontier ancestors is at least $(4\ell)^{-k}$. At each choice the excluded mass is at most $ku^{-3}<1/(2u)$. The union tree of a tuple has exactly $k$ leaves and $j$ nonroot vertices with
+\[
+ (\xi_3/2)Uk\le j\le 12Uk
+\]
+for large $Q$, since the last $h$ steps are disjoint. Distinct paths cannot merge: all labels are below $Q^2$ and any such prime has at most one predecessor larger than $Q$. Ordering siblings by their labels and recording the depth-first contour as a binary word gives at most $4^j$ plane shapes and $k!$ ways to order the leaves.
+
+Fix the starting residue modulo $P_0$. Each choice of multipliers gives $j+1$ linear forms in $q$, including $q$ itself. They have coefficients at most $\exp(O_b(U^2))$ and are pairwise nonproportional for any realized description: their values are distinct primes, and proportional forms would have a common primitive form taking a value at least $q$. All multipliers must also pass the local test. Lemma~\ref{forms} applies after fixing $\delta_1$ small, since $(j+1)U/\ell\le 13\delta_1$.
+
+The weight of an edge used $s\ge1$ times is bounded by $(t/m)^s\le t/m$. Decompose the plane tree into at most $2k$ directed paths by splitting at branch vertices. The number of branch vertices is at most $k-1$. For each path of length $j'$ the sum of local multiplier weights is at most $C_b^{j'}U^{1/4}$ by Lemma~\ref{tv}(i). Indeed $m\le(2u)^b$ so the index cutoff holds for large $Q$. The bound is uniform in the parent's residue, so it applies successively to the different paths in the tree. Dropping the frontier restrictions after applying the root-count bound, the resulting weight sum for the shape is at most $C_b^j U^{k/2}$.
+
+Summing over the $P_0$ starting residues, the number of excluded roots is at most
+\[
+ Q(4\ell)^k k!\,U^{k/2}
+     \sum_{j\ge(\xi_3/2)Uk} (C_b'\delta_1)^j .
+\]
+The series extends a geometric majorant on the actual finite range. The logarithm of the prefactor after $Q$ is at most $4Uk$ for large $Q$. Fix $\delta_1$ so small that the last bound is $\ll Q\exp(-Uk)$. This proves \eqref{ex}.
+
+Finally count retained paths up to any finite length by induction. Their total weight after reaching the second frontier and allowing continuations is at most $F(q)(2u)^{1/2}\le2u^{-1/2}$, since the frontier labels have logarithm at most $2u$ and themselves must be retained. This proves the assertion on $B(q)$ by passage to the increasing limit.
+\end{proof}
+
+\section{Large first multipliers with short continuations}
+
+\begin{lemma}\label{attach}
+Except for a negligible set of primes $q$,
+\[
+ \sum_{q\prec r\ {\rm large}}\frac qr (A(r)-1)\le 1/32 .
+\]
+\end{lemma}
+
+\begin{proof}
+We count the first step $r=mq+1$ with weight $1/m$, followed by a nonempty tiny path of length $j$ contributing to $A(r)$, with weight at most the product of $t/h$ over its successive multipliers $h$. Work on $Q<q\le2Q$.
+
+\paragraph{Very large multipliers.}
+First let $\log m>\sqrt{\ell}$. Use a direct upper sieve in the first multiplier. Fix a dyad $M<m\le2M$ with $v=\log M\ge\sqrt\ell/2$. Then $u\ll v^2$. For given subsequent multipliers $h_i\le (C v^2)^b$, the $j+1$ forms starting with $mq+1$ are linear in $m$ and pairwise nonproportional: the ratio of constant to leading coefficient strictly increases under $s\mapsto h_i s+1$. Their coefficients are at most $\exp(v^3)$ since $j=O(\log v)$. Sum Lemma~\ref{forms} at scale $M$ over all starting residues to get a bound
+\[
+ M\left(\frac{C_b(j+1)\log v}{v}\right)^{j+1}.
+\]
+The harmonic sum over each $h_i$ costs $O_b(\log v)$. Thus the weighted total, summed over $1\le j\ll\log v$, is $O_b((\log v)^5/v^2)$ by a geometric majorant. Summing over the dyads $v=i\log2\ge\sqrt\ell/2$ gives $o(1)$.
+
+\paragraph{A drop in multiplier scale.}
+Now take $\log m\le\sqrt\ell$, so $j\le 12U$ and subsequent scales are at most $4bU$. For $j\ge1$ put $F_j=F_* E^j$ with $F_*\ge 8b$. By Lemma~\ref{tv}(iii) the contribution from $\log m\ge F_j U$ is at most $C_b^{j+1} F_j^{-1/4}$. Choose $E$ and then $F_*$ sufficiently large that the sum over $j\ge1$ is below $1/128$. This step is deterministic for each $q$.
+
+\paragraph{The other first multipliers.}
+Let $R_j(q)$ be the remaining sum for length $j$, using $1/m$ and the original path weight $t^j r/p$ where $p$ is the endpoint. Thus $\log m$ lies between $bU/2$ and $\min(\sqrt\ell,F_j U)$ and $m>u^b$. Fix $\tau_j=1/(256(j+1)^2)$. Take
+\[
+ k=\left\lfloor\frac{\delta_2\ell}{(j+1)U}\right\rfloor,\qquad s=(j+1)k,
+\]
+where $\delta_2>0$ will be small. For each first multiplier the weight is at most $A(r)/m\le (2u)^{1/4}u^{-b}$. If $R_j(q)>\tau_j$, the sum of products of weights over ordered $k$-tuples of these paths with different first multipliers is therefore at least $(\tau_j/2)^k$. Indeed even $k$ discarded multipliers cost $o(U^{-2})$.
+
+All vertices of a realized tuple are below $Q^2$, since $\log m\le\sqrt\ell$ and the following $j$ multipliers have logarithmic sum $O_b(U^2)$. Again predecessor uniqueness shows that the paths are disjoint after their first vertex $q$. There are $s+1$ nonproportional linear forms in $q$ of the size required in Lemma~\ref{forms}. For a fixed starting class modulo $P_0$, the local harmonic weights sum to at most $(F_j C_b^{j+1})^k$ by Lemma~\ref{tv}(ii). Here we enumerate the $k$ paths in order, each of the same prescribed length, so there is no permutation factor. The number of roots with $R_j(q)>\tau_j$ is bounded, after summing over the residue classes, by
+\[
+ Q\left(\frac{2 F_j C_b^{j+1}}{\tau_j}\right)^k
+     (2 C_6\delta_2)^{s+1}.
+\]
+As $F_j=F_*E^j$ and $\tau_j^{-1}=256(j+1)^2$, one fixed sufficiently small $\delta_2$ makes this $O(Q e^{-2s})$ simultaneously for all $j$. We have $s\ge\delta_2\ell/(2U)$ for large $Q$. Taking the union over $j\le12U$ still gives \eqref{ex}, and $\sum_{j\ge1}\tau_j<1/128$. Adding the three estimates proves the lemma.
+\end{proof}
+
+\section{Contraction and truncation}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix $b,\sigma$ by Lemma~\ref{long}. The constants in Lemma~\ref{tv} are uniform over $1<t<2$, so we can then choose $t,\xi_3$ and $\delta_1$ for Lemma~\ref{tiny}, followed by $E,F_*,\delta_2$ for Lemma~\ref{attach}. Let $\calE$ be the union of the three negligible sets and the primes below a sufficiently large fixed threshold. Call the remaining primes good.
+
+Count only paths through good vertices. A block starting at $q$ takes a large step to $r$ and then any number of tiny steps. Its total weight summed over all choices, including all lengths, is at most
+\[
+ t\sum_{\substack{q\prec r\ {\rm large}\\ r\ {\rm good}}}
+ \frac{\wt(r)}{\wt(q)} B(r)
+ \le t\left( \frac{1+2u^{-1/2}}{64}+\frac1{32}\right)
+ \le\frac12 .
+\]
+Indeed $B(r)$ omits the logarithmic tilt on the tiny links, which can only increase the bound. Apply Lemma~\ref{tiny} to $B(r)$, then Lemma~\ref{long} to the constant and tail terms and Lemma~\ref{attach} to $A(r)-1$.
+
+Every good path decomposes uniquely into an initial run of tiny steps and a sequence of blocks. By multiplicativity of path weights, the sum of $t^j\wt(p)/\wt(q)$ over all good paths from $q$ to $p$, summed also over $j,p$, is at most
+\begin{equation}\label{allpaths}
+ B(q)\sum_{i\ge0}2^{-i}\le 2(\log q)^{1/2}.
+\end{equation}
+This sum counts each path even if distinct paths have the same endpoint. One may first sum over finite truncations and pass to the limit by monotonicity.
+
+Write $Y=\exp(C_D T\log T)$. Consider first paths in $[Y,2x]$ with an exceptional vertex and top prime $p\in(x,2x]$. Start at their last exceptional prime $q$ in the increasing direction. Allow the zero-step case. Otherwise the first link is unrestricted, with
+\[
+ \sum_{\substack{q\prec r\\r\le2x}}\frac{\wt(r)}{\wt(q)}
+ \le\sum_{m\le2x/q}\frac1m\le 2L.
+\]
+All subsequent vertices are good, so \eqref{allpaths} applies. Dropping $t^j\ge1$, the total endpoint weight is bounded by
+\[
+ (1+O(L^{3/2}))\sum_{\substack{Y\le q\le 2x\\q\in\calE}}\wt(q)
+ \ll L^{5/2} \exp(-c_2 C_D T).
+\]
+Here we summed \eqref{ex} over $O(L)$ dyads and used $(\log(Y/2))/\log\log(Y/2)\sim C_D T$ for fixed $C_D$. Each top prime has weight at least $1/(2x(\log(2x))^\sigma)$. Choosing $C_D$ sufficiently large gives $O_D(x L^{-D})$ top primes.
+
+For good paths of at least $J=\lceil C_D T\rceil$ steps, sum \eqref{allpaths} times $\wt(q)$ over all good $q\in[Y,2x]$. The number of possible top primes is at most $O(xL^{\sigma+3/2}t^{-J})$. Increasing $C_D$ if necessary proves the truncated estimate.
+
+Below $Y$ a path has at most $1+\log Y/\log 2$ links since every successor of an odd prime $q$ exceeds $2q$. At most one link crosses $Y$. This proves the bound on the full height on $(x,2x]$. Summing over the dyads above $\sqrt x$ and counting smaller primes trivially gives the stated result.
+\end{proof}
+
+\section{A consequence for iterating the Carmichael function}
+
+Let $\lambda(n)$ denote the exponent of the group of units modulo $n$, with $\lambda(1)=1$, and let $L_\lambda(n)$ be the least $k\ge0$ such that $\lambda^{\circ k}(n)=1$. Harland \cite{harland} studied this stopping time and the role of prime-power divisibility along chains. We can include large prime powers in the exceptional-set estimate without imposing another sieve hypothesis.
+
+\begin{corollary}\label{carmichael}
+For every fixed $D>0$, all but $O_D(x/(\log x)^D)$ integers $17\le n\le x$ satisfy
+\[
+ L_\lambda(n)\ll_D\log\log n\,\log\log\log n.
+\]
+\end{corollary}
+
+\begin{proof}
+Keep $L=\log x$, $T=\log L$ and $Y=\exp(C_D T\log T)$, increasing $C_D$ as needed. For a set $\mathcal A$ of primes in $[Y,x]$ write $s(\mathcal A)=\sum_{r\in\mathcal A}1/r$. A set of possible top primes with reciprocal sum $s$ divides at most $xs$ integers up to $x$.
+
+By the same last-exception argument used above, the top primes $p\in[Y,x]$ reached from at least one exceptional prime in $[Y,x]$ have reciprocal sum
+\[
+ \ll L^{\sigma+5/2}\exp(-c_2 C_D T).
+\]
+Indeed $1/p\le L^\sigma\wt(p)$ throughout the interval. Good paths with at least $J=\lceil C_DT\rceil$ links and all vertices above the cutoff have top primes of reciprocal sum $\ll L^{\sigma+3/2}t^{-J}$. These sums are $O_D(L^{-D})$.
+
+Now let $\mathcal A$ consist of primes $r\in[Y,x]$ such that either $q^2\mid r-1$ for some prime $q\ge Y$, or $q^h\mid r-1$ for a prime $q<Y$ and an exponent $h$ with $q^h\ge Y^2$. Then
+\[
+ s(\mathcal A)\le(1+L)\left(\sum_{q\ge Y}\frac1{q^2}
+       +\sum_{q<Y}\ \sum_{h:\ q^h\ge Y^2}\frac1{q^h}\right)
+ \ll L/Y.
+\]
+For the inner sum use the geometric series beginning at the first eligible exponent. By \eqref{allpaths} the top primes reached along good paths from such vertices have reciprocal sum at most $2L^{\sigma+1/2}s(\mathcal A)=O_D(L^{-D})$. Finally the integers $n\le x$ which themselves have either kind of prime-power divisor number $O(x/Y)$ by the same divisor sums. Remove all of these exceptions.
+
+The identity $\lambda(\operatorname{lcm}(a,b))=\operatorname{lcm}(\lambda(a),\lambda(b))$ follows from the prime-power formula for $\lambda$. Thus the stopping time of an integer is the maximum of the stopping times of its exact prime-power factors. Also $L_\lambda(m)\ll1+\log m$ deterministically: $\lambda(m)$ is even for $m>2$, and $\lambda(m)\le\phi(m)\le m/2$ for even $m$. Follow any branch from the initial prime powers of a remaining $n$. Above $Y$, every prime power with base at least $Y$ has exponent one, so each iteration there replaces $r$ by an exact prime-power factor of $r-1$. There can be fewer than $J$ transitions between bases at least $Y$. On first reaching a base below $Y$, its full power is less than $Y^2$, whether it occurs initially or after a transition. From then on the deterministic bound applies. Hence $L_\lambda(n)\le J+O(1+\log Y)$. Counting $n<\sqrt x$ trivially lets us replace $x$ by $n$ in the displayed bound.
+\end{proof}
+
+\paragraph{What remains.}
+The cutoff here depends on the number of exceptional roots reaching the top. At scale $Q$ the loss of $\log\log Q$ in the exponent of \eqref{ex} enters both in the upper sieve summed over multiplier dyads and in sieving the vertices of rooted trees. The conjectural asymptotic with constant $e$ remains out of reach of this bound.
+
+\paragraph{Provenance.}
+Several AI agents contributed to this draft. In particular, parallel calculations led to a multiplicative-character variant of the upper sieve, the stopping rule for tiny branches, and the two-step penalty for a drop in multiplier scale. A preliminary argument used the cofactor estimate of Hughes \cite{hughes}, which is not used here.
+
+\begin{thebibliography}{9}
+\bibitem{fkl}
+K. Ford, S. V. Konyagin and F. Luca,
+\href{https://arxiv.org/abs/0904.0473}{Prime chains and Pratt trees},
+\emph{Geom. Funct. Anal.} \textbf{20} (2010), 1231--1258.
+\bibitem{mv}
+H. L. Montgomery and R. C. Vaughan,
+\href{https://doi.org/10.1112/S0025579300004708}{The large sieve},
+\emph{Mathematika} \textbf{20} (1973), 119--134.
+\bibitem{bb}
+J. Bansemer and D. Breyer,
+\href{https://doi.org/10.5281/zenodo.24986379}{Shifted primes: further consequences of a bilinear hypothesis},
+preprint, 8 December 2026, especially Sections 8.12--8.13.
+\bibitem{hughes}
+S. D. Hughes,
+\href{https://arxiv.org/abs/2612.15815v1}{Two-point Chowla and multiplicative functions at shifted primes},
+preprint, 9 December 2026.
+\bibitem{harland}
+N. Harland,
+\href{https://arxiv.org/abs/1203.4791}{The number of iterates of the Carmichael lambda function required to reach 1}, 2012, arXiv:1203.4791.
+\end{thebibliography}
+\end{document}

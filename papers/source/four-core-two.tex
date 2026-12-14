@@ -1,0 +1,36 @@
+\subsection{A two-dimensional first support in the irreducible core}\label{twocore}
+
+We give the remaining argument when the old matrix $\sigma$ of rank $n+1$ is a $B$-direct sum of pure products and a $B$-irreducible core of local ranks $(2,q)$ and rank $q+1$. Nothing in this case assumes that the core is entangled. After local changes the second space splits into a core coordinate space $Q$ and private product coordinates $j$. On the old first space $A$ the first factors of the core span a two-dimensional space $P\subseteq A^*$ of linear functionals. Each product coordinate has a nonzero first functional $\lambda_j$. Group proportional functionals and normalize them within each group by rescaling the corresponding second coordinates. Both old Gram spaces split orthogonally by their old direct summands. On a product group the two maps are
+\[
+ C(x,v)=\lambda_j(x)v,\qquad C'(\bar x,v)=\overline{\lambda_j(x)}v.
+\]
+These expressions use the corresponding copies of the coordinate space in the two output spaces.
+
+Call a group external if $\lambda_j\notin P$. There is at least one by full first support in the old matrix. Let $B_{\rm in}$ consist of $Q$ and the remaining product coordinates. Write $n_0=\dim B_{\rm in}$. The old first support on $B_{\rm in}$ has dimension two. For the added row $h$ let $D,D'$ denote its projections to the old Gram spaces. The new row on the unprimed side has one further scalar row $w$, since the rank increases from $n+1$ to $n+2$.
+
+\paragraph{Separation of the external groups.}
+The mixed equations imply that each external group is preserved by $D,D'$ and receives no contribution from other inputs. For two different product groups this follows by testing an old first vector that kills one functional but not the other. For an external group and the core, take an old first vector annihilating $P$ but not the external functional. Testing a core column against a column of the external group in both orders first kills the projections from the core inputs into that group in both Gram representations. The same equations with arbitrary old first vectors then kill the reverse projections, because the core columns span the core Gram spaces. On the external group $G$ the two projected blocks are $M_G$ and $M_G^*$ by the mixed equations. Write $D_0,D'_0$ for the inner blocks.
+
+The bottom diagonal constraint in the primed Gram representation gives
+\begin{equation}\label{coreschur}
+ w^* w+\left[\left(\bigoplus_{G\ {\rm external}}
+       (M_G^*M_G-M_G M_G^*)\right)
+       \oplus (D_0^*D_0-(D'_0)^*D'_0)\right]\succeq0 .
+\end{equation}
+In \eqref{coreschur} the first term is on the whole second space and the remaining matrices form one block diagonal matrix. This follows by subtracting the contribution of the old primed Gram columns from the new diagonal block. If $M_G$ is normal, the unprimed Gram rows on that group alone give a PPT summand, whose partial transpose is supplied by precisely the matching primed rows. Removing those rows in both Gram representations leaves a PPT remainder. Both terms are nonzero and nonproportional. Otherwise the trace-zero nonzero commutator has a negative eigenvalue. A single scalar row $w$ cannot correct two negative directions. Thus we need consider only one external group, with nonnormal matrix, and
+\[
+ K=D_0^*D_0-(D'_0)^*D'_0\succeq0 .
+\]
+
+\paragraph{The inner extension has no rank increment on transposition.}
+Use just the old inner Gram columns and $D_0$ for the added row, omitting $w$. This gives a matrix $T$ of rank $n_0+1$. Its old compression $T_0$ has the same rank. The mixed equations and $K\succeq0$ give a primed Gram factor by adjoining rows of a Gram factorization of $K$ to the projected row $D'_0$. Since the old columns span their old output, this proves
+\begin{equation}\label{coreincrement}
+ \rank T^\Gamma=\rank T_0^\Gamma+\rank K .
+\end{equation}
+We show $\rank T^\Gamma\le\rank T_0^\Gamma$.
+
+If $T$ has first local rank two, the new row in the effective first space is a linear combination of the old rows, and removing it preserves both ranks. Otherwise its first local rank is three. Strip off $B$-direct pure product summands using \cite[Proposition 39]{CD}, continuing until the remaining matrix is $B$-irreducible or has first rank at most two. To be explicit, when the remaining first rank is three, every nontrivial $B$-direct splitting has a rank-equals-second-dimension summand by additivity of ranks and the bound by local ranks. Such a summand separates into pure product summands by \cite[Proposition 10]{CD}. Thus the same stripping applies in the separable case. The process preserves the difference one between rank and second local dimension on the remaining matrix.
+
+Each stripped pure product stays nonzero on restriction to the two old effective first coordinates, since the original restriction $T\mapsto T_0$ loses no rank. The direct-sum structure on the second side is preserved, and the remaining old restriction still has full second local rank and retains its original rank. Both partial-transpose ranks decrease by one per stripped product. The remaining old restriction has first rank at least two, since its rank exceeds its second dimension. If the new remainder has first rank two, the restriction again preserves both ranks. If it has first rank three, write $q_0$ for its second dimension. Its rank is $q_0+1$. The $B$-irreducible remainder is either a sum of $q_0+1$ products by \cite[Proposition 39]{CD}, or its range has no product vector. In the latter case $q_0\ge3$ by the local-rank bound and separability at equality, and Theorem~\ref{main} applies. In both cases the new partial transpose has rank at most $q_0+1$. The old restriction has partial-transpose rank at least $q_0+1$: otherwise its partial transpose would have rank at most its second local rank and so would be a sum of at most $q_0$ products by \cite[Theorem 9 and Proposition 10]{CD}, impossible before transposition. This proves the comparison including all stripped terms.
+
+By \eqref{coreincrement}, $K=0$. If $w$ has nonzero restriction to $B_{\rm in}$, an inner vector can be added to a negative direction of the external commutator to cancel $w$ while preserving the negative value in \eqref{coreschur}. This contradicts positivity. Hence $w$ is supported only on the external group. The full matrix is then a $B$-direct sum with the nonzero inner PPT block $T$ and the nonzero external principal block. It is not extreme.

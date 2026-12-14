@@ -1,0 +1,23 @@
+\subsection{Normal blocks with several added inputs}\label{manyinputs}
+
+The rank count of Proposition~\ref{four-product} also works with several added first-side coordinates and a common old second-side kernel. We give the argument explicitly, since the normal block must work for all new directions simultaneously.
+
+Use $C,C'$ for the full Gram maps in this subsection. Let the old first-side subspace be $U$, of dimension at least three, with complement $H$. The old compression has a second-side kernel $V\subset B$ of dimension $v$, so its actual second dimension is $q=n-v$. Choose a complement $Q$ of $V$. Assume the old first support is full on $U$, that the whole matrix has rank $n+2$, and that
+\[
+ \dim C(U,B)=q+s,\qquad s=0\ \text{or}\ 1,\qquad
+ C(h,\cdot)|_{V}\text{ is injective for every }0\ne h\in H .
+\]
+For $s=0$ the old compression is a sum of $q$ pure products by \cite[Proposition 10]{CD}. For $s=1$ assume the second-side irreducible core is separable and has first support of dimension at least three. It has length equal to rank by \cite[Proposition 39]{CD}, or by \cite[Proposition 10]{CD} if its second dimension is two. Pure second-side direct summands may also be present.
+
+For each $h\in H$ denote by $D_h,D'_h$ the projections of $C(h,\cdot), C'(\bar h,\cdot)$ onto the two old Gram spaces. They vanish on $V$ by the product-zero identity, so their restrictions to $Q$ are unaffected by any change of the representatives of $B/V$. The unprimed residual $N_h=C(h,\cdot)-D_h$ takes values in a fixed space of dimension $v+2-s$. Its restriction to $V$ has rank $v$. For fixed $h\ne0$ change each representative in $Q$ by the unique element of $V$ which makes its residual orthogonal to $N_h(V)$. On the resulting complement the residual has rank at most $2-s$. The analogous primed residual only needs to be positive at the level of its Gram matrix. Thus the negative index of
+\[
+ (D_h|_Q)^*(D_h|_Q)-(D'_h|_Q)^*(D'_h|_Q)
+\]
+is at most $2-s$. Although this auxiliary complement may depend on $h$, the projected maps appearing here live on the same quotient for every $h$.
+
+Exactly as in Proposition~\ref{four-product}, the old coordinate system is independent of $h$ and the projected maps are restrictions of the blocks $K_G(h)$ and $K_G(h)^*$ on a subspace of codimension $s$. Each block $K_G(h)$ is complex linear in $h$, since the coordinate projection from the old input space onto the class $G$ is onto. The negative-index bound shows that at most two of these blocks can be nonnormal for any fixed $h$: each such block contributes one or more negative directions before restriction, and at most $s$ dimensions are lost upon restriction.
+
+There are at least three classes. For each class the set of $h$ where its block is normal is a real algebraic set. Finitely many proper real algebraic subsets cannot cover the vector space, so some class is normal for every $h$. Complex polarization of $[K_G(h)^*,K_G(h)]=0$ gives $[K_G(h)^*,K_G(k)]=0$ for all $h,k$. Since each $K_G(h)$ is normal, commutation with its adjoint implies commutation with it, by its spectral decomposition. Simultaneously diagonalize that class. The resulting coordinate rows are product rows on the \emph{whole} first input space and are matched by their first partial conjugates on the primed side, exactly as in Proposition~\ref{four-product}. One can subtract such a row from both Gram representations. Thus the full PPT matrix is not extreme.
+
+If instead the old second-side irreducible core has product-free range, first support three and rank one above its second dimension, Proposition~\ref{four-core} applies separately to each added coordinate. Choose the subtractions of old inputs once on a basis of $H$. All projections onto the old core then vanish on the new basis, on the unused second coordinates by product-zero orthogonality and on the pure second-side summands by the product-free argument. The core and its partial transpose split from the full matrix simultaneously. This too rules out extremality.
+

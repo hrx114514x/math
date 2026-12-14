@@ -1,0 +1,385 @@
+\documentclass[11pt]{article}
+\newcommand{\shorttitle}{Exact sampling for nonuniform hypergraph matchings}
+\input{notes-style}
+\hypersetup{pdftitle={Exact sampling for nonuniform hypergraph matchings at the Füredi–Kahn–Seymour coefficients}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\ext}{\mathcal X}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\loss}{\mathcal A}
+\newcommand{\links}{\mathcal M}
+\newcommand{\rf}{\mathfrak r}
+\begin{document}
+\opening{COMBINATORIAL OPTIMIZATION}{Exact sampling for nonuniform hypergraphs\\at the Füredi--Kahn--Seymour coefficients}
+
+\noindent\textbf{Abstract.}
+We propose a deterministic algorithm that turns a rational fractional matching into an explicit distribution on at most one more matching than the number of edges. An edge of size $i$ receives its exact fractional value divided by $i-1+1/i$. The number of arithmetic operations is polynomial in the incidence description alone. We first remove nearly tight projective planes. For the remaining problem, a list of local modifications of the current support contains a uniform additive improvement at every price vector. The proof quantifies the two-matching comparison of the companion paper and uses a third matching to control two exceptional component types. Integrating over price thresholds prevents loss of polynomiality across price scales. We also obtain a simultaneous relative gain of order $i^{-3}$ on edges outside all projective planes, with optimal exponent. The polynomial degree in this analysis is extremely large.
+
+\section{The algorithmic question}
+
+In a finite hypergraph $H=(V,\mathcal E)$ with $m$ nonempty labelled edges, a fractional matching satisfies $x\ge0$ and $\sum_{e\ni v}x_e\le1$ for every $v$. Put
+\[
+ R_i=i-1+1/i,\qquad g_i=1/R_i,\qquad
+ A_i=(i-1)/(i^2-i+1),\qquad y_e=g_{|e|}x_e .
+\]
+
+\begin{thm}\label{alg}
+Given $H$ explicitly and $x$ rational, one can compute a probability distribution with rational masses on at most $m+1$ matchings and marginal probabilities exactly $y_e$. The deterministic construction takes polynomially many arithmetic operations in the combinatorial input size, with intermediate bit lengths polynomial in the full input size. Sampling from this distribution using fair bits takes expected polynomial time. The same holds for integer vertex capacities $b_v\ge0$ when $x_e\le1$ and each edge may be selected at most once.
+\end{thm}
+
+The weighted bound of Füredi, Kahn and Seymour \cite{FKS} asks for the value guarantee obtained by averaging over this distribution. Brubach et al.\ \cite[Conjecture 2]{BSSX} ask for efficient sampling given an optimum fractional solution. Anegg et al.\ \cite[Conjecture 2 and Appendix A]{AAZ} state the rounding goal for arbitrary fractional matchings and discuss a route from deterministic weighted optimization via ellipsoids. Here the construction directly produces the distribution. In particular the best adjusted objective in its support is at least the fractional objective. We do not assume the stronger local property in \cite[Conjecture 2.4]{BH}.
+
+We use the clique inequalities and the component estimates of the companion manuscript \cite{main}, hereafter Part I. We recall their precise roles and prove the extra uniform bounds needed for an algorithm. The point of the proof is to avoid optimizing over the integral matching polytope. Every matching inspected by the algorithm is obtained explicitly from its current distribution.
+
+\section{Rigid cliques and a reduction}\label{reduce}
+
+Let $n=\max(2,m,\max_e|e|)$, with the last term omitted for an empty instance. Put $\eps=1/(1000n^8)$. Work first with unit capacities. Set the singleton edges aside. Given a distribution for the other edges, an edge $\{v\}$ can be restored by splitting the mass missing $v$, since the total target on $v$ is at most one. This works successively for parallel singleton labels.
+
+Decompose the remaining $x$ into basic fractional matchings, using the procedure in Section~\ref{bit}. Work on one of their positive supports. The columns restricted to the tight rows are independent. In particular there are no parallel edges and the two-edges form a simple pseudoforest, meaning every subset has at least as many incident vertices as edges.
+
+\begin{lem}\label{rigidity}
+If a pairwise intersecting family $Q$ has $Y=y(Q)\ge1-\eps$ and minimum edge size $k\ge2$, its edges of size $k$ are the lines $\mathcal P$ of a projective plane with $b=k^2-k+1$ points and lines, including a triangle when $k=2$. Moreover
+\[
+ 0\le R_k-x(\mathcal P)\le31 k^3\eps.
+\]
+\end{lem}
+\begin{proof}
+For $\mu_e=y_e/Y$ on $Q$ put $p_v=\sum_{e\in Q:e\ni v}\mu_e$, $\Lambda=\sum_v p_v^2$, and $\bar A=\sum_{e\in Q}A_{|e|}\mu_e$. The two bounds on the clique value from Part I, Sections 3--4, imply
+\begin{equation}\label{sand}
+ Y^2(\Lambda-1)\le Y\bar A+Y(1-Y).
+\end{equation}
+If $k\ge3$ then $p_v\le g_k/Y\le3/4$, whence $\Lambda-1\ge A_k$ by the capped moment inequality in Part I. For $k=2$ we claim $\Lambda-1\ge1/3-2\eps^2$. Minimize with cap $c=2/[3(1-\eps)]$. At an active constraint the same proof gives
+$(1-c)(3c-1)=1/3-3(c-2/3)^2\ge1/3-2\eps^2$.
+In the interior put $d=\Lambda-1$. Part I gives $P(p_v)\le0$ for $P(t)=t(1+d-t)-d(1+d)$ and $\sum_{v\in e}p_v\ge1+d$ for every edge. If $d<1/3-2\eps^2$ then $P((1+d)/2)>0$ and $P(c)>0$. For the latter, its value at $d=1/3$ is $-(c-2/3)^2$, and lowering $d$ by $2\eps^2$ increases this by $2\eps^2(5/3-c-2\eps^2)$. It increases further as $d$ decreases. Thus each $p_v<(1+d)/2$, impossible on a two-edge.
+
+By Part I applied to $Q$, $Y\le1$. This last bound also follows directly if $Y>1$ by repeating the calculation with cap $2/3$ at rank two, giving $\Lambda-1\ge A_k$ in every case and contradicting \eqref{sand}. Hence $A_k-\bar A\le5\eps$. As $A_k-A_{k+1}\ge1/(6k^2)$ by multiplication, the probability on larger edges is at most $30k^2\eps$. The $k$-edges therefore have $x$-mass at least $R_k-31k^3\eps>k-1$.
+
+Maximize fractional size on just those $k$-edges and take a basic optimum $v$ on its positive support. Summing capacities along any supported edge gives $v_e<1/(k-1)$ since the total is greater than $k-1$ and all the edges meet. Each tight point has degree at least $k$. There are at least as many tight points as positive columns. Counting incidences forces equality, every used point is tight, and all degrees are $k$. Independence implies the solution is identically $1/k$. The number of columns exceeds $k(k-1)$ and is at most $k(k-1)+1$ by counting the neighbors of one edge. This gives $b$ lines meeting pairwise once and $b$ points. Counting point pairs proves that every two points determine one line.
+
+Any set hitting every line uses at least $k$ plane points by counting incidences. A hitting set of $k$ points must be a line. Otherwise choose a line through two of them and a point on this line outside the set. The other $k-1$ lines through that point would require $k-1$ further points off the line. Thus $Q$ contains no other $k$-edge. Finally $kx(\mathcal P)\le b$ by summing capacities.
+\end{proof}
+
+\paragraph{Detection.}
+Write $W$ for the points of a plane in Lemma~\ref{rigidity} and $\beta=R_k-x(\mathcal P)$. Unused capacity relative to its lines totals $k\beta$. For every line $e$ the sum of line loads over its points is $x(\mathcal P)+(k-1)x_e\in[k-k\beta,k]$, so
+\[
+ 1/k-\beta\le x_e\le1/k+\beta/(k-1).
+\]
+In particular $k\beta<\min_{e\in\mathcal P}y_e$, and every line has $x_e\ge1/(2k)$. Every outside edge touching $W$ has weight at most $k\beta<1/(2k)$. For each candidate line of size $k$, collect the size-$k$ edges meeting it with $x_e\ge1/(2k)$. Test the incidence identities and the bound on $\beta$. This detects every plane required by the lemma without searching over cliques.
+
+\paragraph{Contraction.}
+Delete such a plane and replace the occurrences of its points in each remaining edge by one common new point. Its load is at most $k\beta<1$. The $b$ line columns are independent on the tight rows and use only $b$ rows. Thus every plane point is tight and the square block is invertible. The remaining columns restricted to the other tight rows must be independent. In particular every remaining edge contains a point outside $W$, so no singleton is created and basicity is preserved. The same $n,\eps$ work for all subsequent contractions.
+
+\paragraph{Restoration.}
+For any distribution meeting the contracted targets, thin the surviving labels to their old targets, which are no larger. All outside edges touching $W$ are mutually exclusive. Those blocking all lines each use at least $k$ plane points and have rank at least $k$, hence their total probability is at most $g_k\beta=1-y(\mathcal P)$. On every atom with a partial blocker insert any line it misses. The total mass of these atoms is less than every line demand by $k\beta<\min y_e$. On atoms with no blocker, insert lines on disjoint portions to fill the remaining demands. The full-blocker estimate gives enough probability.
+
+Repeat until no eligible plane is detected, reversing the reductions after solving the resulting problem. The remaining hypergraph has no singletons and retains the pseudoforest property. If nonempty it satisfies
+\begin{equation}\label{gap}
+ y(Q)\le1-\eps \quad\text{for every intersecting family }Q .
+\end{equation}
+
+\section{A finite list of moves}\label{list}
+
+On a nonempty reduced instance let $\mathcal D$ be any finite distribution on matchings with marginals $z\le y$, and let $h\ge0$ be prices with $\max h_e=1$. Write $h(S)=\sum_{e\in S}h_e$. The list $\mathcal N(\mathcal D,h)$ contains the following matchings.
+\begin{enumerate}
+\item Include the support. From any support member insert up to three pairwise disjoint edges, deleting all their blockers.
+\item For every ordered support pair $S,T$ and threshold $\tau>0$ take the high parts $S_H,T_H$ on $H=\{e:h_e\ge\tau\}$. Their bipartite graph joins intersecting edges, using a labelled copy on each side even when the same edge occurs in both. Replace the $S_H$-side of any one connected component by its $T_H$-side. Retain the low edges of $S$ except those meeting incoming edges. Include this result and the results of subsequently inserting any one edge and deleting its blockers.
+\end{enumerate}
+No retained high edge can conflict with an incoming high edge. There are at most $m+1$ high sets, obtained by sorting the prices. The list is polynomial in the support and instance sizes. Empty high projections are harmless. Zero-price edges can be dropped before constructing the list without affecting any of the price comparisons used below.
+
+\begin{lem}[Progress]\label{progress}
+There is a rational $\lambda_n>0$ with $1/\lambda_n=n^{O(1)}$ such that
+\[
+ \max_{M\in\mathcal N(\mathcal D,h)} h(M)>h\cdot z+\lambda_n .
+\]
+The constant is independent of the bit lengths of the prices and of the masses.
+\end{lem}
+
+We prove the lemma in Sections~\ref{robust}--\ref{integrate}. None of the auxiliary random choices in that proof is required in constructing the list.
+
+\section{A comparison stable under small errors}\label{robust}
+
+Fix $\tau>0$ and use independent $S,T,U$ from $\mathcal D$. As in Part I let $B(e)$ consist of all edges meeting $e$, including $e$. Put
+\[
+ a_e(S)=\sum_{f\in(S\setminus S_H)\cap B(e)}h_f,\qquad
+ \loss(\tau)=\E\sum_{e\in T_H}a_e(S)/\tau
+ =\sum_{\substack{e\cap f\ne\varnothing\\ h_e\ge\tau>h_f}} z_e z_f h_f/\tau .
+\]
+For a component of the bipartite graph of $S_H,T_H$ use $v$ for its number of vertices, $d$ for its links and $\nu=2d-v$. Define
+\[
+ \links(\tau)=\E\sum_{v\ge3}d,\quad L=\E\sum_{v\ge3}\nu,\qquad
+ E_z=\sum_{e\in H} z_e\big(z(B(e)\cap H)-1\big).
+\]
+Thus $L\ge\links(\tau)/2$, and $\E\sum_{\rm all}\nu=2E_z$, with isolated vertices included in the last sum.
+
+\begin{prop}\label{stable}
+Put $\sigma=10^{-18}$ and $K=10^{32}$. Suppose a set of exceptional matchings has probability at most $\rho$. On the other matchings, any listed insertion of up to three high edges improves the price by at most $\sigma\tau$. Assume the same for listed flips with or without a subsequent high insertion between nonexceptional matchings. Then
+\begin{equation}\label{stableeq}
+ \links(\tau)\le K\big(\loss(\tau)+n^2\rho\big).
+\end{equation}
+\end{prop}
+
+\subsection{Cliques with a tolerance}
+
+We recall the accounting from Part I with $z$ on the high edges as demand. This is feasible in its role there since $z_e/g_i\le x_e$, $i=|e|$. Zero-demand high labels can be omitted from the partition. Put $a=1/3$, $b_i=1/3-A_i$, $\phi_{ij}=g_i/g_j+g_j/g_i-2$ and $L_i=\min(1,\phi_{2i})$. Reserve on each link of ranks $i,j$ the amount
+\[
+ \rf_{ij}=\begin{cases}
+ \phi_{ij} & i,j\ge3,\\
+ (\phi_{ij}-1)_+ & \min(i,j)=2.
+ \end{cases}
+\]
+This reserve is available whether the two labels belong to different cliques or the same one. Indeed in Part I, Section 3, both the external and internal pair inequalities contain the term $\phi_{ij}z_ez_f$ on each unordered intersecting pair. The later clique inequalities spend at most $L_j$ of its coefficient if $i=2$ and none when both ranks are larger. Multiple-intersection credits are separate. A pair of identical labels needs no reserve.
+
+Use a common independent parameter $\ell$ uniform on $[1/100,1/50]$. For a nonexceptional $S$, discard a high client $e$ to a singleton if $a_e(S)>\sigma\tau$. Otherwise it has a high blocker by the insertion test. Choose a highest-price high blocker $f$ with fixed tie breaking, write
+\[
+ d_e=\sum_{g\in S_H\cap B(e)}h_g-h_e,\qquad t_e=d_e-h_f/2 ,
+\]
+and classify $e$ by
+\[
+ \begin{array}{rl}
+ t_e<-(\ell+6\sigma)\tau &\text{strict},\\
+ -(\ell+6\sigma)\tau\le t_e\le\ell\tau &\text{tied},\\
+ t_e>\ell\tau &\text{rejected}.
+ \end{array}
+\]
+Every pivot is strict for itself. A strict client and a strict or tied client of the same pivot cannot be disjoint, since inserting both gains at least $h_f-d_e-d_{e'}-2\sigma\tau>\sigma\tau$. Three disjoint ties would gain at least $h_f/2-3(\ell+\sigma)\tau>\sigma\tau$. As in Part I, take all strict clients. At a shortest tie of size $r$, split the ties into $r$ cliques by a meeting point and a further clique of disjoint-from-it ties. Retain one uniformly chosen group, allowing empty groups, with the strict clients as $Q_f$. Every unretained edge is a separate singleton. The partition precedes the draw of $T$. For exceptional $S$ take only singletons and declare every client unretained.
+
+A high client of rank $i$ costs $a+A_i$ if unretained, zero otherwise. In expectation over the tie choice, the upper bounds are $0$ for strict, $(a+A_i)i/(i+1)\le13/28$ for ties, and $a+A_i$ for rejections and discarded clients. These are the ordinary charges, assessed on $T_H$ in this orientation. For the discarded clients of a nonexceptional first matching, the cost of omitting their ordinary charges during the component analysis is at most $(2/3)\loss(\tau)/\sigma$ in expectation.
+
+\paragraph{Star terms.}
+For a clique of mass $Y$ generated by a pivot, Part I bounds its value
+\[
+ \cost(Q)=\sum_{e\in Q} A_i z_e+Y^2-
+      \sum_{e,f\in Q}(g_i/g_j)z_e z_f|e\cap f|,\qquad i=|e|,\ j=|f|,
+\]
+by $a(1-Y)$ except possibly at a star of $t\ge4$ two-edges. In this case let $w$ be the demand of its members avoiding the center. The event that $T_H$ misses the center and contains no member of $Q$ has probability at least $p_0=1/3-w\ge1/39$. Call the star active on this event.
+
+Only for estimating the conditional surcharge on an active star, temporarily remove the two-edge clients $e$ with $a_e(T)>\sigma\tau$. This does not change the partition. Adding a client back increases $\cost(Q)-a(1-Y)$ by at most $(a+A_2)z_e=2z_e/3$ since the quadratic terms remaining after subtracting $Y^2$ in the intersection sum are nonnegative. Divide this extra cost by $p_0$ on activation. Its expectation, summed over the disjoint groups, is at most $26\loss(\tau)/\sigma$. In fact each removed label contributes at most $26z_e\1_{\{a_e(T)>\sigma\tau\}}$. If at most three leaves remain, the residual star charge is zero.
+
+Otherwise the center and $w$ are unchanged. When $T$ is nonexceptional, each remaining leaf has a unique high covering edge in $T_H$ by the insertion test, since the center is missed. It lies outside the original clique. Part I, Lemma 4 and its proof in the section on residual estimates, now apply pointwise to the reduced list of leaves. To state exactly what is spent, at leaf $l$ with two-edge demand $z_l$ and covering rank $j_l$ the conditional credit is $L_{j_l}z_l$. At four leaves one may also use $2w$ if a two-edge covers two leaves. The expected credits fit the external pair and multiple-intersection terms, since every such covering edge is outside the original group, and $\Pr(g\in T_H)=z_g$ for high $g$. Neither activation nor the temporary deletion is assumed independent of $T$. The remaining cost $\rho_f$ on activation is at most $1/3$ and obeys all the bounds of Part I on the remaining leaves. If $T$ is exceptional, instead quote $1$ on activation without requiring coverage. This covers the original excess divided by $p_0$ by the four-leaf estimate and the bound with zero external credits for $t\ge5$ in Part I. In this exceptional case it suffices to count the entire pair of matchings separately.
+
+\paragraph{Lower bound on the charges.}
+Sum the partition inequality of Part I, Section 3, in each direction. On a nonexceptional first draw the baseline terms on pivot cliques sum to
+\[
+ a\big(|S_H|-z(H)\big)+a\sum_{e\text{ unretained}} z_e .
+\]
+The singleton estimate adds at most $\sum_{e\text{ unretained}}A_i z_e$. For an exceptional first draw the same expression is an upper bound because every client is unretained. The first term has mean zero. Convert the remaining sum to expected ordinary charges by the independent $T$. The reserve on unordered pairs has expectation twice its one-orientation value when assessed once on the labelled links of $S_H,T_H$. It follows that the expected ordinary and residual charges in both directions, including the fees just described and subtracting the reserves once, are at least $2E_z$.
+
+\subsection{Component estimates with a strict margin}\label{components}
+
+Call a component dirty when either matching is exceptional or
+\[
+ \sum_{e\in S_H\text{ in the component}}a_e(T)
+ +\sum_{e\in T_H\text{ in the component}}a_e(S)>\sigma\tau .
+\]
+Let $D_0$ denote the expected number of dirty components. Then
+\begin{equation}\label{dirty}
+ D_0\le2\loss(\tau)/\sigma+4n\rho .
+\end{equation}
+An isolate is dirty by the insertion test. In a clean component the two high price sums differ by at most $2\sigma\tau$ by flipping in each direction.
+
+If a pivot in a clean component has an active star, all its retained, nondeleted two-edge clients are covered within that component. Indeed flip the component into $S$. If a client $e$ has no incoming blocker, inserting it after the flip, deleting its other blockers, adds at least $h_f-d_e\ge h_f/2-\ell\tau$ in high price. The possible flip loss in high price is at most $2\sigma\tau$ and both low losses are at most $\sigma\tau$ each. This violates the allowed gain. For the covering edge $g$ the two insertion comparisons yield
+\begin{equation}\label{active}
+ h_g\ge h_e-2\sigma\tau,\qquad
+ h_e\ge h_f/2-\ell\tau+\sum_{\substack{r\in S_H\cap B(e)\\r\ne f}}h_r .
+\end{equation}
+In particular if $r\ne f$ is another blocker then $h_g>h_r+0.47\tau$.
+
+A clean component with $3\le v\le6$ is a boundary component if at any vertex, as a client of the other side, $t_e\in(\ell\tau,(\ell+20\sigma)\tau]$. Its expected count $D_1$ satisfies
+\begin{equation}\label{boundary}
+ D_1\le7000\sigma L .
+\end{equation}
+For fixed $S,T$ and one vertex the interval of $\ell$ has length at most $20\sigma$, and $v\le3\nu$ for every connected component of order at least three. On each other clean component of these orders a rejection implies $d_e>h_f/2+(\ell+20\sigma)\tau$.
+
+We measure the margin as $\nu$ minus the two-direction cost after subtracting reserves and averaging tie choices. Until the end we leave out the separately bounded discard and deletion fees. We need just two clean nonboundary types with possibly zero margin for $v\ge3$.
+\begin{itemize}
+\item $B_4$ is a four-vertex star with center of rank three or four and three rejected rank-two leaves.
+\item $B_6$ is a six-vertex path of two-edges with every vertex rejected.
+\end{itemize}
+Use $B,A_6$ for their expected counts. Let $P$ be the expected sum of $\nu$ on the other clean nonboundary components of order at least three, $P_0$ its sum in expectation on the dirty components of those orders, and $J$ the expected count of clean single links between distinct ranks at least three with at least one rank three or four.
+
+\begin{lem}\label{margin}
+The expected margin before the separate fees is at least
+\begin{equation}\label{bmargin}
+ (P+P_0)/20000+J/16-2D_0-2D_1-O_{\rm exc},
+ \qquad 0\le O_{\rm exc}\le 10^2n^2\rho .
+\end{equation}
+\end{lem}
+\begin{proof}
+We give the details of the margins since merely positive slack dependent on the instance would not suffice.
+
+\paragraph{Components where no price control is available.}
+For nonexceptional draws a vertex costs at most one, including the residual. Every vertex of rank at least three saves at least $1/21$ against that amount. A two-edge of degree at least two has no surcharge, as both points are covered and a four-leaf star at it must have its center on that pivot. In a component of order at least three, each remaining two-edge is a leaf. If its neighbor has rank at least five the reserve is at least $\phi_{25}-1=11/70$. Otherwise that neighbor is either of rank at least three or a nonleaf two-edge and saves at least $1/21$. It has at most four neighbors. Grouping with those leaves saves at least $1/105$ per vertex on average. Hence the margin of a dirty component of order at least three is at least $\nu/20000-2$, since $\nu\ge v-2$. At orders one or two use $-2$, which also suffices on every boundary component by the unit bound. A pair involving an exceptional matching has probability at most $2\rho$, at most $2n$ vertices and total cost at most $4n$ prior to subtracting reserves. Even allowing $2n^2$ links in the error, the displayed $O_{\rm exc}$ suffices.
+
+\paragraph{Single links and large components.}
+Both ends of a clean single link are strict since the high prices differ by at most $2\sigma\tau$. The two opposing partners are retained in one another's groups, preventing activation. Links counted by $J$ have reserve at least $\phi_{45}=361/5460>1/16$.
+
+Apply the covering-list lemma of Part I to the remaining leaves in each clean component. Its pseudoforest inequality is unchanged by deletion. Recall that for a covering list $B'$ the sum of opposite surcharges is $R(B')$, and put
+\[
+ D(B')=\sum_{i\in B'}b_i-R(B'),\qquad
+ e_i=b_i-\1_{i\le4}\,i/42.
+\]
+That lemma gives $D(B')\ge\sum_{i\in B'}e_i$ and $e_i\ge-1/21$. Thus the cost is at most $5v/7$. This gives relative margin at least $2/7$ when there is a cycle and at least $1/21$ on trees of order at least eight. On a seven-vertex tree, a rank above two saves an extra $1/42$ over $5v/7$. With all ranks two it is a path with sides of sizes three and four. At most five leaves of one star can be covered by the opposite side by the pseudoforest inequality. The cost at four or five leaves is at most $(t-1)/60$, so the total residual is at most $14/60$. The margin is at least $1/3-14/60$.
+
+\paragraph{Prices in small trees.}
+A clean star center is strict by the two high price sums. When every leaf is rejected in a clean nonboundary star, \eqref{active} precludes a positive surcharge at the center, since every leaf price is below half the center price by more than $(\ell+20\sigma)\tau$. In a tree with a side of size two, its two losses $d_e$ sum to the price of the unique common neighbor $w$ up to $2\sigma\tau$, by the high price sums. If neither end on this side is strict, both losses are at least $h_w/2-(\ell+6\sigma)\tau$. Each is then at most $h_w/2+(\ell+8\sigma)\tau$, so neither can be rejected away from the boundary. Thus one is strict or both tied, giving ordinary cost at most $13/14$ on this side.
+
+\paragraph{Three to five vertices.}
+The three-vertex path costs at most $13/14+1/24$, and the four-vertex path at most twice that by the covering-list bounds in Part I. In a four-vertex star a nonrejected leaf gives margin at least $2/3-13/28-1/5=1/420$. With all leaves rejected, a leaf of higher rank saves at least $1/21$. If all are two-edges the center has rank at least three, and a center of rank at least five gives reserve at least $11/70$ on every link. This leaves only $B_4$. The nonstar five-vertex trees cost at most $13/14+2+1/24+1/400<3$. On a five-vertex star with all leaves rejected the center has no surcharge, and otherwise at least one leaf has ordinary saving at least $2/3-13/28$ beyond the cost bound $4(2/3)+1/3$.
+
+\paragraph{Six vertices.}
+In a tree with a strict vertex the margin is at least $1/3-6/21$. On a side of size two with neither strict, both are tied and each contributes
+$e_i+(1/3+A_i)/(i+1)\ge1/9$
+by substitution at $2,3,4$ and $e_i\ge1/7$ for $i\ge5$. This leaves margin at least $2/9-4/21$.
+
+For sides of size three, Part I gives $D(2,2,3)\ge1/21-6337/127008=-289/127008$. Except for this list and $(2,2,2)$, every triple has $D\ge1/400$. Thus the margin is at least $1/400-289/127008>4/20000$ when one triple is outside those two types. For the two special lists a strict or tied vertex covers both possible deficits. Assume all rejected. A negative $D(2,2,3)$ requires a six-leaf charge. Two such charges are impossible as their distinct centers and leaves use at least eleven distinct two-edges on at most nine points, as in Part I. Without a six-leaf charge, $D(2,2,3)\ge1/100$.
+
+If the covering side has ranks $(2,2,3)$ opposite $(2,2,2)$, six leaves force at least two fully used covering vertices. The charged two-edge pivot $f$ is a leaf, since the opposite side misses its center. Any fully used covering vertex $g$ and neighbor $r\ne f$ satisfy $h_g>h_r+0.47\tau$ by \eqref{active}. This excludes a fully used covering leaf by the insertion test. The two other vertices on the pivot side have degree two, so either there is only one covering nonleaf, or the component is a path. In the latter case the neighbor $g$ of $f$ has another neighbor $r$. Rejection gives $h_f<h_g/2$ and $h_f+h_r-h_g>h_r/2$, hence $h_r>h_g$. Thus this $g$ cannot be fully used either. This leaves only the all-two path $B_6$. The numerical margins in every other case are at least $\nu/20000$.
+\end{proof}
+
+
+\subsection{A third matching}\label{third}
+
+Condition on $S,T,\ell$ and draw $U$ independently. We mark a vertex in one of the two comparison graphs $S_H,U_H$ or $T_H,U_H$. Dirty and boundary components in a new graph always qualify for a mark.
+
+\paragraph{Opening a star.}
+Fix a $B_4$ with center $f\in T_H$ of rank $r=3$ or $4$. If the component at $f$ in $T_H,U_H$ is clean, flipping it must cover all three original leaves. Otherwise the missed leaf can be inserted after the flip, gaining at least $\tau$ before the low costs. Its low cost in $T$ is at most $\sigma\tau$ by original cleanliness. The additional flip losses are at most $3\sigma\tau$, contradicting the allowed improvement.
+
+Write $s$ for the probability of a clean single exchange at $f$ of the same rank and $t$ for that of a new clean nonboundary $B_4$ there. In the first case one edge covers all three disjoint leaves. In the second, three two-edges meet $f$. Sum the capacities $R_{|e|}z_e\le x_e$ along any one original leaf, then along $f$, to get
+\[
+ R_r s+3t/2\le2,\qquad R_r s+9t/2\le r .
+\]
+The intersection at $t=(r-2)/3$ maximizes $s+t$, giving $41/42$ or $38/39$, respectively. With probability at least $1/42$ we may thus mark $f$. A different-rank clean single exchange has incoming rank at least three and counts in $J$. Otherwise the new component is dirty, on the boundary or counted in $P$.
+
+\paragraph{Opening a path.}
+A $B_6$ corresponds to a simple path of six edges $e_i=\{v_{i-1},v_i\}$ in the ground graph. Indeed consecutive edges meet, and nonconsecutive ones are disjoint. Its ground component has at most one cycle. If the path is not on the cycle, some end edge is a bridge, since a simple path with both end edges on the unique cycle cannot leave it and return. Choose the direction with $e_1$ a bridge in this case, and otherwise with $h_{e_1}\ge h_{e_6}$. Interchange the matching names if needed so that $e_1,e_3,e_5$ belong to $S_H$ and $e_2,e_4,e_6$ to $T_H$.
+
+With probability at least $1/3$, $U_H$ misses $v_1$ by the marginal bound. On this event inspect the component at $e_2$ in $T_H,U_H$. Mark it if dirty or on the boundary. Otherwise flipping it must supply an incoming edge at $v_0$, since $e_1$ has only $e_2$ as a high blocker in $T$ and would gain at least $\tau$ before low and flip losses. If the new component has only two-edges it is a path beginning at $e_2$ and ending with an incoming edge at $v_0$, which $T_H$ misses. This gives a ground path from $v_1$ to $v_0$ avoiding $e_1$. It is impossible in the bridge case. Otherwise it follows the unique cycle around the other arc, including $e_2,\ldots,e_6$. If it is a new $B_6$ the last edge is $e_7=\{v_6,v_0\}\in U_H$, with $h_{e_7}<h_{e_6}/2\le h_{e_1}/2$ by rejection. Inspect the component at $e_1$ in $S_H,U_H$. If dirty, mark it. If clean then $a_{e_1}(U)\le\sigma\tau$ and insertion into $U$ gives $h_{e_1}\le h_{e_7}+2\sigma\tau$, impossible. Thus the other all-two outcomes can be marked in $P$.
+
+A higher-rank edge in a nonsingle-link outcome gives a component counted by $P$ or $B$. In a clean single exchange the incoming edge $g$ meets $v_0$ and satisfies
+$h_g\ge h_{e_2}-2\sigma\tau>2h_{e_1}-2\sigma\tau$.
+The component in $S_H,U_H$ through $e_1$ contains $g$ and cannot be a clean single exchange. Mark it. This proves that on the stated event a mark is available either at $e_2$ in $T_H,U_H$ or at $e_1$ in $S_H,U_H$.
+
+\paragraph{Counting the marks.}
+Distinct original components give distinct marked vertices on the original sides. By symmetry the expected combined availability on the $S_H$ side of $S_H,U_H$ and the $T_H$ side of $T_H,U_H$ equals the expectation on both sides of one pair. For $v\ge3$ use $v\le3\nu$. A boundary component has at most six vertices and $\nu\le12$. Thus
+\begin{align*}
+ B/42&\le3(P+P_0)+2J+2D_0+6D_1,\\
+ A_6/3&\le3(P+P_0)+4B+2D_0+6D_1,\\
+ L&\le P+P_0+2B+4A_6+12D_1\\
+  &\le6337(P+P_0)+4200J+4224D_0+12684D_1 .
+\end{align*}
+Combined with \eqref{bmargin}, the expected margin before fees is at least
+\[
+ L/128000000-3D_0-3D_1-O_{\rm exc}.
+\]
+Subtract the two-direction fees $2(26+2/3)\loss(\tau)/\sigma$ and use \eqref{dirty}, \eqref{boundary} and $L\ge\links(\tau)/2$. The remaining margin is at least
+\[
+ 10^{-10}\links(\tau)-10^{20}\loss(\tau)-10^5n^2\rho .
+\]
+But the expected cost after all fees and reserves was at least $2E_z$, the expected total of $\nu$. This proves Proposition~\ref{stable}. \hfill$\square$
+
+\section{Integrating over price levels}\label{integrate}
+
+Let
+\[
+ D=K+2/\sigma+4,\quad p=1/(8D),\quad
+ \rho=\frac{p\eps}{16 D n^3},\quad
+ \tau_0=\rho^{1/p},\quad \xi=\sigma\tau_0,\quad
+ \lambda_n=\rho\xi/4 .
+\]
+The exponent $1/p$ is an absolute integer. Thus these numbers are rational with $1/\lambda_n=n^{O(1)}$.
+
+Suppose Lemma~\ref{progress} fails. Every current matching costs at most $h\cdot z+\lambda_n$. Declare matchings of price below $h\cdot z-\xi/2$ exceptional. The mean downward deviation equals the mean upward deviation, at most $\lambda_n$, so exceptional mass is at most $2\lambda_n/\xi\le\rho$. Every listed move from a nonexceptional matching gains at most $\xi$. This proves the hypotheses of Proposition~\ref{stable} for $\tau_0\le\tau\le1$.
+
+Write $I_A,I_M$ for the integrals of $\loss(\tau),\links(\tau)$ on this interval against $p\tau^{p-1}\,d\tau$. We have $I_M\le K(I_A+n^2\rho)$. A meeting pair of prices $a'=h_e>b'=h_f>0$ contributes at most
+\[
+ z_ez_f\frac p{1-p}(b')^p\big[1-(b'/a')^{1-p}\big]
+ \le 2p z_ez_f (b')^p\frac{a'-b'}{a'}
+\]
+to $I_A$, by integration over the full interval $b'<\tau\le a'$. Zero-price low edges contribute zero. Use
+\[
+ (b')^p\le\rho+\int_{\tau_0}^1\1_{\tau\le b'}\,p\tau^{p-1}\,d\tau .
+\]
+In the integral both endpoints are high. For fixed $\tau$, realize the sum as an expectation over $e\in T_H,f\in S_H$. Pairs involving exceptional matchings cost at most $2n^2\rho$. Links in components of order at least three cost at most $\links(\tau)$. On a remaining isolated link, inserting $e$ into $S$ deletes just $f$ among its high edges, giving
+\[
+ (h_e-h_f)/h_e\le(a_e(S)+\xi)/\tau .
+\]
+Each $e\in T_H$ occurs in at most one such link. Thus these terms cost at most $\loss(\tau)+n\xi/\tau$. The last term integrates to at most $n\rho$ as $p\le1/2$ and $\xi\le\tau_0$. It follows that
+\[
+ I_A\le2p\big(4n^2\rho+I_A+I_M\big)
+ \le2p\big((K+4)n^2\rho+(K+1)I_A\big).
+\]
+Consequently $I_A\le4p(K+4)n^2\rho\le n^2\rho$.
+
+For $1/(4n)\le\tau\le1/(2n)$ every nonexceptional $S$ has a high edge, since otherwise its price is at most $1/2$ and insertion of a price-one edge gains at least $1/2$. Fix one $e\in S_H$ as a function of $S$ alone. For fixed nonexceptional $S$ consider all labels $f$ that can be the sole partner of this $e$ in a two-vertex component for some nonexceptional $T$ with $a_f(S),a_e(T)\le\sigma\tau$. Inserting $e$ into that $T$ gives $h_f\ge h_e-2\sigma\tau$. Every such $f$ has $e$ as its only high blocker in $S$. If two such labels were disjoint, inserting them in $S$ would gain at least $h_e-6\sigma\tau>\xi$. These labels are therefore intersecting, of $z$-mass at most $1-\eps$ by \eqref{gap}.
+
+If the marked edge has no high partner, inserting it into a nonexceptional $T$ forces $a_e(T)>\sigma\tau$. The only other outcomes are a nontrivial component or excessive low interference at one end. A union bound in both orientations gives
+\[
+ \eps\le\links(\tau)+2\loss(\tau)/\sigma+2\rho .
+\]
+The interval used has measure at least $p/(4n)$, whence
+\[
+ \frac{p\eps}{4n}\le I_M+2I_A/\sigma+2\rho
+ \le2D n^2\rho=\frac{p\eps}{8n}.
+\]
+This contradiction proves Lemma~\ref{progress}. \hfill$\square$
+
+\section{Rational updates and termination}\label{mixture}
+
+Define $\gamma=\lambda_n/(8n)$ and $\kappa=\lambda_n/2$. Start with unit mass on the empty matching. If $v$ denotes the current marginal vector, put
+\[
+ d=(y+\gamma\1-v)_+,\qquad \Delta=\|d\|_\infty .
+\]
+Stop when $\Delta\le\gamma/2$. Otherwise set $h=d/\Delta$. Temporarily thin the distribution to $z=\min(y,v)$ coordinate by coordinate, leaving the original distribution unchanged. To reduce one marginal split mass off atoms containing that edge and remove just that edge on the split portion. At most one extra atom per coordinate is needed. For $h_e>0$ we have $v_e-z_e\le\gamma$, so the best-priced matching in the temporary list satisfies
+\[
+ h(M)>h\cdot z+\lambda_n\ge h\cdot v+\kappa .
+\]
+Choose a dyadic rational $\theta\in[\kappa\Delta/(2n),\kappa\Delta/n]$ and replace the original distribution by its mixture with the point mass on $M$, of weight $\theta$ on the latter. For $v'=(1-\theta)v+\theta\1_M$,
+\begin{align*}
+ \|(y+\gamma\1-v')_+\|_2^2
+ &\le \|d\|_2^2-2\theta\kappa\Delta+n\theta^2\\
+ &\le (1-\kappa^2/(2n^2))\|d\|_2^2 .
+\end{align*}
+For the first line one may increase each old signed deficit to its positive part before adding $\theta(v-\1_M)$, and bound the squared norm of the new positive part by the full squared norm. For the second line use $\|d\|_2^2\le n\Delta^2$. The initial value is at most $4n$, so $O(n^2\kappa^{-2}\log(4n/\gamma^2))$ updates suffice. At termination $v_e\ge y_e+\gamma/2$ on each remaining edge. A final thinning gives the exact target.
+
+\paragraph{An adaptive version.}
+The theoretical exponent need never be built into an implementation. Start instead with $\gamma=1/(8n)$. Stop as soon as $v\ge y$. Given $d$ as above, let $s=d\cdot(\1_M-v)$. If $s<n\gamma\Delta$, halve $\gamma$ without changing the distribution. This cannot be necessary once $\gamma\le\lambda_n/(2n)$ by the progress lemma. Otherwise take the largest power of two $\theta\le1$ found by halving from one until
+\[
+ \|(y+\gamma\1-v')_+\|_2^2\le\|d\|_2^2-\theta s .
+\]
+Any $\theta\le s/n$ works, so $\theta\ge\min(1,s/(2n))$. Since $\Delta>\gamma$ until termination, every accepted update decreases the squared norm by at least $\min(n\gamma^2,n\gamma^4/2)$, and halving $\gamma$ never increases it. All these steps remain polynomial. If a mixture with the new atom can already cover $y$, the one-dimensional feasible interval for $\theta$ gives an immediate exact finish after thinning.
+
+\section{Support, bit lengths and capacities}\label{bit}
+
+For the nonadaptive version each update adds at most one atom. The common dyadic denominator exponent grows by at most $O(\log(n/(\gamma\kappa)))$ per update. The adaptive version also has logarithmically many halvings per update in the inverse progress bound. The lists and bit lengths are polynomial. Supplementary recompressions to $m+1$ atoms are optional and have the bit bounds below.
+
+\paragraph{Basic decomposition.}
+Find a vertex of the current minimal face of the fractional matching polytope by walking along null vectors of its tight rows and zero-coordinate constraints until another independent row becomes tight. Choose integral directions by Gaussian elimination and clearing denominators on this zero-one matrix. From the vertex continue through the current fractional point to the opposite relative boundary. Record the vertex with the resulting coefficient, and repeat on the smaller face. This records at most $m+1$ vertices. In unnormalized coordinates use residual mass $t$ and vector $w=tx'$. When subtracting a vertex $u$, each constraint $a x\le b$ with $b-a u>0$ limits its coefficient by
+\[
+ (tb-a w)/(b-a u).
+\]
+Take the minimum of these bounds and $t$. A vertex has polynomial bit size by determinants. Each update increases the common denominator bit length by at most a polynomial amount determined by this vertex and one constraint. The preliminary null-vector steps obey the same bound by clearing the integral direction at each step.
+
+\paragraph{Returning to the original instance.}
+Reverse the contractions, restore singletons, and mix the distributions over the initial basic points. Thinning or filling a list of demands splits atoms in succession by additions and subtractions of masses and prescribed rational numbers. It needs at most one additional atom per target during each such pass. If more than $m+1$ atoms remain, find an affine dependence of $m+2$ indicators by Gaussian elimination, scale to an integer relation of polynomial bit size, and change probabilities along it until one disappears. The common denominator gains at most the bit length of one relation coefficient per elimination.
+
+\paragraph{Integer capacities.}
+Apply the unsplit-endpoint reduction of Part I, Section 9 on integer capacities. We spell out a direct alternative to the final flow at a vertex, useful in the implementation. Let $B+u$ be the total nonsingleton fractional load with $B$ integral and $0\le u<1$. The free count $M$ after projection back from clones is at least $b_v-B-1$ everywhere and at least $b_v-B$ with probability at least $1-u$. Sort the distribution atoms by decreasing free count and place them successively on $[0,1)$. For all singleton labels at this vertex lay out intervals of lengths $x_i$ consecutively on $[0,s)$ with $s=\sum_i x_i\le b_v-B-u$. At $\theta\in[0,1)$ select label $i$ exactly when its interval contains $\theta+j$ for an integer $j$. Since $x_i\le1$, no label is repeated, and its selected measure is $x_i$. The number selected is $\lfloor s\rfloor$ plus one on $[0,\{s\})$. If the latter requires $b_v-B$ free slots then $\{s\}\le1-u$, so sorting supplies them. Integer $s$ needs no extra slot. Refining the atoms at the interval endpoints modulo one adds at most one cut per singleton. Repeat for every vertex and compress. Capacities can be capped at the number of incident labels. Slot splitting, ordering, refinement and projection use polynomially many exact operations, so the same bit bounds apply.
+
+\paragraph{Exact random sampling.}
+Clear denominators in the final distribution. Use rejection from the next power of two to sample a uniform integer below the common denominator, then read the corresponding probability interval. The expected number of trials is at most two. A deterministic finite fair-bit bound cannot always suffice. A triangle with $x_e=1/2$ requires each of its three one-edge matchings with probability $1/3$. This proves Theorem~\ref{alg}. \hfill$\square$
+
+\input{fks-gain}
+\paragraph{Scope.}
+The companion code implements the adaptive rule with exact rational arithmetic, optional early termination, greedy extension of the selected matching and support reduction. Greedy extension only increases its price. The finite demonstrations do not establish the uniform comparison or the asymptotic running-time bound. This manuscript and Part I are AI-generated research drafts awaiting independent specialist review.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{main} \emph{The weighted Füredi--Kahn--Seymour bound for nonuniform hypergraphs}. Companion manuscript, 13 December 2026. Supplied as \texttt{fks.pdf}.
+\bibitem{FKS} Z. Füredi, J. Kahn and P. D. Seymour. On the fractional matching polytope of a hypergraph. \emph{Combinatorica} 13 (1993), 167--180. \href{https://doi.org/10.1007/BF01303202}{DOI}.
+\bibitem{BSSX} B. Brubach, K. A. Sankararaman, A. Srinivasan and P. Xu. Algorithms to approximate column-sparse packing problems. \arxiv{1711.02724v6}.
+\bibitem{AAZ} G. Anegg, H. Angelidakis and R. Zenklusen. Simpler and stronger approaches for non-uniform hypergraph matching and the Füredi, Kahn, and Seymour conjecture. \arxiv{2009.00697}.
+\bibitem{BH} N. Bansal and D. G. Harris. Some remarks on hypergraph matching and the Füredi--Kahn--Seymour conjecture. \arxiv{2011.07097v3}.
+\end{thebibliography}
+\end{document}

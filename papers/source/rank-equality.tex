@@ -1,0 +1,29 @@
+\section{The sharp bound for PPT edge states}\label{edge}
+
+A nonzero PPT matrix is an edge state here, up to normalization, if no nonzero product vector in its range has its first partial conjugate in the range of its partial transpose. In particular this holds whenever the range contains no product vector. The edge condition is inherited by every nonzero PPT summand by range inclusion in both orientations.
+
+\begin{thm}\label{edgethm}
+For an edge state of full local ranks $(a,n)$ and rank $n+d$, one has $a\le3d$. Equality holds precisely for direct sums, on both local spaces after invertible changes of coordinates, of $d$ PPT matrices of actual local ranks $(3,n_j)$ and rank $n_j+1$ with product-free range. In particular the bound is attained at $(a,n)=(3d,3d)$ for every $d\ge1$.
+\end{thm}
+
+\begin{proof}
+In the class count \eqref{count} the contradiction used only a matched product. Thus that count holds also for an edge state. The descent gives $a\le3d$ just as before, and also
+\[
+ \dim U\le d+2s(U)
+\]
+for every compression, by starting the descent there. The edge condition excludes $d=0$ by separability at equality of global and second local ranks.
+
+Suppose $a=3d$. At every step in a descent to zero surplus the dimension drop must be twice the surplus drop. Since $p\le s-s'+1$, each step has $s-s'=1$ and $p=2$. In particular some $U$ has surplus one and dimension $d+2$. If $d=1$ use the whole space.
+
+The unique core of this compression has first rank at least three by \eqref{count}, and at most three by the rank-one-surplus classification \cite[Theorem 43]{CD} and the local-rank bounds. Its range contains no product: if it did, compression away from the first factor would cost one first dimension and lower the surplus by at least one, by second-side irreducibility. That would leave a space of dimension $d+1$ and surplus zero, impossible. At $d=1$ there are no additional pure summands by the edge condition, proving the base of induction.
+
+Write $B_0$ for the second space of the core, of dimension $b_0$. There are exactly $d-1$ external classes. On the old second quotient, the inner space contains the core and any pure groups with first functionals in its first support. We show that the core can be separated on the \emph{whole} second space, including the additional rows, since this point is needed for induction.
+
+For general $h$ all $d-1$ residual directions are used to correct the negative external directions. The inner projected difference is positive semidefinite. The one-sided rigidity theorem of \cite{low} allows us to adjust $h$ by an old input so its projection on the core is zero on $B_0$, in both Gram representations. This can be done linearly in $h$, by making the changes on a basis. On any pure coordinate the same projection is zero by the mixed Gram equation: otherwise its pairing with the old core would be a nonzero product functional in the core row space. The argument on the primed side uses the product-free range of the transposed core, also proved in \cite{low}. The reverse projections from $B_0$ into the pure coordinates vanish by the same equations. Among the pure groups only proportional first functionals can interact. Thus the inner difference is zero on the core and a direct sum of trace-zero commutators on its remaining groups. Positivity makes every such commutator zero. An inner pure group would therefore give a matched product by simultaneous diagonalization. There are no such groups.
+
+We now have inner difference zero. Just as in the surplus-one proof above, cancellation against the full negative space makes the shifted inner residual vanish. The simultaneous rational shift argument applies unchanged, because a rank-one slice would yield a matched product summand, excluded for an edge state. In suitable second coordinates the entire system is consequently a direct sum along $B_0$ and its complement. The first summand is the original core, since projections of added first rows were removed and the shifted inner residual is zero. Its first local rank is three.
+
+The other summand is an edge state of second rank $n-b_0$ and global rank $(n-b_0)+(d-1)$. Its first rank is at least $a-3=3(d-1)$ by subadditivity of rank on the two reduced matrices, and at most that by the bound for edge states. Thus the two first supports have zero intersection and can themselves be made coordinate summands. Induction proves the decomposition.
+
+Conversely a direct sum on both sides of such blocks has product-free range. A product supported on the block-diagonal rectangles must be supported on one rectangle, where it is excluded by hypothesis. The dimensions and ranks add. For explicit equality examples one may take $d$ copies of the rank-four projector on the complement of the Tiles unextendible product basis \cite{tiles}, of actual local ranks $(3,3)$.
+\end{proof}

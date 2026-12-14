@@ -1,0 +1,503 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{18344A}\definecolor{sea}{HTML}{006B71}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{The lower end of a prime chain}}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace December 2026}
+\fancyfoot[C]{\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\wt}{\mathfrak w}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\bad}{\mathcal E}
+\newcommand{\Li}{\operatorname{li}}
+\newcommand{\dd}{\,\mathrm d}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\title{\vspace{-1.4cm}\color{ink}\bfseries A critical exponent for Pratt-tree height and the propagation of rare starting labels}
+\author{\small AI-generated research draft for independent mathematical review}
+\date{\small 13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We reduce the conjecture that the height of the Pratt tree of a prime $p$ has normal order $e\log\log p$ to a tail estimate for much smaller primes. Our transfer theorem, conditional on a specified estimate in prime progressions, expresses the full upper-tail limsup and the exponential moment boundary in terms of one critical exponent. An immediate necessary condition for the conjecture is $H(q)\le(1+o(1))\log q$ for \emph{every} prime $q$. Under a separate growing-dimension upper bound for nested prime tuples, the condition on all primes is sufficient as well. The arithmetic value of the critical exponent is not determined here. Without the progression assumption, either $H(p)=O(\log\log p)$ for almost all primes or the normalized height escapes every fixed bound along suitable subsequences. Failure of the former conclusion would force unusually dense nested prime tuples at every prescribed critical length. This draft has not been peer reviewed.
+\end{abstract}
+
+\section{The criterion}
+
+Write $q\prec p$ for primes with $q\mid p-1$. The height $H(p)$ is the maximum number of links in a chain ending at $p$. Let $L=\log x$, $T=\log L$, and write $\PP_x$ for uniform measure on primes in $(x,2x]$. All logarithms are natural. For any fixed $A>1$ define
+\begin{equation}\label{critical}
+ B_A(h)=\sum_{\substack{p\le\exp(h^A)\\H(p)\ge h}}\frac1p,\qquad
+ \lambda_A=\liminf_{h\to\infty}\frac{-\log B_A(h)}{h}
+\end{equation}
+over integers $h\ge1$, using $-\log0=+\infty$. By Mertens, $\lambda_A\ge0$. Put
+\[
+ Z(t,\sigma)=\sum_p\frac{\exp(tH(p))}{p(\log p)^\sigma},
+ \qquad
+ \lambda=\sup\{t\ge0: Z(t,\sigma)<\infty\text{ for some }\sigma>0\}.
+\]
+
+We use the following hypothesis only where indicated.
+
+\paragraph{Hypothesis P.}
+For each $0<\eta<1$, $R>1+\eta$ and $D>0$, outside a set of prime moduli $q$ with $O_{\eta,R,D}(Q(\log Q)^{-D})$ members in each dyad $(Q,2Q]$, one has
+\begin{equation}\label{AP}
+ \pi(y;q,1)=\frac{y}{q\log y}
+     \left(1+O_{\eta,R,D}\big((\log q)^{-1/20}\big)\right)
+ \qquad(q^{1+\eta}\le y\le q^R).
+\end{equation}
+Only the fixed residue $1$ is needed. The usual Elliott--Halberstam conjecture implies P by summing over polynomially many logarithmic grid points and using Markov's inequality. The companion cutoff argument \cite{cut} deduces the required estimate from the prime part of Hughes \cite[Theorem 12]{hughes}. We include that deduction in Section~\ref{inputs}. This external preprint is an explicit conditional input. None of the statements below assert that the general Elliott--Halberstam conjecture is proved.
+
+\begin{theorem}\label{thm}
+Using the elementary upper-sieve estimates of the companion draft \cite{short}, one has $\lambda_A=\lambda$ for every $A>1$ without Hypothesis P. Under P, let
+\[
+ I(c)=\max\left(0,\sup_{0\le t\le\lambda}\{ct-e^t\}\right)
+ \qquad(c>0),
+\]
+with the supremum over finite $t$ if $\lambda=+\infty$. Then
+\begin{equation}\label{rate}
+ \limsup_{x\to\infty}\frac{\log\PP_x(H(p)\ge cT)}{T}=-I(c).
+\end{equation}
+Define
+\[
+ C_*=
+ \begin{cases}
+ e,&1\le\lambda\le+\infty,\\
+ e^\lambda/\lambda,&0<\lambda<1,\\
+ +\infty,&\lambda=0.
+ \end{cases}
+\]
+For $c>C_*$ the probability in \eqref{rate} tends to zero. For $0<c<C_*$ it has limsup one, and for $0<c<e$ it tends to one. Thus under P the conjectured normal order is equivalent to $\lambda\ge1$.
+\end{theorem}
+
+\begin{corollary}\label{maximum}
+Under P, if $H(p)$ has normal order $e\log\log p$ then
+\[
+ \limsup_{q\to\infty}\frac{H(q)}{\log q}\le1
+\]
+over \emph{all} primes $q$. More generally, a sequence with $H(q)\ge a\log q$ for fixed $a>1$ forces $C_*\ge a e^{1/a}>e$.
+\end{corollary}
+\begin{proof}
+Along such a sequence take $h=H(q)$ in \eqref{critical}. Then $B_A(h)\ge1/q$ so $\lambda\le 1/a$. Apply Theorem~\ref{thm}; the function $e^s/s$ decreases for $0<s<1$.
+\end{proof}
+
+The distinction between a normal order and an all-primes estimate matters here. A single exceptional lower label $q$ can contribute, through its descendants, to a positive proportion of primes at a much larger scale. A limsup as in \eqref{rate} is appropriate because \eqref{critical} gives lower bounds for the seed mass only on a subsequence. We do not replace it by a limit. The normal-order equivalence uses the usual dyadic criterion, which is equivalent to convergence in probability over primes up to $x$ by dyadic summation.
+
+\section{Upper-sieve inputs and weighted continuation}\label{inputs}
+
+We give details of the transfer, following the cutoff proof \cite{cut} for individual runs and the fixed-depth argument of Ford, Konyagin and Luca \cite{fkl} and Bansemer and Breyer \cite{bb} for propagation. The new issues are to start at arbitrary lower labels with a prescribed harmonic mass and to allow a seed density that increases with the upper scale. The estimates in this section apply to arbitrary finite chains and impose no independence assumption on their branches.
+
+\paragraph{The recent progression input.}
+For clarity we state exactly what is needed to derive P from \cite{hughes}. Write $V=\log X$, $C=2^{60}$, $v_1=V^{1/100}$, $v_{i+1}=8C v_i$, stopping at $C v_N\le V^{2/5}$ with $N$ maximal. The $i$th band is $(e^{v_i},e^{C v_i}]$. For an index set $S$ let $\mathcal A_S$ be the products of one prime in each selected band. The input says that for each fixed $E>0$ there exist fixed $k,B$ such that, for all $k$-subsets $S$ and $w=V^B$,
+\[
+ \sum_{h\ge1}\left|\sum_{\substack{a\in\mathcal A_S\\X<ah+1\le2X}}
+  (\Lambda(ah+1)-\Lambda_w(ah+1))\right|\ll_E X V^{-E},\quad
+ \Lambda_w(n)=\prod_{r\le w,\ r\ {\rm prime}}\frac r{r-1}\ind_{r\nmid n}.
+\]
+Take $B\ge2$, which is permitted by the quoted statement. Let primes $q\sim Q$ have $X/Q\ge X^{\eta'}$ for fixed $\eta'>0$, with $\log Q\asymp V$. Mark a multiplier $m$ if at least $k$ bands contain divisors of $m$. Then for any $D>0$, taking the precision $E$ sufficiently large before choosing $k,B$,
+\begin{equation}\label{marked}
+ \sum_{q\sim Q}\left|\sum_{\substack{X<qm+1\le2X\\m\ {\rm marked}}}
+    (\Lambda(qm+1)-\Lambda_w(qm+1))\right|\ll_D X V^{-D}.
+\end{equation}
+Indeed linearize by $|z_q|\le1$. Let $\omega_i(v)$ count the prime divisors in band $i$. For $S$ of size $k$ put
+\[
+ \rho_S(v)=\prod_{i\in S}(1+\omega_i(v))^{-1}
+       \prod_{i<\max S,\ i\notin S}\ind_{\omega_i(v)=0}.
+\]
+Then $\sum_{a\mid m,\ a\in\mathcal A_S}\rho_S(m/a)$ indicates that the first $k$ occupied bands are $S$, except when a band prime square divides $m$, in which case the sum is at most that indicator. The total cost of repetitions is $O(X V^2 e^{-v_1})$. Write $m=av$, $h=qv$; the new coefficient on the inner sum of the input is $\sum_{q\mid h} z_q\rho_S(h/q)=O(V)$ because $q$ is prime. The $(1+N)^k=V^{o(1)}$ choices of $S$ are absorbed.
+
+The full model sum at one $q$ equals $X/q$ up to an error $O_D((X/q)V^{-D})$: the prime $q$ exceeds $w$, and inclusion-exclusion to order $O_D(\log V)$ has negligible endpoint and density errors. For the unmarked part, sieve away $m\equiv0$ in all but at most $k-1$ bands and $qm+1\equiv0$ modulo primes up to $X^\xi$ with $\xi>0$ small relative to $\eta'$, or up to $w$ for the model. The forbidden classes are distinct. Mertens' bound gives the extra density factor
+\[
+ O_k(C^{-N})\le V^{-0.36}
+\]
+for large $X$, since $(2/5-1/100)\log C/\log(8C)>0.36$. Even after summing the $V^{o(1)}$ exceptional band sets this gives an upper bound $O((X/q)V^{-1/4})$ for the unmarked log-weighted primes and for the unmarked model. These one- and two-class sieves follow from the bandwise Bonferroni upper bound of \cite[Sections 2--3]{short}, or the standard upper-bound sieve. Prime powers of higher exponent contribute $O(X^{1/2+o(1)})$ in the total over $q$ by the divisor bound. Thus Markov applied to \eqref{marked} gives the dyadic progression estimate with relative error $O(V^{-1/8})$ off $O_D(Q V^{-D})$ prime moduli, after enlarging the requested precision. Apply this on a grid of ratio $1+1/\log Q$ and on dyadic subdivisions down to $Q^{1+\eta/2}$, for $y$ between $Q^{1+\eta}$ and $(2Q)^R$. The leftover range is trivial by counting multiples. The grid and subdivisions use $(\log Q)^{O(1)}$ scales, and monotonicity then gives \eqref{AP}. In what follows, P can instead be taken directly as the hypothesis.
+
+\paragraph{Elementary estimates.}
+Use $u=\log q$. Fix $0<d<\beta<1$. Links $r=mq+1$ are called long when $\log m\ge u^\beta$. The remaining links are short; among them call $m\le u^2$ tiny and the others intermediate. For fixed $\sigma>1$ put $\wt_\sigma(q)=1/(q u^\sigma)$. Outside a set of primes of size $O(Q\exp(-c_0(\log Q)^d))$ in each dyad $Q<q\le2Q$ we have
+\begin{equation}\label{rows}
+ \sum_{\rm intermediate}\frac qr\ll u^{-\eta_0},
+ \qquad
+ \sum_{\rm long}\frac{\wt_\sigma(r)}{\wt_\sigma(q)}\le C_0/\sigma
+\end{equation}
+for some $\eta_0>0$ and an absolute $C_0$, once $q$ is sufficiently large. Under P, outside an additional $O_D(Q(\log Q)^{-D})$ prime moduli for arbitrary $D$, the second bound becomes $1/\sigma+\epsilon$ for any fixed $\epsilon>0$.
+
+Here are details. Write $\ell=\log Q$. The proof of \cite[Lemma 2]{short} gives on $M<m\le2M$ with $(\log\ell)^4\le v=\log M\le 2\ell$ the bound
+\begin{equation}\label{ampl}
+ \#\{M<m\le2M: mq+1\in\PP\}\ll (M/\ell)(1+2\ell^d/v)
+\end{equation}
+outside $O(Q\exp(-2\ell^d))$ exceptions. To use that proof take moment parameter $k=\lceil 2000\ell^d/v\rceil$ and conductor support $Z=Q^{1/(8k)}$. The refined support restriction used there to reach still smaller multipliers can be dropped. The $O((\log\ell)^2)$ prime factors per denominator give combinatorial cost $\exp(O(k(\log\ell)^3))$, absorbed by the saving $\exp(-kv/96)$. Thus the constant term is $O(Mk/\ell)$ as required. For $v>2\ell$ use Brun--Titchmarsh, at cost $O(M/v)$. Summing the main bound with the tilt over dyads gives $O(1/\sigma)$ by integration, and the error in \eqref{ampl} sums to $O(\ell^{d-1}\log\ell)$. For intermediate links with $v\ge(\log\ell)^4$ this gives $O(\ell^{\beta-1}+\ell^{d-1}\log\ell)$.
+
+For $\ell^2<m\le \exp(2(\log\ell)^5)$, take $k=\lfloor\ell^d\rfloor$ and expand the $k$th moment of the reciprocal sum $Z(q)=\sum_m\ind_{mq+1\ {\rm prime}}/m$. For tuples with $j$ distinct choices, the partition of positions costs at most $\binom{k}{j}j^{k-j}$ possibilities. Repeats cost $\ell^{-2(k-j)}$ and the distinct harmonic sums cost $(3(\log\ell)^5)^j$. The $j+1$ linear forms $q,m_iq+1$ are simultaneously prime on at most $Q(\ell^{-1+d+o(1)})^{j+1}$ roots by \cite[Lemma 4]{short}. Thus the moment is at most
+\[
+ Q\ell^{o(k)}\sum_{j=1}^k \ell^{-(2-d)(k-j)-(1-d)j}.
+\]
+Markov at a sufficiently small power $\ell^{-\eta_0}$ completes the first estimate in \eqref{rows}. For the sharper second estimate use \eqref{ampl} between $u^\beta$ and $\eta u$ on the log multiplier scale, giving $O(\eta)+o(1)$. Partial summation from \eqref{AP} on $q^{1+\eta}\le r\le q^R$ gives
+$\int_{1+\eta}^R t^{-1-\sigma}\dd t+o(1)$.
+The remaining tail is $O_\sigma(R^{-\sigma})$ by Brun--Titchmarsh. Let $\eta$ be small and $R$ large.
+
+\paragraph{Runs of short links.}
+Take $z>1$ fixed. A path of $j$ links from $q$ to $r$ has weight $z^j\wt_\sigma(r)/\wt_\sigma(q)$. The weight is multiplicative under concatenation. We use the following two estimates from the cutoff argument, spelling out their dependence on scale. We count paths with the intermediate-link upper bound of \eqref{rows} available at every short-link source. Call such short paths retained.
+\begin{lemma}\label{runs}
+Let $1\le j\le w^{d_0}$ for fixed $d_0<1$. There is $\rho>0$ with the following estimates, uniform as $w\to\infty$.
+\begin{enumerate}
+\item For $w=\log Q$ the sum of $z^j\wt_\sigma(r)$ over retained short paths of $j$ links starting at all primes $q\sim Q$ and ending at $r$ is $O(w^{-1-\sigma-\rho j})$.
+\item Fix an arbitrary prime $q$ with $\log q\le C w^{1/\beta}$ and put $w=\log M$. For paths starting with $r_1=mq+1$, $M<m\le2M$, followed by $j$ retained short links, the sum of $z^{j+1}q/r$ over these paths is $O(w^{-1-\rho j})$.
+\end{enumerate}
+The constants can depend on the fixed parameters including $C$. In (2) we do not require \eqref{rows} at $q$.
+\end{lemma}
+\begin{proof}
+The logarithms of the primes during the short run lie between a constant times $w$ and $w^{C_1}$ for some fixed $C_1$. Indeed each step takes a logarithm $v$ to at most $v+2v^\beta$, so its $(1-\beta)$ power increases by at most two. When at least $\tau j$ links are intermediate, the reciprocal sums for those links are $O(w^{-\eta_0})$, and the tiny ones cost $O(\log w)$ each. The sum over patterns is absorbed by increasing the base constant of $(C'\log w)^j$. The initial prime costs $O(w^{-1-\sigma})$ in (1) and the initial multiplier costs $O(1/w)$ in (2) by Brun--Titchmarsh.
+
+For fewer intermediate links, sum over their fixed list of multipliers $b_1,\ldots,b_j$. The harmonic sum of these lists, including all patterns and all tiny multipliers, is $\le(C'\log w)^j w^{C_1\tau j}$. The $j+1$ linear forms in the starting variable (respectively $q$ and $m$) have distinct intercept-to-slope ratios, since each step multiplies by $b_i$ and adds one. Their coefficients have logarithms $O(w^{C_2})$ for fixed $C_2$. The proof of \cite[Lemma 4]{short}, summing its starting residue classes and taking the cutoff for the bad prime divisors above $w^{C_2+5}$, gives
+\[
+ (\text{length of starting dyad})\,
+       \left(\frac{C_3(j+1)\log w}{w}\right)^{j+1}.
+\]
+Indeed the determinant product has logarithm $O(w^{C_2+3})$, the large prime divisors omitted from the Euler product cost $O(1)$, and $(j+1)\log w=o(w)$ allows the same sieve support. The ratios $q/r$ in (1) and (2) are at most $(\prod b_i)^{-1}$ and $(M\prod b_i)^{-1}$ respectively. Using $(j+1)^{j+1}\le 2^{O(j)} w^{d_0j}$, the total in each case is bounded by the initial cost $O(w^{-1-\sigma})$ or $O(w^{-1})$ times $w^{(-(1-d_0)+C_1\tau+o(1))j}$. First fix $\tau$ so small that $C_1\tau<(1-d_0)/2$, then choose $\rho$ sufficiently small.
+\end{proof}
+
+\paragraph{A deterministic bound for a short segment.}
+For every fixed $B>0$, from an arbitrary prime $q>2$, the reciprocal weight ratios of all prime paths of $j$ steps with $\log m_i\le h^B$ satisfy
+\begin{equation}\label{variation}
+ \sum_{q=q_0\prec q_1\prec\cdots\prec q_j}\frac{q}{q_j}
+ \le C_4^j O_B(h^{B/4})
+\end{equation}
+with an absolute $C_4$. This is the prime part of \cite[Lemma 5]{short}. Briefly, split multipliers into scales $2^i\log2\le\log m<2^{i+1}\log2$. The one-step harmonic sum costs an absolute constant. For successive scales $V,W$, fix the second multiplier $b$ and sieve $mq+1$ and $b(mq+1)+1$ simultaneously in $m$. The two-class bound on a multiplier dyad of log size $V$ costs $O((b/\phi(b))/V^2)$ in harmonic mass. There are $O(V)$ such dyads, and summing $1/\phi(b)$ on the second scale costs $O(W)$. The pair cost is thus $O(\min(1,W/V))$. Choose the odd or even system of disjoint pairs giving at least half the total downward variation of the indices. If $\mathcal V=\sum|i_{k+1}-i_k|$, the resulting power of two is at most $2^{-\mathcal V/4+(i_j-i_1)/4}$. Sum first over all differences with geometric decay and then over $i_1$ with weight $2^{-i_1/4}$. The last index contributes $O(h^{B/4})$. This gives \eqref{variation} and is uniform in the initial prime.
+
+\section{From low labels to a global exponential moment}\label{global}
+
+For $h\ge1$ and $\sigma>1$ put
+\[
+ D_\sigma(h)=\sum_{H(p)\ge h}\wt_\sigma(p).
+\]
+Here $\wt_\sigma$ is evaluated at the prime indicated. We will prove that if $0<t<\lambda_A$, then $Z(t,\Sigma)$ is finite for some $\Sigma$ without P, and under P it is finite for every $\sigma>e^t$.
+
+Choose parameters satisfying $1/A<d<\beta<1$ and $1/d<a_0<A$. Take $z>e^t$ and, in the case of P, $z<\sigma$. Under P choose $\Sigma>\max(\sigma,z)$ so large that $zC_0/\Sigma<1/2$. Without P take $\sigma=\Sigma>z$ sufficiently large for the same inequality. Write
+\[
+ Y=\exp(h^{a_0}),\qquad U=\exp(\alpha h),\qquad W=\exp U
+\]
+for fixed $\alpha>0$ to be taken small. All powers of $h$ in what follows have fixed exponents. Since $a_0\beta>1$, we can choose $d_0<1$ in Lemma~\ref{runs} so that $h\le w^{d_0}$ whenever $w\gg h^{a_0\beta}$.
+
+A block consists of a long link followed by a run of zero to $h$ short links. Discard the sparse exceptional primes of \eqref{rows} above $Y$. Under P discard above $W$ also the additional exceptions of the sharper estimate, choosing $\epsilon$ small enough that $z(1/\sigma+\epsilon)<1$. On the retained primes at least $Y$, the sum of block weights with exponent $\Sigma$ is bounded by a fixed constant strictly less than one, uniformly for large $h$. Indeed the first-link bound gives this for the empty run, and the sum of nonempty runs is $o(1)$ by Lemma~\ref{runs}(2) summed over $\log M\gg(\log q)^\beta$ and $j\ge1$. The same is true with exponent $\sigma$ above $W$, while below $W$ the block sum with exponent $\sigma$ is $O(1)$.
+
+Consequently for the exponent $\sigma$ the sum of all retained paths of at most $h$ links made up of whole blocks from a prime $q\ge Y$ is
+\begin{equation}\label{geom}
+ O(U^{\Sigma-\sigma}).
+\end{equation}
+Indeed a sequence of blocks ending below $W$ can first be counted at $\Sigma$, then multiplied by $(\log r/\log q)^{\Sigma-\sigma}\le U^{\Sigma-\sigma}$. A possible crossing block costs $O(1)$ and subsequent blocks cost $O(1)$ by a geometric sum. If the path starts above $W$, the whole bound is $O(1)$. When summing over \emph{all} starting primes with a free initial run of short links, the sum of their starting weights times path weights is $O(U^{\Sigma-\sigma})$ as well, by Lemma~\ref{runs}(1) and the prime number theorem for the empty run.
+
+\paragraph{Payment for exceptions.}
+For every fixed $D$ we may discard $O_D(Q(\log Q)^{-D})$ further primes per dyad $Q\ge W/2$, such that at each remaining prime $q\ge W$ the total weight of the retained initial short runs, including the empty one, is at most $O(\log q)$. To see this let $j_0$ be fixed with $\rho j_0>D+2$. By Lemma~\ref{runs}(1) the number of roots where the sum for $j\ge j_0$ exceeds one is $O(Q(\log Q)^{-\rho j_0})$. At shorter lengths even the crude per-step bound $O(\log\log q)$ for tiny and intermediate links suffices. Form these exceptions before adding them to the discarded set.
+
+For terminals with at least one discarded vertex on a path of at most $h$ links above $Y$, begin a suffix at the last discarded prime $q$. If $q\ge W$, count an unrestricted first step and then retained continuations. For $\sigma>1$,
+\begin{equation}\label{step}
+ \sum_{r\succ q}\wt_\sigma(r)\log r\ll_\sigma 1/q
+\end{equation}
+by Brun--Titchmarsh on multiplier dyads, since $\sum_{v\ge1}v^{-1}(u+v)^{1-\sigma}\ll_\sigma1$. The zero-step case and the estimate for free initial runs show that the total terminal weight $\sum\wt_\sigma(p)$ from all such $q$ is $O(U^{1-D})$. We can make it $O(\exp(-K h))$ for any prescribed $K$ by taking $D$ large after $\alpha$. The bounds remain valid for the subsequent more restrictive notion of retained paths.
+
+If $Y\le q<W$, only the sparse exceptions of \eqref{rows} occur. For steps below $W$ the sum of $q'/r'$ from any one prime $q'$ is $O(1+\log U)$ by the same dyadic argument. At the first crossing of $W$ use \eqref{step} and then the retained high continuations. Thus the total terminal weight from these suffixes is at most
+\[
+ \exp(O(h\log h))
+    \sum_{\substack{q\ge Y\\q\ {\rm sparse}}}\frac1q
+ \ll \exp(O(h\log h)-c_1 h^{a_0d}) .
+\]
+This is smaller than any fixed exponential in $-h$ since $a_0d>1$.
+
+\paragraph{The low part of a chain.}
+Take a witness of exactly $h$ links ending at a given terminal, by dropping links at the bottom if necessary. Paths starting at or above $Y$ contribute $O(z^{-h}U^{\Sigma-\sigma})$ by the free initial-run estimate after removal of the reward. If a path stays entirely below $Y$, its endpoint is counted in $B_A(h)$. Otherwise let $q<Y$ be its last prime below $Y$ and let $j$ be the number of links through $q$. Then $H(q)\ge j$. We count each possible $q$ once for this $j$, irrespective of multiplicity of its lower paths.
+
+If the crossing multiplier has $\log m\ge h^{a_0\beta}$, we treat it as the first link of a block. For a nonempty subsequent short run use Lemma~\ref{runs}(2), since $\log M\gg h^{a_0\beta}$ and $\log q\ll(\log M)^{1/\beta}$. The first step alone costs $O(1+\log(2+\log q))$ with the tilt by Brun--Titchmarsh, splitting dyads at $\log M=\log q$. All subsequent blocks start above $Y$. Thus the suffix contributes at most
+\[
+ q^{-1} O\big((1+\log h) U^{\Sigma-\sigma} z^{-(h-j)}\big)
+\]
+in terminal weight, since $\wt_\sigma(q)\ll_\sigma 1/q$.
+
+Otherwise the crossing ends at a prime $r$ with $\log r\le2h^{a_0}$. Let $l$ be the number of consecutive short links following the crossing before the next long link, or all the remaining links if there is no long one. If $l\ge\tau h$, for a small fixed $\tau>0$, forget everything before $r$ and use Lemma~\ref{runs}(1) summed over starting dyads and these $l$. The $h$-dependent bound $w\gg h^{a_0}$ gives a total $O(\exp(-c_\tau h\log h))$ even after paying \eqref{geom} for the subsequent blocks. If $l<\tau h$, the logarithms throughout this run are bounded by a fixed power of $h$ since the $(1-\beta)$ power increases by at most two per link. Therefore \eqref{variation} controls the crossing and run together, and \eqref{geom} controls the remaining whole blocks. The terminal mass for this $q,j$ is bounded by
+\[
+ q^{-1}h^{O(1)} (C_4 z)^{\tau h+1} U^{\Sigma-\sigma} z^{-(h-j)} .
+\]
+This short-run argument is needed when $A$ is close to one. We never assume the logarithms in an arbitrary short run stay below $h^A$.
+
+Take $t<t_1<\min(\log z,\lambda_A)$. For $j\ge \xi h$ with any fixed $\xi>0$, $h^{a_0}\le j^A$ eventually and the reciprocal sum of eligible $q$ is at most $B_A(j)\le e^{-t_1 j}$. For $j<\xi h$ this sum is $O(\log h)$ by Mertens. First take $\xi$ sufficiently small that $(1-\xi)\log z>t_1$. Then take $\tau,\alpha$ sufficiently small that $t_1-\tau\log(C_4 z)-\alpha(\Sigma-\sigma)>t$. Summing over $j$ and choosing $K>t_1$ in the exception bound proves $D_\sigma(h)\ll e^{-(t+\epsilon')h}$ for some $\epsilon'>0$. Summing in $h$ proves convergence of $Z(t,\sigma)$.
+
+Conversely, if $Z(t,\sigma)<\infty$ then $B_A(h)\le h^{A\sigma}e^{-th}Z(t,\sigma)$. In particular $\lambda=\lambda_A$ even without P, including the cases $0,+\infty$. Under P we have proved
+\begin{equation}\label{press}
+ 0<t<\lambda,\ \sigma>e^t \quad\Longrightarrow\quad Z(t,\sigma)<\infty .
+\end{equation}
+
+\section{Recovering the top prime density}
+
+Throughout the rest of the proof assume P. We first prove
+\begin{equation}\label{upper}
+ \limsup_{x\to\infty}T^{-1}\log\PP_x(H(p)\ge cT)
+ \le \min(0,e^t-ct),\qquad 0<t<\lambda.
+\end{equation}
+A direct application of \eqref{press} without localization loses one power of $L$. To recover it, set $h=\lceil cT\rceil$, $z=e^t$, and use $Z(t,\sigma)$ with $\sigma>z$. This time choose $\beta<1$ arbitrarily close to one in Section~\ref{inputs}, with $d=1/2$. Call a step a terminal candidate if $\log m\ge L^\beta$. After the last such step all the primes on the path have logarithm at least $L/2$ for large $x$, because the total logarithmic growth after it is at most $h(L^\beta+1)=o(L)$. We may discard any witnesses with a sparse exceptional prime of \eqref{rows} at or above $\sqrt x$. Starting at that prime and using the ordinary Brun multiplier bound for each subsequent step costs at most $\exp(O(h\log T))$, times its reciprocal weight. The total number of terminals from these paths is $\ll x\exp(O(h\log T)-c_2 L^{1/2})$.
+
+At the primes above $\sqrt x$, classify the final steps with $\log m<L^\beta$ as tiny or intermediate, using the cutoff $(\log q)^2$ for the former. If necessary replace $\beta$ by a slightly larger $\beta'<1$ in \eqref{rows} so all these steps qualify. Lemma~\ref{runs} then applies to the final segment, with $j\le h$, for both of its estimates. A witness without a terminal candidate has $h$ such links. Summing Lemma~\ref{runs}(1) on $O(L)$ starting dyads above $\sqrt x$ shows that these terminals are negligible even against any fixed negative power of $L$.
+
+Write $q$ for the prime before the last candidate and $j$ for the number of links that follow that candidate. Then $H(q)\ge h-j-1$. For $j$ at least a sufficiently large fixed $J_0$, Lemma~\ref{runs}(2), summed over $\log M\gg L^\beta$ and all $j\ge J_0$, bounds the total $z^{j+1}q/p$ from this $q$ by $O(L^{-2})$. For $0\le j<J_0$, fix the subsequent multipliers $b_1,\ldots,b_j$ and put $B=\prod b_i$. The endpoint lies between $Bmq$ and $2Bmq$, since every multiplier is at least two. Thus $M/2<m\le 2M$ for $M=x/(Bq)$ and $\log M\gg L^\beta$. For fixed subsequent multipliers use the linear-form bound of Lemma~\ref{runs} in the variable $m$, giving $O(M L^{-\beta(j+1)+o(1)})$ choices. Summing $1/B$ costs $O_{J_0}(L^{\beta j})$, as each $b_i\le e^{L^\beta}$. Consequently the total $z^{j+1}q/p$ for these bounded $j$ is at most $L^{-\beta+o(1)}$.
+
+The endpoint count, up to negligible exceptions, is therefore at most
+\[
+ xz^{-h}L^{-\beta+o(1)}\sum_{q\le2x}\frac{z^{H(q)}}q
+ \ll_{t,\sigma} x z^{-h} L^{\sigma-\beta+o(1)}.
+\]
+Divide by the number of top primes and then let $\sigma\downarrow z,\ \beta\uparrow1$. This proves \eqref{upper}. Optimizing yields the upper bound in \eqref{rate}, with the trivial estimate covering $\lambda=0$.
+
+\section{Growing a sparse set of labels}
+
+Here we prove a complementary lower bound, including the needed uniformity in the starting set. We record the fixed-length induction estimate to specify its dependence on the set of successful primes. It is the spread-chain argument of \cite{fkl,bb,cut}.
+
+\subsection{Fixed-depth estimate}
+
+Fix $k\ge2$, $0<\theta<1$ and $0<b<a<\theta^k$. On $P<p\le2P$ put $V=\log P$. For an arbitrary set of primes $S\subset[P^b,P^a]$ let
+\[
+ s=\sum_{q\in S}\frac1q,\quad
+ G(u)=\frac{(\log(\theta^k/u))^{k-1}}{(k-1)!},\qquad
+ J_S=\sum_{q\in S}\frac{G(\log q/V)}q .
+\]
+Count paths $p_k\prec p_{k-1}\prec\cdots\prec p_0$, $p_k\in S$, $P<p_0\le2P$, with $p_1\le P^\theta$ and $p_{i+1}\le p_i^\theta$ for $i\ge1$. Write $M_1$ for their number and $M_2$ for the number of ordered pairs of distinct such paths with equal top. The following estimates hold for every fixed $D>1$ and $1/V\le\xi\le1/2$:
+\begin{align}
+ M_1&=\frac P V\left(J_S+O_D(s V^{-1/20}+V^{1-D})\right),\label{m1}\\
+ M_2&\ll \frac P V\big((\xi+1/V)s+s^2/\xi\big).\label{m2}
+\end{align}
+All constants may depend on the fixed spread parameters. We include details.
+
+Let $w_j(q)$ be the number of paths from $S$ up to $p_j=q$ respecting the restrictions below $q$. Then $w_j(q)=O_{k,b}(1)$ since every integer up to $2P$ has at most $O_b(1)$ prime factors exceeding $P^b$. For any $q\ge P^b$ the sum of $1/r$ over prime successors $q^{1/\theta}\le r\le2P$ is $O_{\theta,b}(1/q)$ by Brun--Titchmarsh and partial summation. Hence $\sum_{q\le2P} w_j(q)/q\ll s$. The number of paths above a specified $p_j=q$ to a top in the dyad is $O(P/(qV))$ for $j\ge1$, by the same iteration starting with Brun--Titchmarsh for the last link.
+
+Write $Z_j=P^{\theta^j}$ and $G_j(t)=(\log(\log Z_j/\log t))^{j-1}/(j-1)!$ on $[P^b,Z_j]$, with $G_1=1$. By P and partial summation, uniformly for nonexceptional $p\in[P^b,Z_{j+1}]$,
+\[
+ \sum_{\substack{p^{1/\theta}\le q\le Z_j\\p\prec q}}
+ \frac{G_j(q)}q
+ =\frac1p\int_{p^{1/\theta}}^{Z_j}\frac{G_j(t)}{t\log t}\dd t
+       + O(V^{-1/20}/p)
+ =\frac{G_{j+1}(p)}p+O(V^{-1/20}/p).
+\]
+The test and its derivative times $t$ are bounded on these ranges; choose fixed $\eta<1/\theta-1$ and $R>2/b+2$ in P. For exceptions use the Brun bound and the fact that the reciprocal sum of exceptional primes in these ranges is $O_D(V^{1-D})$. Start at the last link by evaluating $\pi(2P;p_1,1)-\pi(P;p_1,1)$ in the $w_1$-weighted sum. Iterating the display with the weights $w_j$ proves \eqref{m1}.
+
+For \eqref{m2}, where two paths first separate on descending from the top let $r=p_j=p'_j$, $p=p_{j+1}\ne q=p'_{j+1}$. Then $r=mpq+1$. For $m\le 2P^\xi$ keep the weight $w_{j+1}(p)$ and bound the other by a constant. For fixed $m,p$ the count of eligible $q\ge P^b$ is $O(P/(\phi(m)p V^2))$ and their reciprocal sum is $O(m/(\phi(m)V))$ by the two-class upper sieve for $q,mpq+1$ and dyadic summation. Use the count for $j=0$ and the reciprocal sum times the upper path bound $O(P/(mpq V))$ in the sense of summing $1/q$ for $j>0$. This gives $O(Ps(\xi+1/V)/V)$ since $\sum_{m\le 2P^\xi}1/\phi(m)\ll 1+\xi V$. For the other $m$ keep both weights and use Brun--Titchmarsh in the class $1\bmod pq$ above $2pqP^\xi$. The available count and reciprocal sum are respectively $O(P/(pq\xi V))$ and $O(1/(pq\xi))$. Applying the upper path bound again gives $O(Ps^2/(\xi V))$ as desired. This proves \eqref{m2}. There are at least $M_1-M_2$ different top primes.
+
+\subsection{Seed propagation}
+
+Set $F(m)=m(1-\log m)$ for $m>0$. The following statement permits seed sets that may be much thinner than the sets used in normal-order arguments.
+
+\begin{lemma}\label{propagate}
+Fix $m>0$, $\gamma<F(m)$, $0<\eta<1$ and $\delta\ge0$. Put $Y_0=\exp(L^\eta)$. Suppose a set of primes of heights at least $h$ satisfies, for fixed $B$,
+\[
+ S_{\rm seed}\subset[2,\exp(T^B)],\qquad
+ \sum_{q\in S_{\rm seed}}\frac1q\ge L^{-\delta}.
+\]
+Then for every $c$ with $h+m(1-\eta)T\ge(c+\epsilon)T$ for some fixed $\epsilon>0$,
+\begin{equation}\label{prop}
+ \PP_x(H(p)\ge cT)\gg\min\{1,L^{-\delta+(1-\eta)\gamma}\}.
+\end{equation}
+If $-\delta+(1-\eta)\gamma>0$ the probability tends to one. This is uniform over the seeds and $h$ in the stated ranges. The same conclusions hold at $\delta=0$ with the seed condition replaced by $h=0$.
+\end{lemma}
+\begin{proof}
+For the base step choose a subset of seeds whose harmonic mass lies between $c_0 L^{-\delta}$ and a small absolute constant, where $c_0$ is sufficiently small. If an individual seed is larger in mass than the upper bound, use it alone. In a dyad $(t/2,t]$ with $2Y_0\le t\le 2Y_0^{2/b}$ there are $\gg L^{-\delta}t/\log t$ primes $p$ with $p\equiv1\bmod q$ for some selected seed. Indeed apply the ordinary Bombieri--Vinogradov theorem to the first inclusion-exclusion terms of orders one and two. The moduli $q$ and $q q'$ are below $t^{1/4}$ eventually. Since the products of distinct unordered prime pairs are distinct, the total distribution errors are $O_A(t/(\log t)^A)$ for arbitrary fixed $A$, negligible on choosing $A>2+\delta/\eta$. The main terms are bounded below by a positive constant times the harmonic seed mass by the small upper cutoff on this mass, or by the one-term estimate in the singleton case. Such primes have height at least $h$. With $h=\delta=0$, start instead with all primes in the indicated range.
+
+Put
+\[
+ D_t=\min\left(1,L^{-\delta}\left(\frac{\log t}{L^\eta}\right)^\gamma\right)
+ \qquad(t\ge Y_0).
+\]
+Select $\theta$ close enough to one that $v=1/m+\log\theta>0$ and $1+\log v-\gamma/m>0$. We may choose fixed $k,b,a$ as above with
+\begin{equation}\label{choice}
+ e^{-k/m}< b<a<\theta^k,\qquad
+ \int_b^a u^{\gamma-1}G(u)\dd u>10 .
+\end{equation}
+Indeed use endpoints $e^{-k/m},\theta^k$ and substitute $w=\log(\theta^k/u)$. The integral becomes
+\[
+ \theta^{k\gamma}\int_0^{kv} e^{-\gamma w}\frac{w^{k-1}}{(k-1)!}\dd w.
+\]
+The subinterval $[(1-\zeta)kv,kv]$ gives exponential growth by Stirling's bound for sufficiently small fixed $\zeta>0$, since the limiting lower exponent tends to $1+\log v-\gamma/m$ as $\zeta\downarrow0$. Take $k$ sufficiently large and move the endpoints slightly inward.
+
+Call a prime $p\ge Y_0$ successful if
+\[
+ H(p)\ge h+m\log\left(\frac{\log p}{L^\eta}\right)-C_1 .
+\]
+Choose fixed $C_1$ large enough for the base step above. We prove by dyadic induction for $2Y_0\le t\le2x$ that there are at least $d_* D_t t/\log t$ successful primes in $(t/2,t]$ for a sufficiently small fixed $d_*>0$. The base range follows by the preceding seed estimate, since $D_t\ll L^{-\delta}$ there. For $P=t/2>Y_0^{2/b}$, take all successful primes in $[P^b,P^a]$ as $S_0$. For every $b\le u\le a$, $D_{P^u}\ge D_P u^\gamma$: for $\gamma\ge0$ this follows by applying the cap, and for $\gamma<0$ the uncapped values are at most one. The inductive estimate on dyads with upper endpoints $t_i=2^iP^b\le P^a$ gives
+\[
+ J_{S_0}\ge \frac{d_*D_P}{V}
+       \sum_{i\ge1,\ t_i\le P^a} u_i^{\gamma-1}G(u_i)
+       \ge 7d_*D_P,\qquad u_i=(\log t_i)/V,
+\]
+using the mesh $(\log2)/V$ and \eqref{choice}. Each summand of $J_{S_0}$ from one prime is $O(P^{-b})$, negligible compared with $D_P$. Choose $S\subset S_0$ with
+$4d_*D_P\le J_S\le5d_*D_P$. Then $s\le5d_*D_P/G(a)$. Take $D$ sufficiently large in \eqref{m1}, since $V\ge L^\eta$ and $D_P$ is bounded below by a fixed negative power of $L$. Fix $\xi>0$ sufficiently small and then $d_*$ sufficiently small in \eqref{m2}. These estimates give at least $(5/2)d_*D_P P/V$ different top primes. Each is successful because $k+m\log b>0$. As $D_{2P}/D_P=1+O(1/V)$ this closes the induction.
+
+Taking $t=2x$ gives \eqref{prop}. When the exponent is positive, choose $\eta'>0$ small enough to preserve the exponent inequality and the height margin with $1-\eta$ replaced by $1-\eta-\eta'$. The induction supplies successful primes in the interval $[\exp(L^{1-\eta'}),x^\zeta]$ of divergent total reciprocal mass for any sufficiently small fixed $\zeta>0$. Their heights exceed $cT$. The standard two-class upper sieve, now forbidding $p=0$ at small primes and $p=1$ at these successful primes, bounds the proportion of top primes avoiding every one of them by
+$O(\prod_q(1-1/q))=o(1)$.
+This proves the last assertion.
+\end{proof}
+
+\section{The variational formula}
+
+\begin{proof}[Completion of Theorem~\ref{thm}]
+The upper bound is \eqref{upper} optimized over $t$. For the lower bound, first use $h=\delta=0$ in Lemma~\ref{propagate}. Taking $\eta\downarrow0$, $m\downarrow c$, and $\gamma$ up to $F(m)$ gives the lower exponent $\min(0,F(c))$ along all $x$, with probability tending to one for $c<e$ by choosing $m<e$.
+
+If $\lambda<\infty$, take any $a>\lambda$ and a sequence $h\to\infty$ with $B_A(h)\ge e^{-ah}$. Given $s>0$, choose $x$ with $T=h/s$. The seed hypothesis holds with $\delta=as$ and any fixed $B>A$. For $m+s>c$, choose $\eta$ small and $\gamma<F(m)$. Lemma~\ref{propagate} gives a lower limsup exponent at least $\min(0,F(m)-as)$ by passage to the limits. When $F(m)>as$ there is a subsequence with probability tending to one.
+
+To evaluate these inequalities, for $0\le\lambda<\infty$ maximize $F(m)-\lambda(c-m)$ over $0<m\le c$. Its derivative is $\lambda-\log m$ so the maximum is $F(c)$ when $c\le e^\lambda$, and $e^\lambda-c\lambda$ otherwise. The endpoint $s=0$ uses the no-seed argument. All strict inequalities in the propagation step are achieved by arbitrarily small perturbations and $a\downarrow\lambda$. For $\lambda=\infty$ use only the no-seed argument. Taking the minimum with zero gives exactly $-I(c)$ for $c\ge1$, with the lower conclusion for $c<1$ already proved. For $c<C_*$ the maximum is positive or the no-seed argument applies. For $c>C_*$, $I(c)>0$. This proves all assertions.
+\end{proof}
+
+The same argument identifies the abscissa of convergence in the logarithmic weight.
+
+\begin{corollary}\label{pressure}
+Assume P. For $t>0$ write
+\[
+ P(t)=\inf\{\sigma>0: Z(t,\sigma)<\infty\}.
+\]
+For $0<t<\lambda$,
+\[
+ P(t)=
+ \begin{cases}
+ t C_*,& t\le\min(1,\lambda),\\
+ e^t,&1<t<\lambda.
+ \end{cases}
+\]
+For $t>\lambda$ one has $P(t)=+\infty$. No assertion is made here about the boundary $t=\lambda$ when $0<\lambda<\infty$.
+\end{corollary}
+
+\begin{proof}
+For $0<t<r<\lambda$, apply H\"older to $Z(r,\sigma')$ for $\sigma'>e^r$ and $Z(0,\epsilon)$ for $\epsilon>0$. This gives $P(t)\le t e^r/r$. Minimizing over $r$ yields the stated upper bound. The assertion for $t>\lambda$ is immediate.
+
+The limsup lower bound for $c<C_*$ above holds in fact simultaneously on all the dyads in $[x,x^2]$ along the chosen subsequence. The seed mass has the same required lower bound because $\log\log x$ changes by $O(1)$ and the construction has a fixed positive margin. The inductive constants and threshold are uniform in the set of seeds. Consequently such a range contributes $\gg L^{tc-\sigma}$ to $Z(t,\sigma)$ since it contains $\gg L$ dyads. Let $c\uparrow C_*$. For $1<t<\lambda$ use the no-seed lower bound, valid on all large dyads, at $c=e^t$ with a loss $L^{-\epsilon}$ in proportion. The resulting exponent for a whole range is $tc+F(c)-\sigma-\epsilon=e^t-\sigma-\epsilon$. Let $\epsilon\downarrow0$. This proves the lower bounds.
+\end{proof}
+
+
+\section{A relation to maximal height under a growing-tuple hypothesis}
+
+This section uses an \emph{additional} hypothesis. It is substantially stronger than a fixed-order prime-tuple formula. The point is to distinguish the prevalence of long patterns from the maximal height of individual primes.
+
+\paragraph{Hypothesis $U_\rho$ ($0<\rho\le1$).}
+For every $0<\eta<\rho$, all sufficiently large $Q$ and all
+\[
+ 1\le j\le (1-\eta)\frac{\log Q}{\log\log Q},
+\]
+consider $L_0(n)=n$, $L_i(n)=m_i L_{i-1}(n)+1$ with positive integers $m_i\ge2$, $m_1\cdots m_j\le Q^2$. Assume that the number of integers $n\in(Q,2Q]$ for which all $L_0(n),\ldots,L_j(n)$ are prime is at most
+\[
+ Q(\log Q)^{-(\rho-\eta)j}.
+\]
+We need only this upper bound, and only for the indicated nested linear forms. This is a proposed hypothesis. Neither P nor the recent preprint on shifted primes supplies it.
+
+\begin{theorem}\label{maxeq}
+Set $a_*=\liminf_{q\to\infty}\log q/H(q)$ over primes, with the extended value $+\infty$ allowed. Under $U_\rho$ one has
+\[
+ \rho a_*\le\lambda\le a_* .
+\]
+In particular, under $U_1$ and P the conjectured normal order $e\log\log p$ holds if and only if $H(q)\le(1+o(1))\log q$ over all primes. Under $U_\rho$ and P the height is $O_\rho(\log\log p)$ for almost all primes. With $\rho=1$ and P one may take any constant exceeding $2/\log 2$.
+\end{theorem}
+\begin{proof}
+The upper bound follows from one term in \eqref{critical}. For the lower bound fix $0<b<a_*$ and $0<\tau<1/2$. Every sufficiently large prime $q$ satisfies $\log q\ge b H(q)$. Fix $0<\eta<\min(\rho,1/4)$ and put
+\[
+ j=\left\lfloor(1-2\eta)(1-\tau)b\,h/\log h\right\rfloor .
+\]
+We may choose $A=1+\delta$ in \eqref{critical} for arbitrarily small fixed $\delta>0$. In any $h$-link witness ending at $p\le\exp(h^{1+\delta})$, the starting logarithms in its last $\lfloor\tau h\rfloor$ links are at least $(1-\tau)bh$. Split these last links into disjoint $j$-link segments, ignoring a remainder of length less than $j$. There are at least $\tau\log h/(2b)$ complete segments for large $h$. The sum over the segments of the increase of the \emph{logarithm of the logarithm} is at most $\delta\log h+O_{b,\tau}(1)$. Choose $\delta<\tau\log(3/2)/(4b)$. Some complete segment therefore runs from a prime $q$ to a prime $r$ with $\log r\le(3/2)\log q$.
+
+On each dyad $Q<q\le2Q$ in this range put $u=\log Q$. The multiplier product in the chosen segment is $\le r/q\le (2Q)^{1/2}\le Q^2$. Also $u\ge (1-\tau)bh-O(1)$ ensures $j\le(1-\eta)u/\log u$ for large $h$. Hypothesis $U_\rho$ bounds the reciprocal mass of possible segment endpoints, summing also over choices of the segment, on this dyad by
+\[
+ u^{-(\rho-\eta)j}
+ \sum_{\substack{m_i\ge2\\ \prod m_i\le Q^2}}\frac1{\prod m_i}
+ \le u^{-(\rho-\eta)j}\left(\frac{C u}{j}\right)^j .
+\]
+For the last bound use Rankin's inequality at exponent $j/u$ and
+$\sum_{m\ge2}m^{-1-j/u}\le u/j$. Since $\log u\le(1+\delta)\log h$ and $\log j=\log h-O_{b,\tau,\eta}(\log\log h)$, this is
+$\le\exp(-(\rho-\eta-\delta+o(1))j\log h)$.
+There are only $O(h^{1+\delta})$ dyads.
+
+There remain at most $\tau h$ steps to the top. Their total reciprocal weight ratio is bounded by $h^{O(1)}C_4^{\tau h}$ by the variation bound \eqref{variation}. The constant $C_4$ is independent of $\tau,\eta,\delta$. Consequently
+\[
+ \lambda\ge(\rho-\eta-\delta)(1-2\eta)(1-\tau)b-\tau\log C_4.
+\]
+Let $\tau,\eta$ tend to zero, with $\delta$ as above, then let $b$ increase to $a_*$. The final assertion follows from $a_*\ge\log 2$ by doubling and the expression for $C_*$ in Theorem~\ref{thm}.
+\end{proof}
+\section{A dichotomy without the progression hypothesis}\label{weak}
+
+There is a weaker normal-order criterion which uses only the classical Bombieri--Vinogradov theorem on the distribution side.
+
+\begin{theorem}\label{weakcriterion}
+Without P, and with the same elementary estimates as in Theorem~\ref{thm}, the following are equivalent:
+\begin{enumerate}
+\item For some constant $C$, $\PP_x(H(p)>C T)\to0$.
+\item The variables $H(p)/T$ are bounded in probability under $\PP_x$.
+\item $\lambda>0$.
+\end{enumerate}
+If $\lambda=0$, then for every fixed $C>0$ the probability of $H(p)>CT$ has limsup one.
+\end{theorem}
+\begin{proof}
+Given $\lambda>0$, use any finite $Z(t,\sigma)$ with $t>0$. Bounding the weight of each top prime from below gives
+\[
+ \PP_x(H(p)>CT)\ll L^{1+\sigma-Ct}.
+\]
+This proves the first assertion for large $C$, and it implies the second.
+
+For the converse suppose $\lambda=0$. We give the needed sparse-set amplification directly. Choose $0<b<a<1/4$ and $\gamma>0$ so small that
+$\int_b^a u^{\gamma-1}\dd u>10$; for example first take $b$ small and then choose $\gamma$. Choose $\eta=1/4$, and fix $\delta>0$ with $\delta<(1-2\eta)\gamma$. There is a sequence $h\to\infty$ with a set of prime labels $q\le\exp(h^3)$ of height at least $h$ whose reciprocal sum exceeds $L^{-\delta}$ when $T=h/(C+1)$. The initial seed estimate in Lemma~\ref{propagate} uses only Bombieri--Vinogradov, so it applies on the same base range beginning at $2Y_0$.
+
+Now successful means simply $H(p)\ge h+1$. Use exactly the induction with $D_t$ from that lemma, but take a single link from a successful prime in $[P^b,P^a]$ to the top. For a selected set of these primes of reciprocal sum between $4d_*D_P$ and $5d_*D_P$, the first two inclusion-exclusion terms in the count of primes $P<p\le2P$ are bounded below in combination by
+\[
+ \frac PV\big((4-o(1))d_*D_P-O((d_*D_P)^2)-O_B(V^{1-B})\big)
+\]
+for every fixed $B>1$. Indeed the moduli are either individual primes or products of two distinct primes below $P^{2a}$, with $2a<1/2$, so Bombieri--Vinogradov applies again. The induction yields enough weight to select this set by the displayed integral at the start of the proof. Taking $B$ large and $d_*$ small closes the induction. The cap is reached throughout $[\exp(L^{1-\eta}),x^\zeta]$ for fixed small $\zeta>0$. The final two-class sieve of Lemma~\ref{propagate} gives a proportion tending to one along this sequence. As $h>CT$, this contradicts boundedness in probability and proves the dichotomy.
+\end{proof}
+
+There is also a direct inverse consequence for long nested prime tuples. In the next statement $\asymp$ constants and the coefficient bound are fixed before $Q$ grows.
+
+\begin{theorem}\label{inverse}
+If $\lambda=0$, for every fixed $\xi,\eta>0$ there are arbitrarily large $Q$, even integers $m_i\ge2$ and
+\[
+ j=\left\lfloor \xi\frac{\log Q}{\log\log Q}\right\rfloor,\qquad
+ \prod_{i=1}^j m_i\le Q^\eta,
+\]
+such that $Q<n\le2Q$ contains $Q^{1-o(1)}$ integers on which all $j+1$ linear forms $n,L_1(n),\ldots,L_j(n)$ are prime, with $L_i=m_i L_{i-1}+1$ and $L_0(n)=n$. In particular any fixed power saving uniform over this one critical length and coefficient range implies the almost-all bound in Theorem~\ref{weakcriterion}, without P.
+\end{theorem}
+\begin{proof}
+Suppose instead that for some fixed $\xi,\eta,\delta>0$ the count is at most $Q^{1-\delta}$ for every such list at all large $Q$. We may assume $\eta<1$. Let $h$ run through a sequence with $B_3(h)\ge\exp(-o(h))$. Choose a small $\tau>0$, to be specified, and $Y=\exp(\epsilon h\log h)$ with $\epsilon>0$ small after $\tau$. We first show that the reciprocal mass of tops $p\le\exp(h^3)$ having a path of at least $\tau h/4$ links entirely above $Y$ is exponentially small in $h$.
+
+For this claim use the good-path estimate (9) of \cite{short}: off a fixed exceptional set $\mathcal E$ of size $O(Q\exp(-c\log Q/\log\log Q))$ per dyad, from a good $q$ the total of $t_0^j\wt_{\sigma_0}(r)/\wt_{\sigma_0}(q)$ over paths through good vertices and all lengths $j$ is at most $2(\log q)^{1/2}$, with fixed $t_0>1$ and $\sigma_0>1$. A good path of the indicated length thus gives, after summation of starting points up to $\exp(h^3)$ and removal of the tilt, total reciprocal mass $h^{O(1)}t_0^{-\tau h/4}$. For an exceptional path, begin with the last exceptional label at or above $Y$. The first jump costs at most $O(h^3)$ without tilt by the harmonic sum over multipliers. The rest costs $h^{O(1)}$ by the good-path estimate. Summing the exceptional reciprocal mass over $O(h^3)$ dyads gives $h^{O(1)}\exp(-c'\epsilon h)$. These estimates prove the claim.
+
+On the other tops take a witness of length exactly $h$. In its last $\lfloor\tau h\rfloor$ links all starting logarithms are at least $c_0 h$, where we can use $c_0=(\log 2)/3$ for $\tau<1/2$. At least $\tau h/2$ consecutive links have both labels below $Y$ for large $h$. Split this part into bands for the logarithm of the label of the form $[u,(1+\eta/4)u)$. Delete links crossing a band endpoint; at most $O_\eta(\log h)$ are deleted. Within each occupied band a prescribed length $\lfloor \xi\log Q/\log\log Q\rfloor$ for a dyad of starting primes there is at most $C_\xi u/\log u$ for large $u$. The sum of these upper bounds over the bands is at most $C_{\xi,\eta}\epsilon h$ by the geometric series and $\log u\ge\log(c_0h)$. For small enough $\epsilon$, some band has enough links to realize the prescribed length for the dyad containing its first prime. The multiplier product is then at most $Q^\eta$.
+
+On a fixed dyad of such starting primes with $\ell=\log Q$, the reciprocal sum of the segment endpoints is at most
+\[
+ Q^{-\delta}\left(\frac{C_\eta\ell}{j}\right)^j
+       =\exp(-(\delta+o(1))\ell),
+\]
+by the same Rankin estimate as in Theorem~\ref{maxeq}. The constant $C_\eta$ can be enlarged depending on $\xi$. The remaining at most $\tau h$ steps to the top cost $h^{O(1)} C_4^{\tau h}$ by \eqref{variation}. There are only polynomially many relevant dyads and lengths. Take $\tau$ small enough that $\tau\log C_4<\delta c_0/2$. We obtain $B_3(h)\le\exp(-c_1 h)$ for some $c_1>0$, a contradiction. This proves the theorem.
+\end{proof}
+
+\paragraph{What is still required.}
+A sufficient and necessary estimate under P for normal order $e\log\log p$ is
+\[
+ \sum_{\substack{q\le\exp(h^3)\\H(q)\ge h}}\frac1q
+ \ \le\ \exp(-(1-o(1))h).
+\]
+The quantifier is over all large integer $h$. The upper estimates of \cite{short,multi} on the typical height do not give this rare-event estimate. In particular, a divergent but very slow improvement in a typical-height bound does not determine the exponent in \eqref{critical}. The transfer theorem is conditional on P. The cutoff independence uses no input from \cite{hughes}. The final maximal-height reduction additionally uses the growing-tuple hypothesis. No proof of that hypothesis is given here.
+
+\begin{thebibliography}{9}
+\bibitem{fkl}
+K. Ford, S. V. Konyagin and F. Luca, \href{https://arxiv.org/abs/0904.0473}{Prime chains and Pratt trees},
+\emph{Geom. Funct. Anal.} \textbf{20} (2010), 1231--1258.
+\bibitem{bb}
+J. Bansemer and D. Breyer,
+\href{https://doi.org/10.5281/zenodo.24986379}{Shifted primes: further consequences of a bilinear hypothesis},
+preprint, 8 December 2026, Section 8.
+\bibitem{hughes}
+S. D. Hughes,
+\href{https://arxiv.org/abs/2612.15815v1}{Two-point Chowla and multiplicative functions at shifted primes}, preprint, 9 December 2026.
+\bibitem{short}
+\emph{Short branches in prime chains and a bound for the typical height of Pratt trees}, companion draft, 13 December 2026, Lemmas 2 and 4.
+\bibitem{cut}
+\emph{The height and upper tail of prime chains above a near-linear logarithmic cutoff}, companion draft, 13 December 2026.
+\bibitem{multi}
+\emph{A multiscale bound for prime chains via residue tests at two time scales}, companion draft, 13 December 2026.
+\end{thebibliography}
+\end{document}

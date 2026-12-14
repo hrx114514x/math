@@ -1,0 +1,144 @@
+\section{A gain depending only on the rank}\label{rankgain}
+
+We retain the notation of Theorem~\ref{alg}. We first use unit capacities. A plane of line size $k$ means a literal family of $k^2-k+1$ edges constituting a projective plane, including a triangle for $k=2$. Enlarging a line by private points changes whether it belongs to such a family.
+
+\begin{thm}\label{gain} There is an absolute constant $\omega>0$ such that the distribution can be constructed with the following guarantees. Every edge retains its ordinary target $y_e=g_i x_e$, and every nonsingleton edge of size $i$ that belongs to no plane of the positive support has inclusion probability at least
+\[
+ (1+\omega/i^3)y_e.
+\]
+The bound is independent of the maximum rank, the number of ranks and the instance size. One may take $\omega=10^{-28}$. On a positive basic support, every nonsingleton edge outside a fully saturated plane in fact receives a strict increase. The exponent three cannot be decreased for a universal relative gain of this form. The rank-dependent bound on edges belonging to no plane also holds at integral capacities.
+\end{thm}
+
+\subsection{A local rigidity threshold}
+
+Put $c_0=10^{-6}$. For any intersecting family $Q$ in a positive basic support, let $k$ be its minimum size and $Y=y(Q)$. We claim
+\[
+ Y\ge1-t,\quad t=c_0/k^3
+ \quad\Longrightarrow\quad
+ Q\text{ contains a plane }\mathcal P\text{ of size }k,
+ \quad \beta=R_k-x(\mathcal P)\le64c_0/k. \tag{A}
+\]
+
+For $k=2$ the argument of Lemma~\ref{rigidity}, with its tolerance replaced by $t$, gives $\beta\le31 k^3 t$, enough here. In detail its probability cap $2/[3(1-t)]$ yields $\Lambda-1\ge 1/3-2t^2$, so the total $x$-mass of the two-edges is at least $R_2-31\cdot 2^3t>1$ and the same recovery argument applies.
+
+Assume $k\ge3$. Write $L$ for the size-$k$ members of $Q$, $H=Q\setminus L$, and $W$ for the union of $L$. As in the rigidity proof, take $\mu_e=y_e/Y$, point marginals $p_v$, $\Lambda=\sum p_v^2$ and $\bar A=\sum_e A_{|e|}\mu_e$. Write $X_v=\sum_{e\in Q:v\in e}x_e$. Keep the two nonnegative terms previously dropped in the moment comparison. With $F_Q=\sum_{\{e,f\}\subset Q}\phi_{ij}y_e y_f$ and $\phi_{ij}=R_i/R_j+R_j/R_i-2$, it gives
+\[
+ Y^2(\Lambda-1)+F_Q+
+    \sum_{e\in Q} g_i y_e\sum_{v\in e}(1-X_v)
+ \le Y\bar A+Y(1-Y).                                         \tag{B}
+\]
+Indeed $\sum_e g_i y_e\sum_{v\in e}X_v$ is at least $Y^2\Lambda+F_Q$, by symmetrization and $|e\cap f|\ge1$. The capped moment lemma gives $\Lambda-1\ge A_k$, since $p_v\le g_k/Y\le3/4$. It follows from (B) that
+\[
+ \Lambda-1\le A_k+2t,\quad A_k-\bar A\le 2t,\quad
+ F_Q+\sum_e g_i y_e\sum_{v\in e}(1-X_v)\le2t.
+\]
+Since $A_k-A_{k+1}\ge1/(6k^2)$, initially $y(H)\le12k^2 t$, and $y(L)>0.99$. Also, for $j>k$,
+\[
+ (R_j/R_k-1)/\phi_{kj}=R_j/(R_j-R_k)\le 2k.
+\]
+Consequently $\sum_{f\in H}y_f(R_j/R_k-1)\le 5kt$ and $x(H)\le k(12k^2t+5kt)\le16 c_0$. In particular every point outside $W$ has load at most $16c_0$ from $Q$.
+
+We sharpen the bound on $y(H)$ using the minimizing distribution of the capped moment problem on all of $Q$. Let its point marginals be $p_v^*$ and its second moment $1+d$. It has no active cap of $3/4$, since an active cap would give $d\ge5/16>A_k+2t$. Thus
+\[
+ A_k\le d\le A_k+2t,\qquad
+ p^*(e):=\sum_{v\in e}p_v^*\ge1+d,\qquad
+ p_v^*\big(1-p_v^*/(1+d)\big)\le d.
+\]
+These are the first-variation and diagonal inequalities of the capped moment proof. We have $p_v^*\le g_k+10t$ everywhere. In fact the left side of the last inequality, as a function of the marginal, is at least $A_k$ at $g_k$, has derivative at least $1/4$ from $g_k$ to $g_k+10t$, and is strictly above $d$ at $3/4$. Concavity excludes the entire intervening range.
+
+On each point of $W$ it follows that $p_v^*\ge g_k-10(k-1)t$, by applying the first-variation inequality on a size-$k$ edge and using $1+A_k=k g_k$. Thus a larger edge $f$ contained in $W$ satisfies
+\[
+ p^*(f)-(1+d)\ge g_k-10(k^2-1)t-2t\ge1/(2k).
+\]
+Expanding the squared norm at the minimizing point gives
+\[
+ \Lambda-(1+d)\ge2\sum_{e\in Q}\mu_e\big(p^*(e)-(1+d)\big).
+\]
+This bounds the $y$-mass of these larger edges by $2kt$. The edges not contained in $W$ of size at most $2k$ have $y$-mass at most $8kt$, by the unused-capacity term of (B). Those of size above $2k$ have mass at most $5t$ by $F_Q$, since $R_{2k}/R_k\ge2$ and $\phi_{k,j}\ge1/2$ there. Hence $y(H)\le 12kt$. We have
+\[
+ x(L)\ge R_k(1-t-12kt)\ge R_k-13c_0/k>k-1.
+\]
+The recovery argument of Lemma~\ref{rigidity} now proves (A).
+
+\subsection{Detecting and restoring planes}
+
+No search over cliques is necessary. Match the support columns to distinct incident tight rows $v_e$, possible by full column rank. Draw an arc $e\to f$ whenever $v_f\in e$. Each plane is a sink strongly connected component. Indeed its $b=k^2-k+1$ columns exhaust the $b$ representatives on its points. The induced digraph is weakly connected because the lines meet and every common point is represented. Its indegrees and outdegrees are all $k$, counting loops, so it is strongly connected. Inspect the sink components for the plane identities and the bound on $\beta$ in (A). In particular two different planes of the basic support cannot share a point.
+
+Contract every detected plane meeting the indicated threshold, as in the sampling theorem. The new point has load at most $k\beta\le64c_0<1$. No plane in a subsequent positive basic support can use it, since all the points of a plane are tight. Thus any subsequent plane consists of unchanged original edges. At termination the current ordinary targets satisfy
+\[
+ y(Q)\le1-c_0/k^3\qquad\text{for every clique of minimum rank } k. \tag{C}
+\]
+
+On the remaining edges use the new target $\widehat y_e=(1+\omega/i^3)y_e$. During restoration, a surviving edge that was shortened in a contraction has a target at least as large as the target at its old rank, by monotonicity. The lines of a plane being restored may each receive $y_e+\beta/(4k^4)$.
+
+To see this, each full blocker uses at least $k$ plane points and has at least one more point by basicity. Thus its coefficient is at most $(1+\omega/(k+1)^3)g_{k+1}\le g_k-1/(2k^2)$, since $g_k-g_{k+1}=(R_{k+1}-R_k)/(R_kR_{k+1})$. All full blockers together therefore have probability at most $g_k\beta-\beta/(2k^2)$. This leaves room for the line targets including the added amount, whose sum of increments is at most $\beta/(4k^2)$.
+
+For partial blockers with at least $k/4$ plane points, the total $x$-mass is at most $4\beta$ by summing capacity. Each coefficient is at most $4(1+\omega)/k$, since the edge has a point off the plane. Their total probability is thus at most $16(1+\omega)\beta/k$, less than $0.002/k^2$. This is below every ordinary line demand by $x_e\ge 1/k-\beta$. Assign any missed line to each of these mutually exclusive atoms. For a partial blocker with fewer than $k/4$ plane points, at most $k^2/4$ lines are hit. At least two thirds of the $b\ge3k^2/4$ lines are available. Their total ordinary demand is above $1/2$, while the total probability of all outside blockers is at most $k\beta\le64c_0$. We can therefore assign these atoms greedily, splitting whenever a line's remaining demand is filled. On atoms with no outside blocker fill the remaining line demands. The number of splits is polynomial, since every nontrivial split finishes a line demand.
+
+\subsection{The comparison for slightly increased targets}
+
+We give the perturbation details to ensure a rank-only improvement, without factors depending on the number of edges. Assume (C). For a matching distribution with $z\le\widehat y$, put $w_e=\min(y_e,z_e)$ and $d'_e=z_e-w_e$. Use the price cutoff and exceptional-matching hypotheses of Proposition~\ref{stable}, with the same $\sigma$, $\mathcal M(\tau)$, $\mathcal A(\tau)$ and $\rho$. Work on the high set $H$ at this cutoff. Define
+\[
+ G=\sum_{e\in H} z_e/i^3,\qquad
+ D'=\sum_{e\in H} d'_e\big(1+z(B(e)\cap H)\big).
+\]
+The letter $w$ in this section denotes the clipped vector. The mass of center-avoiding clients in an individual star is denoted $w_0$.
+
+\paragraph{Deficit of the possible exchange partners.}
+
+For nonexceptional $S$ and $f\in S_H$ take $C_f$ to consist of the high edges whose only high blocker in $S$ is $f$, whose low interference $a_e(S)$ is at most $\sigma\tau$, and whose price is at least $h_f-2\sigma\tau$. The sets are disjoint, and each is an intersecting family. Two disjoint members would permit a two-edge insertion gaining at least $h_f-6\sigma\tau$. For exceptional $S$ set them empty. By (C),
+\[
+ z(C_f)\le1-c_0/(2k^3),\qquad
+ \sum_{e\in C_f}z_e/i^3\le (2/c_0)(1-z(C_f)),
+\]
+where $k$ is the minimum size in the clique. Both bounds follow since the increase in its demand is at most $\omega/k^3$.
+
+Let $B_0$ be the expected $z$-mass of the high edges omitted from all the $C_f$. Since $\mathbb E|S_H|=z(H)$,
+\[
+ B_0=\mathbb E\sum_{f\in S_H}(1-z(C_f))
+ \le \mathcal M(\tau)+2\mathcal A(\tau)/\sigma+2n\rho.
+\]
+Indeed, realize the omitted mass by the high labels in an independent $T$. Any label of a clean isolated exchange between nonexceptional matchings belongs to the designated clique, by the one-edge insertion test. A high isolate must have excessive low interference. Components of order at least three have at most as many vertices on one side as their total number of links. This proves the bound by charging the two low-interference sums and the exceptional draws. We obtain
+\[
+ G\le(1+2/c_0)B_0,\qquad
+ D'\le\omega(2G+\mathcal M(\tau)).                               \tag{D}
+\]
+The last assertion uses $d'_e\le\omega z_e/i^3$ and $\sum_{e\in H}z_e(z(B(e)\cap H)-1)_+\le\mathcal M(\tau)$, by counting blockers beyond the first in the two high projections.
+
+\paragraph{Error of clipping.}
+
+Use $w$ on $H$ for the energy and clique inequalities, while the sampled matchings still have marginals $z$. We detail the differences from the robust argument.
+
+\begin{itemize}
+\item The energy change $E_z-E_w$ is at most $2D'$ by expanding the two products. The pivot base charge now has mean $\sum_H d'_e/3$ per orientation, and the ordinary client charges can be bounded using $z\ge w$.
+\item At an original star of size at least four put $p_0=1/3-w_0\ge1/39$. Its activation probability is at least $p_0$ less the sum of $d'$ over edges through its center and center-avoiding members of the part. Its positive deterministic excess above $(1-w(Q))/3$ is at most $2u/3$, where $u$ is the $w$-mass of its two-edge clients. This follows by removing those clients and using the minimum-three clique inequality on the rest. Thus its excess divided by $p_0$ is at most $26u$. Summed over groups, the cost of the lower activation probability is at most $26D'$. Indeed for each label $f$ the $u$-masses of groups whose centers are on $f$ sum to at most $w(B(f)\cap H)$, because those clients meet $f$ and the groups are disjoint. A center-avoiding label is in at most one group. The temporary deletion and discard fees of Section~\ref{robust} do not increase, since $w\le z$.
+\item The expected external rank-pair charge in one orientation uses $w_e z_f$ instead of $w_e w_f$ for a two-edge client $e$ and a larger covering edge $f$. Its coefficient is at most one, so the difference is bounded by $D'$. The external multiple-intersection charge in the opposite rank pattern costs at most another $2D'$ by the same argument. These estimates condition on the first partition only.
+\item On each link retain $0.99$ times the original static reserve. This is available since $w_e\ge z_e/(1+\omega)$. The strict margin estimates continue to hold. In particular $0.99\phi_{45}>1/16$ and $0.99(\phi_{25}-1)>1/21$.
+
+\end{itemize}
+
+It follows that the expected two-orientation cost including the usual discard and deletion fees minus the reduced reserves is at least $2E_z-120D'$.
+
+\paragraph{Margins and conclusion.}
+
+Only the two third-matching capacity estimates need weakening. In the four-vertex exceptional case the two right sides $2,r$ are replaced by $2(1+\omega),r(1+\omega)$. The probability of a mark remains at least $1/50$. In the exceptional path the probability of missing the designated point is at least $1-2(1+\omega)/3>1/4$. Thus in the notation of Proposition~\ref{stable} one may use
+\[
+ B/50\le3(P+P_0)+2J+2D_0+6D_1,\qquad
+ A_6/4\le3(P+P_0)+4B+2D_0+6D_1.
+\]
+This gives $L\le9949(P+P_0)+6600J+6632D_0+19908D_1$. In the previous margin calculation $128000000$ may be replaced by $200000000$. The same bound therefore holds with the additional clipping cost:
+\[
+ 10^{-10}\mathcal M(\tau)\le 10^{20}\mathcal A(\tau)+10^5 n^2\rho+120D'.
+\]
+Substitute (D) with $c_0=10^{-6}$ and $\omega=10^{-28}$. Absorbing the term in $\mathcal M(\tau)$ recovers $\mathcal M(\tau)\le10^{32}(\mathcal A(\tau)+n^2\rho)$.
+
+The price integration of Section~\ref{integrate} and the rational mixture algorithm now apply unchanged with $\widehat y$ and clique gap $c_0/(2n^3)$. Reverse the contractions as above and mix the basic distributions. A label in no plane of the initial support cannot be a contracted plane line in any of the positive basic supports. The constructed distribution therefore has the asserted gains. It is unnecessary to recognize every plane in a nonbasic input for this guarantee. Singleton restoration is valid because every increased coefficient is still at most one.
+
+\paragraph{Vertex capacities.}
+Use the reduction of Part I, Section 9. Two clones of one vertex cannot belong to the same plane, since every pair of plane points lies on a common line and a lifted edge uses at most one clone of a vertex. Projection is injective on every plane's points. Distinct lines in it cannot arise from pieces of one original edge, since their images are distinct. Therefore a plane on the lifted support projects to a plane in the original support. Each piece of an edge outside all planes receives the improvement of its unchanged rank, and the pieces are mutually exclusive. Every improved coefficient remains below one, so the singleton construction is unchanged.
+
+\subsection{Sharpness}
+
+Start with a projective plane of line size $k$ and add one new private point to just one line. Assign every edge fractional value $1/k$. The family is intersecting and has no literal plane subfamily, because it has just $k^2-k$ edges of size $k$ and one of size $k+1$. Its total ordinary demand is $1-(g_k-g_{k+1})/k=1-\Theta(k^{-3})$. Thus a relative gain $c/i^s$ for any fixed $c>0$ and $s<3$ is impossible along the infinite sequence of prime-power planes. This example also shows the order of the rigidity threshold (A) cannot be increased.
+
+For a complete description of the minimal face, including nonbasic inputs and integer capacities, see Part I, Section 10. The ordinary exact sampler uses the preliminary threshold of Section~\ref{reduce}. The improvement in this section uses the modified threshold and targets just proved.

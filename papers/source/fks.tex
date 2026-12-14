@@ -1,0 +1,464 @@
+\documentclass[11pt]{article}
+\newcommand{\shorttitle}{The weighted Füredi--Kahn--Seymour bound}
+\input{notes-style}
+\hypersetup{pdftitle={The weighted Füredi--Kahn--Seymour bound for nonuniform hypergraphs}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\ext}{\mathcal X}
+\newcommand{\load}{\mathcal L}
+\newcommand{\gain}{\mathcal G}
+\newcommand{\fracpart}[1]{\left(#1\right)_+}
+\begin{document}
+\opening{EXTREMAL COMBINATORICS}{The weighted Füredi--Kahn--Seymour bound\\for nonuniform hypergraphs}
+
+\noindent\textbf{Abstract.}
+We give a proposed proof of the weighted fractional matching conjecture of Füredi, Kahn and Seymour. In a finite hypergraph every fractional matching $x$ admits a distribution on matchings that includes each edge $e$ with probability $x_e/(|e|-1+1/|e|)$. Our method compares two independent random matchings supported on a common face of the matching polytope. Exchanges induce partitions into intersecting families. A capped second-moment inequality controls parts whose minimum edge size is at least three. For parts containing two-edges, the remaining losses can be charged to the connected components of the bipartite intersection graph of the two matchings. The same coefficients extend to integral vertex capacities with each edge used at most once. We characterize the minimal face at the prescribed marginals by saturated projective planes and singleton constraints, including the case of integral vertex capacities.
+
+\section{Statement and plan}
+
+Let $H=(V,\mathcal E)$ be a finite hypergraph with nonempty edges. Parallel copies are permitted as distinct labels. A fractional matching $x$ is a nonnegative vector with $\sum_{e\ni v}x_e\le1$ for every $v$. An ordinary matching has pairwise disjoint edges. Put
+\[
+ R_i=i-1+1/i,\qquad g_i=1/R_i,\qquad A_i=\frac{i-1}{i^2-i+1}.
+\]
+
+\begin{thm}\label{main}
+For every fractional matching $x$ there is a random matching $S$ with
+\[
+ \Pr(e\in S)=g_{|e|}x_e\qquad(e\in\mathcal E).
+\]
+Consequently, for every nonnegative weight function $w$ some matching $M$ satisfies
+\[
+ \sum_{e\in M} R_{|e|}w_e\ \ge\
+       \max\big\{\textstyle\sum_e w_e x_e:x\text{ a fractional matching}\big\}.
+\]
+\end{thm}
+
+The last assertion follows by taking expectations at an optimal fractional matching. It is Conjecture 1.1 of \cite{FKS}. See also \cite{AAZ,BH} for the marginal formulation, approximations and the rank-three case. The condition that some edge has discounted closed-neighborhood mass at most one at each basic feasible point would imply the result by a local algorithm \cite[Conjecture 2.4]{BH}. Our proof does not require that condition. The companion note on two sizes includes a counterexample to it. A separate companion manuscript, \texttt{fks-sampling.pdf}, quantifies the comparison for an algorithmic version.
+
+Here is the plan. A counterexample gives a positive separating functional and a distribution on its maximizing matchings. Their optimality produces intersecting groups around each selected edge. An inequality for each group, averaged over two matchings, yields an upper bound on a positive quantity $E$. The second matching also determines the exact expectation of the sum of degrees minus one in the bipartite intersection graph. The two estimates contradict each other. It is important that the first partition be constructed without seeing the second matching.
+
+\section{A critical distribution}
+
+Suppose a counterexample has as few edges as possible. We may take $x$ to be an extreme fractional matching, since the map $x\mapsto y$ with $y_e=g_{|e|}x_e$ is linear. Then $y$ is outside the convex hull of matching indicators and $x_e>0$ for all $e$, by minimality.
+
+On the tight vertices the incidence columns are independent, since otherwise a nonzero perturbation in either direction would preserve feasibility for small enough steps. Thus there are no parallel copies in this support. In particular its two-edges form a pseudoforest:
+\begin{equation}\label{forest}
+ \text{every set of two-edges uses at least as many vertices as edges.}
+\end{equation}
+This follows simply by restricting the independent columns to that set.
+
+Choose $0<\alpha<1$ maximal with $z=\alpha y$ in the matching hull. This hull is full dimensional since it contains the empty matching and the unit vectors. At $z$ a supporting hyperplane is given by maximizing a nonzero $h\ge0$, since every coordinate is positive and can be decreased. In fact $h_e>0$ for all $e$, since deleting an edge with zero coefficient would preserve the strict violation $h\cdot y>h\cdot z$. Fix a random matching $S$ with marginals $z$. Every matching in its support maximizes $h$ and hence is maximal.
+
+For an edge $e$ write $B(e)=\{f:e\cap f\ne\varnothing\}$, including $e$. For a family $Q$ use $y(Q)=\sum_{e\in Q}y_e$, and similarly for $x,z$. Put
+\begin{align*}
+ \delta_e&=y(B(e))-1>0,&\qquad \epsilon_e&=z(B(e))-1\ge0,\\
+ E&=\sum_e y_e\delta_e,& E_z&=\sum_e z_e\epsilon_e
+             =\alpha^2 E-\alpha(1-\alpha)\sum_e y_e<\alpha^2 E .
+\end{align*}
+The signs follow because $S$ meets $B(e)$ at least once. In particular no singleton edge is present, since $y(B(e))\le1$ at such an edge.
+
+\section{An exact comparison for a partition}\label{partition}
+
+When $e,f$ occur in a sum, write $i=|e|$, $j=|f|$. Let $\Q$ be any partition of the edges into intersecting families, called cliques. On a clique $Q$ write $Y=y(Q)$ and
+\begin{equation}\label{cliquevalue}
+ \cost(Q)=\sum_{e\in Q} A_i y_e +Y^2
+          -\sum_{e,f\in Q}(g_i/g_j)y_e y_f |e\cap f|.
+\end{equation}
+For a singleton this gives $\cost(\{e\})\le A_i y_e$. For an unordered pair of distinct meeting edges in different cliques define
+\[
+ \phi_{ij}=g_i/g_j+g_j/g_i-2,\qquad
+ X_{ef}=\big[\phi_{ij}+(2+\phi_{ij})(|e\cap f|-1)\big]y_e y_f .
+\]
+Let $\ext(\Q)$ be the sum of these nonnegative quantities. Then
+\begin{equation}\label{budget}
+ E+\ext(\Q)\le\sum_{Q\in\Q}\cost(Q).
+\end{equation}
+Indeed $\sum_f |e\cap f|x_f\le i$ by capacity, and $i g_i-1=A_i$. Multiply the capacity inequality by $g_i^2x_e$, sum over $e$, and subtract the weighted intersection sums within the cliques. The two ordered contributions on an external meeting pair sum to $(2+\phi_{ij})|e\cap f|y_e y_f$. This is $2y_e y_f+X_{ef}$, giving \eqref{budget}.
+
+Within a clique put $\mu_e=y_e/Y$, $p_v=\sum_{e\ni v,\ e\in Q}\mu_e$ and $\Lambda=\sum_v p_v^2$. The arithmetic-geometric mean inequality, with its surplus retained on distinct pairs, gives
+\begin{equation}\label{inside}
+ \cost(Q)\le\sum_{e\in Q} A_i y_e-Y^2(\Lambda-1)
+                   -\sum_{\{e,f\}\subset Q}\phi_{ij}y_e y_f.
+\end{equation}
+In fact the last summands can each be multiplied by $|e\cap f|$. We will prove that the right side of \eqref{budget} is controlled by a baseline $a(1-Y)$ per clique with
+\[
+ a=\tfrac13.
+\]
+Only cliques containing a star of at least four two-edges can require additional payment.
+
+\section{Cliques with minimum size at least three}\label{moments}
+
+\begin{lem}\label{cap}
+Let $\mu$ be any probability distribution on a nonempty intersecting family of minimum edge size $k\ge3$. If $\max p_v\le3/4$ then $\Lambda\ge1+A_k$. If $k=3$ and $\max p_v\le6/7$ then $\Lambda\ge1+1/8$.
+\end{lem}
+\begin{proof}
+Minimize $\Lambda$ over distributions with the indicated cap $c$. If a vertex attains $c$, split into the conditional distributions of edges containing and avoiding it. After deleting that vertex from the former, the two families are cross-intersecting. Thus their two mean incidence vectors have inner product at least one. If the squared norm of the second is $L$, the first has squared norm at least $1/L$. Restoring the deleted coordinate gives
+\[
+ \Lambda-1\ge c^2/L+(1-c)^2(L-1)\ge(1-c)(3c-1).
+\]
+This gives $5/16>2/7\ge A_k$ and $11/49>1/8$, respectively.
+
+If the cap is inactive everywhere, variation on the simplex gives $\sum_{v\in e}p_v\ge\Lambda$ for every edge, with equality on the positive support. Write $d=\Lambda-1>0$, using the positive diagonal excess. On that support let $M$ be the incidence matrix and $B=M^{\mathsf T}M-\1\1^{\mathsf T}$. This matrix is entrywise nonnegative, symmetric and satisfies $B\mu=d\1$. Thus $B\preceq d\,\operatorname{diag}(1/\mu_e)$, since the difference has quadratic form
+\[
+ \tfrac12\sum_{e,f}B_{ef}\mu_e\mu_f
+             (t_e/\mu_e-t_f/\mu_f)^2.
+\]
+Consequently $M^{\mathsf T}M\preceq N=d\,\operatorname{diag}(1/\mu_e)+\1\1^{\mathsf T}$ and $MN^{-1}M^{\mathsf T}\preceq I$. The rank-one inverse formula gives on the diagonal
+\begin{equation}\label{diagonal}
+ p_v(1-p_v/(1+d))\le d .
+\end{equation}
+
+If $d<A_k$, the concave quadratic $P(t)=t(1+d-t)-d(1+d)$ is positive at $(1+d)/k$, since $A_k/(1+A_k)=(k-1)/k^2$. In the first case $P(3/4)=3/16-d/4-d^2>0$ since $d<2/7$. For the second claim suppose $d<1/8$, use $k=3$ and note $P(6/7)=6/49-d/7-d^2>0$. In either case \eqref{diagonal} forces $p_v<(1+d)/k$ for every $v$, contradicting the first variation inequality on an edge of size $k$.
+\end{proof}
+
+\begin{lem}\label{high}
+If $Q$ contains no two-edge then $\cost(Q)\le a(1-Y)$.
+\end{lem}
+\begin{proof}
+Let $k$ be its minimum size. By \eqref{inside},
+$\cost(Q)\le A_kY-Y^2(\Lambda-1)$, with $A_k\le2/7$.
+If $Y\le1/2$ this suffices. For $Y\ge4/7$ all $p_v\le g_k/Y\le3/4$ by capacity, so Lemma~\ref{cap} gives $\cost(Q)\le A_kY(1-Y)$. Here $Y\le1$ follows from the same inequality, since the capacity bound in \eqref{cliquevalue} gives $\cost(Q)\ge Y^2-Y$.
+If $1/2<Y<4/7$ and $k\ge4$, the first cap again applies. For $k=3$ use the second cap and
+$(2/7)Y-Y^2/8\le (2/7)(1-Y)$ on this interval.
+\end{proof}
+
+\section{Mixed cliques}\label{mixed}
+
+If the two-edges in $Q$ form a triangle then every member contains at least two of its three points. Thus $\Lambda\ge4/3$ and \eqref{inside} gives $\cost(Q)\le Y(1-Y)/3\le a(1-Y)$. Otherwise, if two-edges occur, they form a star. The center can be either endpoint when the star is a single edge.
+
+Suppose the star has $t$ leaves. Let $u$ be the $y$-mass of its two-edges, $v$ that of larger members through the center and $w$ that of the remaining members. These last members contain all $t$ leaves. Put $j=\max(3,t)$ and
+\[
+ K=\phi_{23}=25/126,\qquad L_j=\min(1,\phi_{2j}),\qquad
+ b_i=\tfrac13-A_i .
+\]
+Here $L_2=0,\ L_3=K,\ L_4=49/78$, and $L_j=1$ for $j\ge5$. Capacities at the center and at the heaviest leaf give
+\begin{equation}\label{starcap}
+ 0\le u\le2/3,\qquad v\le(9/14)(2/3-u),\qquad
+ w\le g_j(1-3u/(2t)).
+\end{equation}
+Write $B_Q=\cost(Q)-a(1-Y)$. In the following formulas $A$ and $B$ denote squared norms, not edge sets. Outside the center take the vectors of point loads in $y$ from the center-containing and center-avoiding members respectively, with squared norms $A,B$. Their inner product is at least $(u+v)w$, and
+\[
+ A\ge\sum_l y_l^2\ge u^2/t,\qquad B\ge t w^2
+\]
+where $y_l$ is the demand of the two-edge at leaf $l$. The overlap loss $Y^2(\Lambda-1)$ is at least $A+B-w^2$. Indeed this counts just the within-group excesses over one intersection. Hence
+\begin{equation}\label{star}
+ B_Q\le 2u/3+(13/21-Ku)v+(1/3+A_j-L_j u)w-1/3-A-B+w^2 .
+\end{equation}
+
+\subsection{At most three leaves}
+
+We prove $B_Q\le0$ by elementary quadratic estimates. For $t=1$ separate the larger members into those containing only the first endpoint, only the second, or both, with masses $v_1,v_2,h$. Then $0\le v_i\le U-h$ with $U=(9/14)(2/3-u)$. After removing the two endpoints, the first two groups are cross-intersecting. The squared norm of the sum of their remaining load vectors is at least $4v_1v_2$ by Cauchy--Schwarz. Including the endpoint loads and subtracting $Y^2$ gives an overlap loss at least $(u+h)^2+2v_1v_2$. Thus
+\[
+ B_Q\le 2u/3+(13/21-Ku)(v_1+v_2+h)-1/3-(u+h)^2-2v_1v_2 .
+\]
+The expression is separately affine in $v_1,v_2$, so check the corners. With at most one upper endpoint it is bounded by
+$-(513u^2-108u+40)/588<0$.
+With both upper endpoints, maximizing over real $h$ gives
+$(25u-42)(169u+318)/190512<0$.
+
+For $t=2,3$ use either one of the lower bounds
+\begin{align*}
+ A+B&\ge (1-\theta^2)u^2/3+2\theta(u+v)w &&\text{(I)},\\
+ A+B&\ge 2(1-\theta^2)w^2+2\theta(u+v)w &&\text{(II)}
+\end{align*}
+for $0\le\theta\le1$, obtained by completing a square. The following small table gives rational choices, with a strict upper bound on \eqref{star} after substitution.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}\toprule
+Range of $w$ & Bound & $\theta$ & Upper bound\\\midrule
+$[0,3/25]$ & I & $12/25$ & $-1/1000$\\
+$[3/25,6/25]$ & I & $7/10$ & $-1/1000$\\
+$[6/25,3/7]$ & II & $19/25$ & $-1/1000$\\\bottomrule
+\end{tabular}
+\end{center}
+For reproduction, the expression to bound is
+\[
+ 2u/3+(13/21-Ku)(v+w)-1/3+w^2-2\theta(u+v)w
+ -\begin{cases}(1-\theta^2)u^2/3 &\text{I},\\
+                  2(1-\theta^2)w^2 &\text{II}.\end{cases}
+\]
+It is convex in $w$ on each listed range and affine in $v$. Substitute each endpoint for $w$ and each of $0,U$ for $v$. For each of these twelve quadratics $a_2u^2+a_1u+a_0$ take $u=0,2/3$ and also $-a_1/(2a_2)$ when $a_2<0$ and this point lies in the interval. The largest values by row are respectively
+$-8093709/5806622500$, $-143/39375$ and $-155629/24609375$.
+
+
+\section{Comparison of two matchings}\label{compare}
+
+\subsection{Assigning the edges}
+
+Fix a matching $S$ in the support of our distribution. The edges in $S\cap B(e)$ are called the blockers of $e$. Assign each edge $e$ to a blocker $f$ of largest $h$-weight, breaking ties arbitrarily. Put
+\[
+ d_e=\sum_{g\in S\cap B(e)}h_g-h_e\ge0.
+\]
+The inequality holds because inserting $e$ in place of its blockers cannot improve $S$. Relative to this assignment call $e$ strict, tied, or rejected according as $2d_e$ is less than, equal to, or greater than $h_f$.
+
+For any nonempty set $I$ of pairwise disjoint edges assigned to one $f$,
+\begin{equation}\label{clients}
+ \sum_{e\in I}(h_f-d_e)\le h_f .
+\end{equation}
+Indeed insert them together, removing the union of their blockers. This removes $f$ only once and each other blocker at most as often as in the separate replacements. In particular the strict edges form a clique containing $f$ and meet all tied edges. No three tied edges at $f$ are pairwise disjoint.
+
+If there are ties at $f$, choose a shortest tied edge of size $r$. Partition all ties meeting it into $r$ cliques according to one chosen intersection point. All remaining ties form a further clique. Keep one uniformly chosen group of the $r+1$, allowing empty groups, and all the strict edges. This gives a clique $Q_f$ containing $f$. A tied edge of size $i$ is retained with probability at least $1/(i+1)$. Unretained edges become singleton parts. This random partition $\Q(S)$ is constructed from $S$ without seeing the second matching.
+
+\subsection{The component graph}
+
+Let $T$ be an independent copy of $S$ and form the bipartite graph on labelled copies of $S,T$, joining all intersecting pairs. There are no isolated vertices by maximality. In each connected component the two sides have equal total $h$-weight, by exchanging them in either matching. Use the same assignment and partition in the reverse direction from $T$.
+
+For a star in $Q_f$, $f\in S$, with at least four two-edges, say that it is \emph{active} if $T$ misses its center and contains no member of $Q_f$. For fixed $S$ and its partition the probability of this event is at least
+\begin{equation}\label{activationprob}
+ p_0=1/3-w>0.
+\end{equation}
+Indeed the total $z$-mass at the center is at most $2/3$ by capacity, and that of the center-avoiding members is at most $w\le4/13$ by \eqref{starcap}. These are bounds on the unconditional draw of $T$ given the partition.
+
+Every leaf of an active star is covered by a $T$-edge in the same component as $f$. To see this, exchange that component in $S$. If a retained two-edge $e$ at $f$ had no incoming blocker, inserting it and dropping its remaining blockers would gain at least $h_f-d_e\ge h_f/2>0$. Since the incoming edges miss the center, a leaf has a unique covering edge $g\in T$. In particular
+\begin{equation}\label{weight}
+ h_g\ge h_e\ge h_f/2 .
+\end{equation}
+If the leaf also belongs to an $S$-edge $r\ne f$, then the last bound improves to $h_g\ge h_r+h_f/2$.
+
+\subsection{Paying for a mixed clique}
+
+Let $j_l$ be the rank (edge size) of the covering edge at leaf $l$ on activation. Put
+\[
+ D'=\sum_l L_{j_l} y_l,\qquad
+ m=\#\{l:j_l\le4\},\qquad q=\#\{l:j_l=2\}.
+\]
+At four leaves, if there is a covering two-edge meeting two leaves, also allow a credit $2w$. Call this additional credit $D''$, zero in every other case.
+
+For each active star we will specify a nonnegative residual cost $\rho_f$ satisfying
+\begin{equation}\label{surcharge}
+ B_{Q_f}\le (1/3-w)(D'+D''+\rho_f).
+\end{equation}
+Use zero residual on inactive stars. The available formulas hold pointwise on activation, so their minimum can be used even though activation and the choice of bound depend on $T$. By \eqref{activationprob}, $B_{Q_f}$ is at most the expected value of $\1_{\rm active}(D'+D''+\rho_f)$ for fixed partition. This also holds if $B_{Q_f}\le0$.
+
+The expected credits $D',D''$ for all these cliques together are at most $\ext(\Q(S))$. For $D'$, a two-edge $e$ and its covering edge $g$ lie in distinct cliques, since $T$ misses $Q_f$. For a nonzero credit $g$ has rank at least three. Before drawing $T$, its expected contribution is at most $L_{|g|} y_e z_g\le\phi_{2,|g|}y_e y_g$. The pair has only one two-edge, itself assigned to just one part. For $D''$ use the first covering two-edge meeting two leaves. Each center-avoiding member of $Q_f$ intersects it in at least two points. For each such member $h$ the expected credit is at most $2 y_h z_g\le2 y_h y_g$, available from the extra-intersection term of $X_{gh}$. Here $h$ has rank at least four and is in just one part. These credits use different terms of $X_{ef}$ even if the same unordered pair occurs in both roles. In particular no independence of activation and $g\in T$ is assumed.
+
+\subsection{The overall inequality}
+
+The ordinary cost of $e\in T$ relative to $S$ is $a+A_i$ if it is unretained in the partition from $S$, and zero otherwise. Denote it by $c(e\mid S)$, suppressing the tie randomness. Conditional on $S,T$ its expectation satisfies
+\begin{equation}\label{ordinary}
+ \E c(e\mid S)\le
+ \begin{cases}
+ 0&\text{strict},\\
+ (a+A_i)i/(i+1)\le13/28&\text{tied},\\
+ a+A_i=2/3-b_i&\text{rejected}.
+ \end{cases}
+\end{equation}
+For the tie inequality check $2\le i\le7$ directly and use $a+A_8<13/28$ and monotonicity thereafter.
+
+Applying \eqref{budget} to this partition and summing the clique bounds gives
+\[
+ E\le a\big(\E|S|-\sum_e y_e\big)
+       +\alpha^{-1}\E\sum_{e\in T} c(e\mid S)
+       +\E\sum_{f\in S}\rho_f .
+\]
+Here we used the singleton bound on unretained edges, and paid $D',D''$ out of $\ext$. The first term is nonpositive since $\E |S|=\alpha\sum_e y_e$. Multiply by $\alpha$ and add the reverse inequality. Since $\alpha<1$, we obtain
+\begin{equation}\label{global}
+ 2\alpha E\le \E\left[
+ \sum_{e\in T} c(e\mid S)+\sum_{f\in S} c(f\mid T)
+ +\sum_{f\in S}\rho_f+\sum_{e\in T}\rho_e\right].
+\end{equation}
+We will bound the bracket in conditional expectation, given $S,T$, by the sum over components of $2d-n$, where $d,n$ are the numbers of links and vertices of a component. By independence of $S,T$, the expectation of that sum is
+\[
+ 2\sum_e z_e z(B(e))-2\sum_e z_e=2E_z<2\alpha^2 E .
+\]
+This contradicts \eqref{global}. We give the residual estimates and then the component bounds.
+
+\section{Residual estimates for stars}\label{residual}
+
+\begin{lem}\label{starcost}
+On activation, for $t\ge4$,
+\begin{equation}\label{rho}
+ \rho_f\le
+ \begin{cases}
+ 1/160 & t=m=4,\\
+ (m-4)/(3m)&m\ge5,\\
+ 0&\text{otherwise}.
+ \end{cases}
+\end{equation}
+At $t=4$ take zero if a two-edge covers two leaves, or if every leaf has covering rank at least four. For $t\ge5$ the following additional bound is available, where $[z]_+=\max(z,0)$:
+\begin{equation}\label{rq}
+ \rho_f\le R(t,q):=
+ \left[\frac{t-4}{3t}-\frac{2K(t-q)}{3t}
+                    +\frac{K^2q(t-q)}{12t}\right]_+ .
+\end{equation}
+The inequalities mean that a nonnegative cost satisfying \eqref{surcharge} can be chosen no larger than any of the applicable right sides.
+\end{lem}
+
+\begin{proof}
+For $t\ge5$ put $m'=\max(4,m)$, $r=(m'-4)/(3m')$ and $D=\sum_{j_l\ge5}y_l\le D'$. In \eqref{star} use
+\[
+ A+B\ge (u-D)^2/m'+t w^2,\quad
+ A_t\le1/t\le4/(3m'),\quad L_t=1.
+\]
+Subtract $(1/3-w)(D+r)$. The additional terms involving $D$ obey
+\[
+ (2u/m'-1/3)D+wD-D^2/m'\le m'w^2/4.
+\]
+The linear coefficient of $w$ is at most $2/3-u$ and the remaining negative quadratic coefficient has magnitude $t-1-m'/4\ge11/4$. Maximize over $w$ and use $v\le(9/14)(2/3-u)$. On subtracting the value zero at $u=2/3$, we obtain the upper bound
+\[
+ (2/3-u)\left(-2/3+(u+2/3)/4+(9/14)(13/21-Ku)+(2/3-u)/11\right).
+\]
+The bracket is affine and negative at both endpoints of $[0,2/3]$. This proves \eqref{rho} for $t\ge5$.
+
+\paragraph{The four-leaf case.}
+Write $L=L_4$ and
+\[
+ B_0(u,w)=2u/3+(9/14)(2/3-u)(13/21-Ku)
+       +(1/3+3/13)w-1/3-Luw-3w^2.
+\]
+By \eqref{star}, $B_{Q_f}\le B_0(u,w)-\sum_l y_l^2$. Maximizing $B_0-u^2/4$ over real $w$ gives
+\[
+ -\frac{320399u^2-445784u+148496}{3577392},
+\]
+negative for $0\le u\le1/3$. If $m\le3$ and $1/3\le u\le2/3$, then
+\[
+ \sum_l y_l^2+(1/3-w)D'
+ \ge (u-D)^2/3+(1/3-w)D
+ \ge u(1/3-w)-\tfrac34(1/3-w)^2 .
+\]
+After subtracting this last expression from $B_0$ and maximizing over $w$, we get
+\[
+ (191717u^2-193667u+21146)/1341522,
+\]
+convex and negative at both endpoints. When $m=4$, the maximum over $w$ of $B_0-u^2/4-(1/3-w)/160$ is a concave quadratic in $u$. It is increasing up to $2/3$ on our interval and has value $-712391/4205260800$ there.
+
+If all covering ranks are at least four, $D'\ge(3/5)u$, which pays $1/160$ for $u\ge1/96$, and the preceding negative bound already covers $u\le1/3$. If a two-edge covers two leaves, $D''=2w$ pays the cost for $w\ge1/160$. Otherwise, for $w\le1/160$ use
+\[
+ B_{Q_f}\le (1/3+A_4)w,
+\]
+since $B_0(u,0)-u^2/4$ increases to zero at $u=2/3$. Now $(1/3+A_4)w/(1/3-w)\le2w$, proving the other exception.
+
+\paragraph{A bound keeping the individual leaf masses.}
+When $t\ge5$ put $V_0=\sum_l(y_l-u/t)^2$ and $r=(t-4)/(3t)$. Use $A+B\ge u^2/t+V_0+t w^2$. As above, but without charging $D$, the difference $B_{Q_f}-(1/3-w)r$ is at most
+\begin{align*}
+ -V_0+(2/3-u)\big(&-2/3+(u+2/3)/t\\
+                  &+(9/14)(13/21-Ku)+(2/3-u)/[4(t-1)]\big).
+\end{align*}
+At $t=5$ the bracket has endpoint values $-551/5880$ and $-64/735$, and it decreases with $t$. Dividing by $1/3-w$ thus gives an upper bound $r-(64/245)(2/3-u)-3V_0$. The $q$ leaves covered by two-edges have total mass at most
+\[
+ (q/t)u+\sqrt{V_0 q(t-q)/t}
+\]
+by Cauchy--Schwarz after centering their indicator. The remaining leaves receive at least $K$ times their mass in $D'$. Use $K<64/245$ to replace $u$ by $2/3$ in the resulting upper bound. Completing the square in $\sqrt{V_0}$ proves \eqref{rq}.
+\end{proof}
+
+
+\section{A component bound}
+
+Fix $S,T$ and a connected component of the bipartite graph. Write $n$ for its number of vertices, $d$ for its number of links. For a list $B$ of the ranks on one side let $R(B)$ be the sum of residual costs of stars on the \emph{opposite} side covered by these edges. We take the smallest applicable bound in Lemma~\ref{starcost}. These residual estimates hold for every choice of the retained tie groups. The ordinary costs will be averaged over the tie choices afterward.
+
+\begin{lem}\label{coverlist}
+Put $L(B)=\sum_{i\in B,\ i\le4}i$ and $D(B)=\sum_{i\in B}b_i-R(B)$. The following hold:
+\begin{enumerate}[label=(\roman*)]
+\item $R(B)\le L(B)/42$.
+\item For $|B|=1$ we have $R(B)=0$. For $|B|=2$ we have $R(B)\le1/24$.
+\item For $|B|=3$ we have $R(B)\le1/5$ and the following lower bounds.
+\begin{center}
+\begin{tabular}{@{}lc@{}}\toprule
+Covering ranks and condition & $D(B)$ at least\\\midrule
+$(2,2,2)$ & $0$\\
+$(2,2,3)$ & $-1/400$\\
+$(2,2,3)$ without a positive six-leaf charge & $1/100$\\
+All remaining triples & $1/400$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+For each star with positive cost let $m_f$ count the leaves covered by edges of size at most four. These are distinct two-edge clients as the pivot varies on one side, since the retained cliques are disjoint. Their ground vertices lie among the centers and the points of those covering edges. By \eqref{forest},
+\begin{equation}\label{pseudoforest}
+ \sum_f (m_f-1)\le L(B).
+\end{equation}
+Only $m_f\ge4$ can contribute. The bound in \eqref{rho} is at most $(m_f-1)/42$ since for $m_f\ge5$ this is equivalent to $(m_f-7)(m_f-8)\ge0$ on the integers. This proves (i).
+
+If $B$ contains $p$ two-edges, at most $\min(2p,p+1)$ leaves of any active star can be covered by them. Indeed those $p$ edges, together with the corresponding two-edge clients, lie on at most $2p+1$ points. They are distinct because the covering side misses the star center. Apply \eqref{forest}. In using \eqref{rq} for $5\le t\le12$, its right side is nondecreasing in $q$, since $2K/3-K^2t/12>0$.
+
+For one covering edge the only possible positive charge from \eqref{rho} requires four leaves all covered by rank four. This is excluded by Lemma~\ref{starcost}. For two covering edges a rank of at least five leaves at most four points on lower ranks, so at most one charge of $1/160$ is possible by \eqref{pseudoforest}. Otherwise all covering ranks are at most four. In $(2,2)$ there are at most three leaves. In $(2,3)$ and $(2,4)$ we have $q\le2,\ t\le6$. For $5\le t\le6$, \eqref{rq} gives at most $3901/142884$. For $(3,3),(3,4),(4,4)$ use $q=0,t\le8$, giving at most $13/378$ at five or more leaves, with zero at five and six. If there is a two-edge, the budget in \eqref{pseudoforest} is at most six, so two positive charges must both use four leaves. Without a two-edge a charge at seven or more cannot coexist with one at four since $6+3>8$. Thus two positive charges cost at most $2/160$. This proves (ii).
+
+Consider three covering edges. Define
+\[
+ e_i=b_i-\1_{i\le4}\,i/42,\qquad
+ e_2=-1/21,\quad e_3=-1/42,\quad e_4=2/273,\quad e_i\ge1/7\quad(i\ge5).
+\]
+By (i), $D(B)\ge\sum_{i\in B}e_i$. If a rank is at least five, this gives $D(B)\ge1/21$ and $R(B)\le8/42$. In the remaining cases $m_f=t$ for every active star.
+
+For $p=0,1$ each charge is at most $(t-1)/100,(t-1)/90$, respectively. For $p=2$ and $t\le7$ it is at most $(t-1)/80$. These inequalities include $t=4$. To see the arithmetic for $t\ge5$, substitute $q=0,2,3$ respectively into \eqref{rq}. The expression before taking its positive part is $A-B'/t$ with respective pairs $(A,B')$
+\[
+ (38/189,4/3),\quad
+ (19777/95256,51529/47628),\quad
+ (13393/63504,20449/21168).
+\]
+In the first two cases $t^2-(1+MA)t+MB'$ has negative discriminant for $M=100,90$ respectively. In the third, with $M=80$, the quadratic decreases up to $7$ and has value $4678/3969>0$ there. At $p=2$ at most three leaves are covered by two-edges and the other covering edge has size at most four, so $t\le7$.
+
+By \eqref{pseudoforest}, for $p=0,1$ the lower bounds on $D(B)$ are respectively $3/21-9/100$ and $2/21-8/90$, since increasing a rank from three to four increases $b_i$ by more than the cost increment. For $(2,2,4)$ we get $b_4-8/80=1/390>1/400$. These estimates also imply $R(B)\le1/5$.
+
+For $(2,2,3)$ we have $t\le6$ and $L(B)=7$. Charges at five and six are at most $2809/158760$ and $6337/127008$ by \eqref{rq}. A six-leaf charge leaves no room for another. Without it the total is at most the larger of two charges at four and one at five plus one at four. Subtracting from $b_3=1/21$ gives the stated bounds. For $(2,2,2)$ there are at most four leaves. At four some covering two-edge meets two leaves, so the last exception in Lemma~\ref{starcost} applies.
+\end{proof}
+
+\begin{prop}\label{component}
+The ordinary and residual costs in both orientations on each component sum in conditional expectation to at most $2d-n$.
+\end{prop}
+\begin{proof}
+A vertex has ordinary cost at most $2/3$ and residual cost at most $1/3$. A component with a cycle therefore satisfies the bound, since $d\ge n$. It remains to save two units relative to one per vertex on a tree. By Lemma~\ref{coverlist}(i), the saving is at least
+\[
+ \sum_{\text{vertices of rank }i}(1/3+e_i)\ \ge\ 2n/7.
+\]
+This suffices for $n\ge7$.
+
+\paragraph{Stars.}
+A component of order two consists of a single link. Both ends are strict and pay zero. In a star the center has weight equal to the sum of the leaf weights and is strict. The leaves have no residual costs by Lemma~\ref{coverlist}(ii). With three vertices the heavier leaf is strict if the weights differ, and otherwise both leaves are tied. Thus the total is at most $13/14+1/24<1$.
+With four vertices, if all three leaves are rejected their weights are strictly below half the center weight. No active star at the center is then possible by \eqref{weight}. Otherwise the ordinary saving relative to $3(2/3)$ is at least $2/3-13/28>1/5$, enough by Lemma~\ref{coverlist}(iii). A five-vertex star costs at most $4(2/3)+1/3=3$.
+
+\paragraph{A side of size two.}
+The two vertices have a unique common neighbor, with all their remaining neighbors leaves. Subtract from each vertex weight the sum of its own adjacent leaf weights, obtaining $a',b'\ge0$ by optimality. The common neighbor has weight $a'+b'$ by equality of component weights. The two losses are $b',a'$ respectively. If unequal, one vertex is strict. Otherwise both are strict or tied. The combined ordinary cost is at most $13/14$. On a four-vertex path apply this on both sides, giving $2(13/14+1/24)<2$. The remaining trees on five vertices have sides of sizes two and three. The long side has ordinary cost at most $\sum_{i\in B}(2/3-b_i)$. By Lemma~\ref{coverlist} the total is at most
+\[
+ 13/14+2+1/24+1/400<3.
+\]
+
+\paragraph{Six vertices.}
+The baseline saving of $6/3$ already gives the two required units. Thus we need the two $D(B)$ terms plus any further strict or tie savings to have nonnegative sum. A strict vertex suffices since $6/21<1/3$. In particular this deals with a star. When one side has two vertices and neither is strict, both are tied. For each such vertex
+\[
+ e_i+\frac{1/3+A_i}{i+1}\ge2/21
+\]
+by direct substitution at $2,3,4$ and the bound for $i\ge5$. This covers the other four vertices.
+
+For sides of size three, the only possible deficit requires one list $(2,2,3)$ and the other either $(2,2,2)$ or $(2,2,3)$. A strict or tied vertex already compensates for the deficit. Assume all vertices are rejected.
+
+If both lists are $(2,2,3)$, a six-leaf charge cannot occur in both directions. A charged pivot of rank at most three must contain the center of its six-leaf star, as otherwise it would have to contain all six leaves. The two centers are distinct, since each is missed by the opposite matching. The two stars therefore share at most one two-edge, so would require at least eleven distinct two-edges. All their points are in the union of the component edges. This union has at most $14-5=9$ points, since each tree link gives at least one distinct double count by disjointness within the two matchings. This contradicts \eqref{forest}. The improved bound in Lemma~\ref{coverlist}(iii) now suffices.
+
+Finally let the covering side $T$ have ranks $(2,2,3)$ and the opposite side $S$ have ranks $(2,2,2)$. A six-leaf charge would arise at a two-edge pivot $f$ meeting $T$ only at its noncenter point. It is thus a leaf of the component tree. At least two of the three $T$ vertices must have all their points among the six leaves, since their ranks sum to seven.
+
+For any such fully used $T$ vertex $g$, every neighbor $r\in S$ distinct from $f$ satisfies $h_g>h_r$. Indeed a common point is a leaf of the charged star. Its client $e$ meets $r$ and was retained at $f$, so $h_e\ge h_r+h_f/2$. It has $g$ as its sole blocker in $T$, whence $h_g\ge h_e$. A $T$ leaf of the component tree cannot be fully used, since its unique neighbor is different from $f$ and has at least its weight.
+
+The other two $S$ vertices have degree two because their degrees total four and each has rank two. In $T$ either there is only one nonleaf, which is insufficient, or the degrees are $2,2,1$. In the latter case the component is a path and the neighbor $g$ of $f$ has degree two. Write $r$ for its other neighbor. Rejection of $f$ gives $h_f<h_g/2$. Rejection of $g$ gives $h_f+h_r-h_g>h_r/2$, so $h_r>h_g$. Thus $g$ also cannot be fully used. This contradicts the need for two fully used vertices, completing the proof.
+\end{proof}
+
+\noindent\emph{Conclusion of the main proof.}
+Sum Proposition~\ref{component} over the components and take expectations. Inequality \eqref{global} gives $2\alpha E\le2E_z<2\alpha^2 E$, impossible since $E>0$ and $0<\alpha<1$. This proves Theorem~\ref{main}. \hfill$\square$
+
+\input{fks-capacities}
+
+\input{fks-equality}
+
+\section{Scope and provenance}
+
+The proof above uses the polytope of all matchings to produce a supporting functional, then uses optimality only in specified exchanges. In particular it does not give a polynomial-time procedure for finding the initial supporting matching distribution. All finite numerical comparisons in this paper are given as rational inequalities or extrema of quadratics. The candidate proof does not require enumerating hypergraphs. An accompanying arithmetic script is provided for convenience. It does not certify the combinatorial argument.
+
+This manuscript was developed in an AI-assisted research session. It has not undergone independent specialist review or formal proof checking. The related two-size argument and the construction obstructing local rounding can be read separately.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{FKS} Z. Füredi, J. Kahn and P. D. Seymour.
+On the fractional matching polytope of a hypergraph.
+\emph{Combinatorica} 13 (1993), 167--180.
+\href{https://www.renyi.hu/~furedi/PUBS3/furedi_121_kahn_seymour_fractional_matching_polytope.pdf}{Article}.
+\bibitem{AAZ} G. Anegg, H. Angelidakis and R. Zenklusen.
+Simpler and stronger approaches for non-uniform hypergraph matching and the Füredi, Kahn, and Seymour conjecture.
+\arxiv{2009.00697}, 2020.
+\bibitem{BH} N. Bansal and D. G. Harris.
+Some remarks on hypergraph matching and the Füredi--Kahn--Seymour conjecture.
+\emph{Random Structures \& Algorithms} 62 (2023), 52--67.
+\arxiv{2011.07097v3}.
+\end{thebibliography}
+\end{document}
+

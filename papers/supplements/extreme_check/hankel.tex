@@ -1,0 +1,380 @@
+\documentclass[11pt]{article}
+\newcommand{\shorttitle}{Extreme Hankel rays and PPT states}
+\input{notes-style}
+\hypersetup{pdftitle={Ranks of extreme Hankel rays and PPT states}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\HHp}{\mathcal H^+}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\tri}[1]{\binom{#1}{2}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\alt}{\operatorname{Alt}}
+\begin{document}
+\opening{REAL ALGEBRAIC GEOMETRY}{Ranks of extreme Hankel rays and PPT states}
+\noindent\textbf{Abstract.}
+We construct extreme rays of the dual cone of sums of squares for the real Segre embedding of $\mathbb P^{a-1}\times\mathbb P^{b-1}$. For $a,b\ge3$ every rank from $4$ through $a+b-2$ occurs by an elementary argument. The construction also produces good bipartite entangled states with positive partial transpose (PPT) in the sense of Chen and Đoković, including when both dimensions are at least four. A block construction extends the rank intervals to order $ab$ using a fixed finite collection of rank tests over a prime field. The asymptotic coefficients in the resulting lower bounds are $81/47$ for $3$ by $b$ and $16/25$ for $a$ by $b$ with both dimensions growing. The same ranks are attained by extreme complex PPT states of Schmidt number two. The dimensional upper bounds for the Hankel cone have coefficients $\sqrt3$ and $1/\sqrt2$.
+
+\section{Statement}
+
+Use $A=\R^a$, $B=\R^b$ and identify $A\otimes B$ with $a$ by $b$ matrices. A real symmetric matrix $H$ on $A\otimes B$ is Hankel for this Segre variety if
+\[
+ H_{ij,kl}=H_{il,kj}\qquad (i,k\in[a],\ j,l\in[b]).
+\]
+Let $\HH_{a,b}$ be this space and $\HHp_{a,b}$ its positive semidefinite cone. Indeed, a quadratic form on the Segre is a biquadratic form in the coordinates of $A,B$. A linear functional on these forms has the indicated matrix by evaluation on products of bilinear monomials. Nonnegativity on squares of bilinear forms means precisely that the matrix is positive semidefinite. Write $\Int_{a,b}$ for the set of ranks of extreme rays of $\HHp_{a,b}$.
+
+\begin{thm}\label{main}
+For integers $a,b\ge3$ the following intervals of integers are contained in the indicated rank sets.
+\begin{align}
+ [4,a+b-2]&\subseteq\Int_{a,b}.\label{basic}\\
+ [4,4+81\lfloor (b-3)/47\rfloor]&\subseteq\Int_{3,b}.\label{strip}\\
+ [4,18+64(\lfloor a/10\rfloor\lfloor b/10\rfloor-1)]
+ &\subseteq\Int_{a,b}\qquad(a,b\ge10).\label{grid}
+\end{align}
+The proof of \eqref{basic} uses no large finite checks. The other two assertions use the modular rank tests in Section~\ref{tests}. Every ray can be taken rational.
+\end{thm}
+In comparison, any extreme ray of rank $r$ must satisfy
+\begin{equation}\label{necessary}
+ \binom{r+1}{2}\le 1+\binom a2\binom b2.
+\end{equation}
+In fact symmetric matrices supported in its range have dimension $\binom{r+1}2$. At most $\binom a2\binom b2$ linearly independent equations impose the Hankel condition. If two independent solutions survived, a small perturbation in either direction inside the support would disprove extremality. This proves \eqref{necessary}. The asymptotic lower bound \eqref{strip} is within one percent of its upper bound. Neither assertion about asymptotic coefficients determines the exact maximum.
+
+Blekherman, Dunbar and Zhou \cite[Theorem 1.4, Proposition 5.9]{BDZ} give the interval $[4,n+2]$ for $a=3,\ b=n+1,\ n\le60$, using a finite rank verification. Their Proposition 5.6 gives \eqref{necessary} in that width. Our basic construction treats arbitrary sizes; the subsequent gluing argument involves arbitrarily many blocks but only constant-size certificates.
+
+\section{A relation and a rank test}
+
+For pure tensors $s_i=u_i\otimes v_i$ define
+\[
+ D_{ij}=(u_i\wedge u_j)\otimes(v_i\wedge v_j)
+ \in\bigwedge^2 A\otimes\bigwedge^2 B.
+\]
+These are symmetric in $i,j$. Under the linear map
+$\pi:\Sym^2(A\otimes B)\to\bigwedge^2 A\otimes\bigwedge^2 B$
+given by the differences of the two Hankel entries above, $s_is_i^{\mathsf T}$ maps to zero and $s_i s_j^{\mathsf T}+s_j s_i^{\mathsf T}$ maps to $D_{ij}$. This follows by expanding the four terms.
+
+\begin{lem}[Signed evaluations]\label{circuit}
+Suppose $s_1,\ldots,s_d$ are independent pure tensors and $s_{d+1}=-\sum_{i=1}^d s_i$ is a nonzero pure tensor. If
+\begin{equation}\label{test}
+ \dim\spn\{D_{ij}:1\le i<j\le d\}=\binom d2-1,
+\end{equation}
+then there is an extreme ray of rank $d-1$. The construction works with any single linear dependence having all coefficients nonzero, by rescaling the pure tensors.
+\end{lem}
+\begin{proof}
+Set $W=\spn\{s_i\}$. By the dependence, $\sum_{1\le i<j\le d}D_{ij}=0$. Thus \eqref{test} is verified by omitting any one pair and proving independence of the rest. It also implies that the Hankel space supported on $W$ has dimension $d+1$. The matrices $s_i s_i^{\mathsf T}$ for $1\le i\le d+1$ are a basis, by expressing the last in coordinates of the first $d$ vectors.
+
+Choose $z_i\ne0$ with $\sum z_i=0$ and precisely one negative, for instance $(1,\ldots,1,-d)$. Define
+\begin{equation}\label{ray}
+ R=\sum_{i=1}^{d+1} z_i^{-1}s_i s_i^{\mathsf T}.
+\end{equation}
+The map $w\mapsto(s_i^{\mathsf T}w)_i$ is onto $\one^\perp$. On that hyperplane $\sum |t_i|^2/z_i$ is positive semidefinite with kernel $\R z$ by the weighted Cauchy--Schwarz inequality. Thus $R$ is Hankel positive of rank $d-1$. For any Hankel matrix $H$ supported in $\im R$, write $H=\sum c_i s_i s_i^{\mathsf T}$. Choose $w$ with $(s_i^{\mathsf T}w)=z$. Then $w\in\ker R$ gives $\sum_i c_i z_i s_i=0$, so $c_i z_i$ is constant. Positive summands of $R$ are supported on $\im R$, proving the claim.
+\end{proof}
+
+The signed evaluation idea is related to the Cayley--Bacharach constructions for nonnegative polynomials and sums of squares \cite{Blek}. The rank condition \eqref{test} is what will allow us to pass from one such example to large intervals of ranks.
+
+\section{The elementary family}\label{elementary}
+
+Take an $a$ by $b$ real matrix $X$ with all square minors nonzero. Let $Y$ be its entrywise reciprocal. For the moment assume $\rank Y\ge3$. A concrete rational choice is $X_{ij}=2^{ij}$, $1\le i\le a$, $1\le j\le b$, since a polynomial with $t$ distinct monomials has at most $t-1$ distinct positive roots unless identically zero. Apply this to a linear dependence of columns of any square submatrix, for $X$ and $Y$ separately.
+
+Let $s_i$ for $i\le a$ be the negative of the $i$-th row of $X$ extended by zero to the full array, and let $s_{a+j}$ be its $j$-th column similarly extended. All are pure tensors and their sum is zero. Their span
+\[
+ W=\{(X_{ij}(c_j-r_i))_{ij}: r\in\R^a,\ c\in\R^b\}
+\]
+has dimension $a+b-1$, since the only kernel of the parametrization consists of simultaneous constants. Set $d=a+b-1$.
+
+\begin{lem}\label{rigid}
+The symmetric Hankel matrices supported in $W$ are spanned by the $d+1$ squares $s_i s_i^{\mathsf T}$.
+\end{lem}
+\begin{proof}
+Such a matrix has entries
+\[
+ H_{ij,kl}=X_{ij}X_{kl}(M_{ik}+P_{jl}+N_{il}+N_{kj})
+\]
+with $M,P$ symmetric. This follows by representing a symmetric matrix in the generating row and column vectors. Consequently for $i<k$ and $j<l$,
+\begin{equation}\label{lin}
+ X_{ij}X_{kl}(M_{ik}+P_{jl}+N_{il}+N_{kj})
+ =X_{il}X_{kj}(M_{ik}+P_{jl}+N_{ij}+N_{kl}).
+\end{equation}
+Adding $u_i+v_j$ to $N_{ij}$ can be compensated by subtracting $u_i+u_k$ and $v_j+v_l$ from $M_{ik}$ and $P_{jl}$.
+
+Restrict to a three by three subarray. Use the preceding freedom to set the first row and column of $N$ to zero and then $P_{12}=0$ in the local numbering. The nine equations \eqref{lin} involve the three off-diagonal entries of $M$, the other two off-diagonal entries of $P$, and the four remaining entries of $N$. With pairs and entries ordered lexicographically their determinant is
+\begin{equation}\label{det}
+ \left(\det(Y_{\rm sub})\prod_{i,j=1}^3 X_{ij}\right)^3 .
+\end{equation}
+For an elementary verification, rescale rows and columns so the first row and column of $X_{\rm sub}$ consist of ones and the remaining square is $\left(\begin{smallmatrix}a'&b'\\c'&d'\end{smallmatrix}\right)$. Expansion gives
+\[
+ -(a'b'c'-a'b'd'-a'c'd'+a'd'+b'c'd'-b'c')^3.
+\]
+Both sides of \eqref{det} have degree six in each row and each column, giving the general form. An independent integer polynomial expansion is supplied with this note.
+
+Every two by two minor of $Y$ is nonzero. Any such minor can be extended to a nonsingular three by three subarray, since otherwise the Schur complement of the two by two pivot would vanish and $\rank Y=2$. It follows that every mixed second difference of the original $N$ vanishes. Indeed, the gauge-adjusted $N$ is zero on the larger subarray, and the mixed differences are gauge invariant. We may therefore set $N=0$ globally. Nonvanishing of the two by two minors of $X$ now implies $M_{ik}+P_{jl}=0$ whenever $i\ne k$, $j\ne l$. The off-diagonal constants cancel under the last gauge freedom. The diagonal terms alone give the stated span.
+\end{proof}
+
+Lemma~\ref{rigid} implies \eqref{test} by rank-nullity. The resulting extreme rank in \eqref{ray} is $a+b-2$. Taking smaller local dimensions $3\le a'\le a$ and $3\le b'\le b$ gives all integers from $4$ to $a+b-2$. Embedding into bigger local spaces by zero padding preserves extremality because all positive summands are supported inside the smaller tensor product. This proves \eqref{basic}.
+
+\begin{rem}\label{ces}
+There is a useful direct test over $\C$ for the absence of products in the range. If $M_{ij}=X_{ij}(c_j-r_i)$ belongs to $\im R$, then $\sum_i z_i r_i+\sum_j z_{a+j}c_j=0$, since the coefficient vector is orthogonal to $z$ and is determined modulo constants. If $M_{ij}=\alpha_i\beta_j$ with no zero row or column, $Y_{ij}=(c_j-r_i)/(\alpha_i\beta_j)$ has rank at most two. If some row vanishes, all $c_j$ agree, so nonzero rows are scaled copies of the corresponding rows of $X$. At most one can be nonzero, contrary to the coefficient equation and $z_i\ne0$. Zero columns are handled in the same way.
+\end{rem}
+
+
+
+\begin{prop}[The exceptional reciprocal rank]\label{exception}
+Under the all-minors hypothesis of Section~\ref{elementary}, if the entrywise reciprocal $Y$ has rank two, the signed operator \eqref{ray} is separable over the reals.
+\end{prop}
+\begin{proof}
+Factor $Y_{ij}=u_i^{\mathsf T}v_j$ with real two-dimensional vectors. Both lists consist of nonzero, pairwise nonproportional vectors, and no cross pairing vanishes. Change basis and rescale so that $Y_{ij}=\alpha_i\beta_j(t_i-w_j)$ with $a+b$ distinct finite real numbers $t_i,w_j$. This is possible by taking an affine chart avoiding the finitely many projective directions of the $u_i$ and the annihilators of the $v_j$. Invertible real row and column scalings can remove $\alpha_i,\beta_j$ from the construction. We may therefore assume $X_{ij}=1/(t_i-w_j)$.
+For a variable $T$ the pure tensors with entries
+\[
+ P(T)_{ij}=\prod_{k\ne i}(T-t_k)\prod_{l\ne j}(T-w_l)
+\]
+contain, at those $a+b$ parameters, nonzero multiples of all the generators $s_i$ of the row and column span. The two sets of polynomials are interpolation bases in degrees $a-1,b-1$. Thus, by invertible local changes, $P(T)$ becomes the vector with entries $T^{i+j}$, $0\le i<a$, $0\le j<b$.
+
+Consequently \eqref{ray} in these coordinates determines a functional $L$ on homogeneous binary forms of degree $2(a+b-2)$ by the same weighted combination of point evaluations. Positivity of the matrix means $L(f^2)\ge0$ for all forms of degree $a+b-2$, since every monomial of that degree appears in $P$. Every nonnegative real binary form of that even degree is a sum of two squares by complex factorization, pairing nonreal roots and splitting the even real multiplicities equally. Hence $L$ is nonnegative on every nonnegative form. The dual cone is exactly the cone generated by evaluations on the unit circle: this cone is closed since its compact set of generators takes value one on $(x^2+y^2)^{a+b-2}$, and the assertion follows by separation. Such an evaluation corresponds to a square of a real pure tensor. Undoing the local changes preserves separability.
+\end{proof}
+
+In particular the perturbation used below has an exact interpretation. For the elementary family, reciprocal rank two gives separability and reciprocal rank at least three gives an extreme ray of rank greater than one.
+
+\section{The good PPT states}
+
+A bipartite density matrix is PPT if partial transposition preserves positivity. Chen and Đoković \cite[Definition 3 and Problem 4]{CD} call it good, at rank $a+b-2$, if its complex projective kernel meets the Segre variety transversely in a finite set. Here we give an elementary construction in every dimension covered by their question. This section is independent of the large rank tests below.
+
+\begin{thm}\label{good}
+For all $a,b\ge3$ there is a real PPT entangled state of rank $a+b-2$ with precisely $\binom{a+b-2}{a-1}$ projective product zeros, all real and transverse. These zeros span its complex kernel. The only PPT state with range contained in its range is itself.
+\end{thm}
+\begin{proof}
+Write $N=a+b$ and initially take real $N$ by $a$ and $N$ by $b$ matrices $U,V$ of full column rank with $U^{\mathsf T}V=0$. Assume every maximal minor is nonzero. Use the transposed rows $u_i,v_i$ to form $s_i=u_i\otimes v_i$ for $i\le N$. The sum of these tensors vanishes. Invertible changes in the two coordinate spaces reduce to
+\[
+ U=\begin{pmatrix}I_a\\X^{\mathsf T}\end{pmatrix},
+ \qquad V=\begin{pmatrix}-X\\I_b\end{pmatrix}.
+\]
+All square minors of $X$ are nonzero. Thus the row and column products of Section~\ref{elementary} apply. The transformation on the density operator is a real local congruence, followed by normalization, preserving the PPT condition and projective transversality.
+
+For any $z$ as in \eqref{ray}, the signed operator $R$ has rank $N-2$ and its product zeros are exactly the projective pairs $([x],[y])$ with
+\[
+ [(Ux)\odot(Vy)]=[z],
+\]
+where $\odot$ denotes coordinatewise multiplication. No nonzero pair has zero product: the two factors have at most $a-1$ and $b-1$ zero entries, respectively. This gives a morphism of projective varieties with target $\mathbb P(\one^\perp)$.
+
+Choose real $t_1<\cdots<t_N$ and $w_i=1/\prod_{j\ne i}(t_i-t_j)$. Use evaluation coordinates
+\[
+ Uf=(f(t_i))_i,\quad Vg=(w_i g(t_i))_i,\qquad
+ \deg f\le a-1,\quad\deg g\le b-1 .
+\]
+Orthogonality follows from Lagrange interpolation by taking the coefficient of degree $N-1$. Identify $\one^\perp$ with polynomials of degree at most $N-2$ via $h\mapsto(w_i h(t_i))_i$. The morphism becomes ordinary polynomial multiplication. Take $h$ monic with one simple real root in each $(t_i,t_{i+1})$, $1\le i\le N-2$. Then $z_i=-w_i h(t_i)$ is positive except at $i=N$ and $\sum z_i=0$.
+
+The fiber consists of the monic factorizations $fg=h$ with prescribed degrees $a-1,b-1$. Each is transverse, since $g\dot f+f\dot g=0$ with variations of strictly lower degrees forces both variations to vanish by coprimality. Transversality here is also transversality to the projective kernel, because its equations on the Segre variety are exactly the fiber equations. All the solutions remain distinct, real and transverse for small real perturbations by the implicit function theorem. There are no additional solutions near the original data by compactness of the complex projective domain.
+
+The products span the kernel at this reference point. Indeed fix a split $h=fg$ and exchange one root $u$ of $f$ with one root $v$ of $g$. Subtracting the two representatives gives, up to sign,
+\[
+ (u-v)(T-S)\frac{f(T)}{T-u}\frac{g(S)}{S-v}.
+\]
+The two divided families are bases by interpolation. Thus the $(a-1)(b-1)$ differences are independent, and the original product is independent of them by setting $T=S$. This is the required dimension $ab-a-b+2$. The spanning property persists under small perturbations.
+
+We can now perturb $X$ in the normalized chart to make $\rank Y\ge3$, since failure of this open condition has empty interior by the example in Section~\ref{elementary}. Keep $z$ fixed. The perturbation is essential; no entanglement is asserted at the reference point. Equation \eqref{ray} is invariant under either partial transpose. By Remark~\ref{ces} the range contains no complex product vector, hence the normalized operator is entangled. Both local marginals are invertible because otherwise infinitely many product zeros would occur.
+
+For strong extremality let $H$ be a PPT matrix supported on $\im R$. Every real product zero of $R$ is a zero of the partial transpose $H^\Gamma$, since the expectation agrees and the latter matrix is positive. These products span the kernel, so $H^\Gamma$ is supported on $\im R$ as well. We show $H$ is in the real symmetric Hankel space.
+
+Over $\C$ the space of operators with both $H$ and $H^\Gamma$ supported in the complexification of $W$ is invariant under both partial transposes, whose product is ordinary transpose. Split into simultaneous sign eigenspaces. Any such operator supported on $W$ has entries
+\[
+ H_{ij,kl}=X_{ij}X_{kl}(M_{ik}+P_{jl}+N_{il}+L_{jk}).
+\]
+If antisymmetric under the first partial transpose, the entries with $i=k$ vanish. Hence $P_{jl}$ is additive in $j,l$ and can be absorbed into $N,L$. The same zero equations force $N_{il}$ to be independent of $l$ and $L_{ji}$ independent of $j$. Absorb them in $M$. Setting $j=l$ now shows $M_{ik}=-M_{ki}$, and for $j\ne l$ antisymmetry and the nonzero two by two minors of $X$ give $M_{ik}=0$. The other negative sign is handled by interchanging the local spaces. Thus only the doubly symmetric part survives. Since $H$ is Hermitian it is real. Lemma~\ref{rigid} and the final argument of Lemma~\ref{circuit} give $H\propto R$ as required.
+\end{proof}
+
+All parameters in the reference fiber may be rational. One can choose rational perturbations arbitrarily close to it. The theorem concerns existence of strongly extreme states, and does not imply that every extreme PPT state at this rank is good.
+
+\section{Extending a single relation through a grid}\label{gluing}
+
+We give a local-to-global criterion. Take direct sums $A=\bigoplus_i A_i$ and $B=\bigoplus_j B_j$ with finitely many summands. In each cell $A_i\otimes B_j$ place a list of independent pure tensors, called its basis list. In the initial cell $(1,1)$ use an additional pure tensor making a relation with all coefficients nonzero on that cell. We call it the anchor. In the other cells take generic independent pure tensors, called the free lists. Assume the first-side factors in each cell of column one span its $A_i$, and that the second-side factors of the anchor span $B_1$. These are generic conditions if the lists are sufficiently long.
+
+\begin{lem}[Grid criterion]\label{gridlem}
+Suppose the following tests hold on the basis lists.
+\begin{enumerate}
+\item Within a cell the $D_{ij}$ are independent, with precisely the one dependence in the anchor.
+\item Between two cells sharing one axis, the tensors $D_{ij}$ for all pairs across the two cells are independent.
+\item For each rectangle, all tensors $D_{ij}$ for pairs of basis vectors in opposite corners, taken from both diagonals together, are independent.
+\end{enumerate}
+If the sum of the basis-list lengths is $d$, an extreme ray of rank $d-1$ exists.
+\end{lem}
+\begin{proof}
+In the decomposition of $\bigwedge^2 A$ by single summands and pairs of distinct summands, and similarly for $\bigwedge^2 B$, the components are indexed exactly by cells, by pairs sharing one axis, and by rectangles. The tests therefore ensure \eqref{test} on the union of the basis lists, although the present relation is confined to one cell. In \eqref{test} omit a fixed pair of basis elements in that cell.
+
+Rescale so the original anchor relation has all coefficients one. Give every free point in the first column coefficient $\varepsilon$ and all other points coefficient $\varepsilon^2$. First absorb the weighted sum of the additional first-column points by changing the first-side factors of the anchor by $O(\varepsilon)$. This is possible because the anchor second-side factors span $B_1$. The modified first-column relation is exact. Next the first-side factors in the entire first column span $A$ with a uniformly bounded right inverse, by the spanning assumption at $\varepsilon=0$. To absorb the other points, alter the \emph{weighted} second-side factors of column one by $O(\varepsilon^2)$ using this right inverse. Dividing by the weights $1$ or $\varepsilon$ still gives perturbations tending to zero. The full relation is now exact, with every coefficient nonzero and every tensor still pure.
+
+For sufficiently small nonzero $\varepsilon$, the independence of the basis list and of the selected $D_{ij}$ persists by openness. Lemma~\ref{circuit} applies. All steps, including the choice of a small perturbation, may be made over the rationals. If only one column is used, the second adjustment is absent and the spanning requirement on the additional first-side factors is unnecessary.
+\end{proof}
+
+It suffices to verify each finite test separately on the indicated types of cells. Indeed use the affine chart
+\[
+ U=\begin{pmatrix}I\\ X^{\mathsf T}\end{pmatrix},\qquad
+ V=\begin{pmatrix}-X\\I\end{pmatrix}
+\]
+for the anchor, omitting the last tensor from its basis list. More generally, replace the bottom identity of $V$ by an invertible matrix $T$ and the top block by $-XT$. This is the parameterization used in our checks. The free vectors have unconstrained coordinates. Every independence or spanning requirement is a nonempty Zariski open condition on the product of the parameter spaces if the corresponding finite test has one witness. Finitely many such open sets have a common rational point: multiply the nonzero minor polynomials and use the infinitude of $\mathbb Q$. A check modulo a prime of nonvanishing of an integral polynomial suffices to show nonvanishing over $\mathbb Q$. For a pair sharing the second axis rather than the first, in the square setting the same certificate applies after exchanging the axes. This is valid also at the anchor because exchanging $U,V$ followed by a relabelling and local invertible changes returns a generic point of the same chart. The omitted anchor tensor may be changed at will when testing an entire anchor span against another cell, since any basis gives the same rank.
+
+\subsection{A strip and a square grid}
+For \eqref{strip} take one summand of dimension three on the first side, and on the second side one summand of dimension three for the anchor and $\lfloor(b-3)/47\rfloor$ summands of dimension 47. The anchor has five basis elements and the free lists have length 81. By the tests in Section~\ref{tests}, Lemma~\ref{gridlem} applies. A subset of any free list preserves independence of all the selected pairs. By omitting unneeded tensors the whole interval follows. Unused local dimensions can be reinstated by zero padding.
+
+For \eqref{grid} use $\lfloor a/10\rfloor$ by $\lfloor b/10\rfloor$ cells of local dimensions ten by ten. The anchor length is 19, and each other cell has length 64. Lemma~\ref{gridlem} gives the top rank. To interpolate downward, keep the anchor and fill the rest of column one before filling the remaining cells. While filling the first column only, omit all other columns and apply the last sentence of the lemma. After it is full its factors span all first-side summands, and arbitrary subsets of the other lists may be taken. This proves the entire asserted interval, using \eqref{basic} below rank 18.
+
+
+\section{Finite certificates}\label{tests}
+
+Here are the fixed tests used in the grid lemma. In each row of the table the resulting matrix has full row rank modulo 1009. Dimensions in a list $(a,b;d)$ refer to the two local dimensions and the number of \emph{basis} elements. Anchor lists include one additional point. The dimensions in a rectangular test give the first and subsequent lists; all three subsequent lists are independent free lists of the stated dimensions.
+
+\begin{center}
+\begin{tabular}{@{}cllrr@{}}
+\toprule
+Test & First list & Other lists & Rows & Columns\\
+\midrule
+G & $(3,3;5)$ & &9&9\\
+F & $(3,47;81)$ & &3240&3243\\
+M & $(3,3;5)$ & $(3,47;81)$ &405&423\\
+C & $(3,47;81)$ & $(3,47;81)$ &6561&6627\\
+\midrule
+G & $(10,10;19)$ &&170&2025\\
+F & $(10,10;64)$ &&2016&2025\\
+M & $(10,10;19)$ & $(10,10;64)$ &1216&4500\\
+C & $(10,10;64)$ & $(10,10;64)$ &4096&4500\\
+T & $(10,10;19)$ & $(10,10;64)$ &1216&5904\\
+R & $(10,10;64)$ & $(10,10;64)$ &4096&5904\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Inputs.}
+Start a fresh unsigned 64-bit word $x=137$ for each table row. To produce a field element, apply the following three operations in order, with shifts truncated to 64 bits,
+\[
+ x\gets x\mathbin{\mathrm{xor}}(x\ll13),\quad
+ x\gets x\mathbin{\mathrm{xor}}(x\gg7),\quad
+ x\gets x\mathbin{\mathrm{xor}}(x\ll17),
+\]
+and return $x\bmod1009$, retaining the full word for the next call. For the anchor (types G, M, T) the first $a$ vectors in $U$ are the identity rows. For each remaining row of the anchor, generate first its $a$ entries in $U$ and then its $b$ entries in $V$. Set the first $a$ rows of $V$ by $U^{\mathsf T}V=0$. For a free list generate all $U$ rows and then all $V$ rows, in row-major order. In a test involving several lists use the same stream without restarting.
+
+\paragraph{Within-cell and shared-axis tests.}
+G and F use the $D_{ij}$ flattened in increasing pairs. In G omit $(1,2)$ and also omit the last tensor (the dependent one) from the basis list. For the rectangle proofs the anchor on the $10$ by $10$ cell could equivalently be justified by Lemma~\ref{rigid}. In M and C the pairs give
+\[
+ (u_i\wedge u'_j)\otimes v_i\otimes v'_j
+\]
+where primed vectors belong to the second list. The direct sum of the two second-side spaces accounts for the lack of an alternating projection on those two factors.
+
+\paragraph{Rectangle tests.}
+Generate four lists $X,Y,Z,W$ in that order, with $X,Y$ on one diagonal. Only $X$ is an anchor in T. In common coordinates on the four distinct axes, the first diagonal gives tensors
+\[
+ (u_i^X\otimes v_j^Y)\otimes(u_j^Y\otimes v_i^X)
+\]
+by permutation of the factors. The second diagonal gives exactly a basis of $E_Z\otimes E_W$ up to sign, with $E_Z,E_W$ the spans of the respective product lists. The lists are checked independent. Take matrices $A_Z,A_W$ with rows bases for their annihilators, and a row complement $C_Z$ of $A_Z$. Test the first diagonal after the map
+\[
+ w\longmapsto \big((A_Z\otimes I)w,(C_Z\otimes A_W)w\big).
+\]
+Its kernel is exactly $E_Z\otimes E_W$. Thus the full row rank in the table implies independence of both diagonals together. The 5904 columns are $100^2-64^2$. The full-minor conclusion over the rationals concerns the original combined matrix; computing modulo the second diagonal is only an efficient way to test its rank in the finite field.
+
+\paragraph{Reproducibility.}
+The file \texttt{wedge.cpp} produces the field elements and checks the ranks by modular elimination. The script \texttt{verify.py} runs the ten tests and the symbolic identity of Lemma~\ref{rigid}. The seed is a compact description of witnesses, not a statistical argument. Although the witnesses differ from one test to another, the simultaneous assertion follows by the open-set argument of Section~\ref{gluing}.
+
+\begin{prop}[Full nontrivial rank interval in width three for $b\le61$]\label{finite}
+For $3\le b\le61$ every integer in the interval
+\[
+ \left[4,\left\lfloor\frac{\sqrt{9+12b(b-1)}-1}{2}\right\rfloor\right]
+\]
+is the rank of an extreme ray of $\HHp_{3,b}$.
+\end{prop}
+\begin{proof}
+Write $T(b)$ for the upper endpoint. The cases $b=3,4$ follow from \eqref{basic}. Use induction on $b$, padding the preceding rays and using \eqref{basic} through rank $b+1$. For each remaining integer $\max\{T(b-1),b+1\}<r\le T(b)$ take test G on $(3,b;r+1)$ with the same seed. In this use the extra rows below the identity are allowed to exceed $b$ in number. Compute $V$ as before, so the $r+2$ products sum to zero. In every instance the resulting $\binom{r+1}2-1$ rows are independent modulo 1009, as checked by \texttt{all\_small.py}.
+
+For clarity, this check already forces independence of the first $r+1$ products. Any dependence among them would, on polarizing with a fixed product in the list, give a relation on the pairs incident to that index. But their only relation uses all pairs and has constant coefficients. Hence all coefficients of the putative dependence except possibly that index vanish. Varying the index proves the claim. In particular the last product, equal to the negative sum, is nonzero. Lemma~\ref{circuit} applies. The integer $T(b)$ is the largest allowed by \eqref{necessary}; the exclusion of ranks two and three is also known \cite[Corollary 5.5]{BDZ}.
+\end{proof}
+
+
+\section{Extreme rays in the complex PPT cone}\label{ppt-extension}
+
+The signed construction gives extra properties in quantum information. The \emph{Schmidt number} of a positive operator is the least $k$ such that it is a sum of projectors onto vectors of matrix rank at most $k$. Here the complex PPT cone consists of all positive Hermitian $H$ whose partial transpose $H^\Gamma$ is positive.
+
+\begin{thm}\label{ext-ppt}
+In every interval of Theorem~\ref{main} and Proposition~\ref{finite}, each indicated rank $r$ is attained by an extreme ray of the complex PPT cone, fixed by both partial transposes and having Schmidt number two. When $r\ge a+b-2$, the states can be taken to have full local ranks. When $r>a+b-2$, their kernels can in addition be taken free of nonzero product vectors.
+\end{thm}
+
+We specify the additional rank conditions and their verification. For a list of $d$ independent pure tensors spanning $W$, consider the two maps from $\bigwedge^2 W$ to
+\[
+ \Sym^2 A\otimes\bigwedge^2 B,\qquad
+ \bigwedge^2 A\otimes\Sym^2 B ,
+\]
+and the map from $\Sym^2 W$ to $\Sym^2 A\otimes\Sym^2 B$, all induced by the indicated symmetrization or antisymmetrization of the two local slots. Require all three maps to be injective. These conditions are tested over $\R$ and then remain valid under complexification. The maps and tests are for the full span $W$ of dimension $d=r+1$, which is larger than the range of the constructed state.
+
+\begin{lem}\label{sector}
+Suppose these three injectivity conditions and \eqref{test} hold. If $H$ and $H^\Gamma$ are both supported in the complexification of $W$, and $H$ is Hermitian, then
+\[
+ H=\sum_{i=1}^{d+1}c_i s_i s_i^{\mathsf T},\qquad c_i\in\R .
+\]
+\end{lem}
+\begin{proof}
+Because $W$ has a real basis, the linear conditions on row and column spaces are still well defined after complexification. Decompose an operator satisfying these conditions for both itself and its partial transpose into simultaneous sign components for the two partial transpositions. Each component is still supported in $W$, since both the original matrix and its transpose, and both partial transposes, are so supported. A component with one negative sign is skew under ordinary transpose, hence belongs to $\bigwedge^2 W$. It is killed by projection onto the other mixed sign type, so is zero by injectivity. The component with both signs negative belongs to $\Sym^2 W$ and is killed by projection onto the doubly symmetric part. It too vanishes. The remaining component is symmetric and Hermitian, hence real. The basis assertion from Lemma~\ref{circuit} now applies.
+\end{proof}
+
+\paragraph{Verifying the additional tests.}
+The tests have the same decomposition by cells, pairs sharing one summand, and rectangles as Lemma~\ref{gridlem}. In one cell the matrix rows are
+\[
+ (u_i\mathbin{\star_1}u_j)\otimes(v_i\mathbin{\star_2}v_j),
+\]
+with $i<j$ for the mixed sign types and $i\le j$ for the doubly symmetric type. The symbol $\star$ with sign $+$ uses coordinates $x_k y_l+x_l y_k$ for $k\le l$; the sign $-$ uses $x_k y_l-x_l y_k$ for $k<l$. Nonzero normalizing factors do not affect rank. Run all three for each type G or F of the table. In a pair sharing one summand only the sign of that summand matters. The $-$ test is already in M and C, so we add the $+$ test in those two cases. On a rectangle neither axis is shared and the only change can be a global sign on a diagonal. Its test is unchanged. All of the additional rows have full rank in the field of 1009 elements, with exactly the same initial seed as in Section~\ref{tests}. The scripts \texttt{sectors.py} and \texttt{all\_sectors.py} run the additional tests for the grid and the finite interval, respectively. As in the main construction, the open conditions can be imposed simultaneously and survive the perturbation. Taking subsets of free lists preserves all three injectivities.
+
+For the elementary family \eqref{basic} we can instead use the direct sign argument from Theorem~\ref{good}. That argument, up to the last step using product zeros, only requires $H,H^\Gamma$ to be supported in $W$. It establishes the conclusion of Lemma~\ref{sector} without any further computational condition.
+
+\begin{proof}[Proof of Theorem~\ref{ext-ppt}]
+Since $R^\Gamma=R$, in a PPT decomposition of $R$ both each summand and its partial transpose are supported on $\im R$. The lemma and the last argument in Lemma~\ref{circuit} give proportionality. Moreover for $z_i>0$ when $1\le i\le d$ and $z_{d+1}=-\sum_{i=1}^d z_i$, the weighted variance identity gives
+\begin{equation}\label{schmidt}
+ R=\frac1{\sum_{i=1}^d z_i}
+ \sum_{1\le i<j\le d} z_i z_j
+ \left(\frac{s_i}{z_i}-\frac{s_j}{z_j}\right)
+ \left(\frac{s_i}{z_i}-\frac{s_j}{z_j}\right)^{\mathsf T}.
+\end{equation}
+Each vector in parentheses has Schmidt rank at most two. Extremality in the larger PPT cone and rank greater than one preclude separability. Hence the Schmidt number equals two.
+
+For the statement on local ranks let $N=r+2\ge a+b$. Write the product vectors of any of these constructions, after rescaling by their relation, as the row products of $U,V$ with $U^{\mathsf T}V=0$. If a local support is deficient, the column spaces in $\R^N$ have dimensions $a'\le a$ and $b'\le b$. Independent changes of local bases put the unused columns last and make them zero. Choose extra mutually orthogonal column directions, orthogonal to the old columns on both sides, and multiply them by a small nonzero parameter. This is possible because $N\ge a+b$. The rank tests persist. For the elementary construction at the threshold $r=a+b-2$ one may use Theorem~\ref{good} directly.
+
+By a further arbitrarily small common orthogonal rotation of the row indices we can make all maximal minors of $U$ and of $V$ nonzero: each prescribed minor is nonzero for some rotation, and its nonvanishing locus is open dense in the special orthogonal group. Rational choices are possible by the Cayley parameterization on a dense chart. For any nonzero local vector $x$, contraction of $W$ with $x$ on the first side spans the whole second space, because at least $N-a+1\ge b+1$ coordinates of $Ux$ are nonzero and the corresponding rows of $V$ span. The analogous statement holds on the other side. A codimension-one subspace of $W$ cannot then have identically zero contraction with $x$, so the marginals of $R$ are invertible.
+
+Finally $\dim\mathbb P(\one^\perp)=N-2=r$. The projective multiplication map in the proof of Theorem~\ref{good} has no base points, by the maximal-minor conditions. Its projective image has dimension at most $a+b-2$. When $r>a+b-2$ it is a proper algebraic subset. We can choose the real weights $z$ of the required sign pattern off that image, since no proper complex algebraic subset contains a real open set in this projective space. This gives the assertion on the kernel.
+\end{proof}
+
+\subsection{A face with an explicit decomposition criterion}
+The same representation gives a small family of faces on which the decompositions into extreme rays can be determined exactly. Let $W$ be one of the spaces satisfying Lemma~\ref{sector} or its elementary counterpart. Consider
+\[
+ \mathcal F_W=\{H\succeq0:H^\Gamma\succeq0,\ 
+      \im H\subseteq W_{\C},\ \im H^\Gamma\subseteq W_{\C}\}.
+\]
+It is a face because the support conditions pass to positive summands. By the lemma and the isomorphism with the diagonal form restricted to $\one^\perp$, this face is linearly isomorphic to
+\[
+ \left\{c\in\R^{d+1}:\sum c_i |t_i|^2\ge0
+                     \text{ whenever }\sum t_i=0\right\}.
+\]
+There are two types of extreme rays. The coordinate axes are rank-one products. The others have exactly one negative coefficient, say $c_j$, and all others positive with
+\[
+ -c_j=\left(\sum_{i\ne j}\frac1{c_i}\right)^{-1}.
+\]
+Indeed two negative entries, or one negative and a zero, are ruled out by a vector supported on those two entries. With precisely one negative entry the displayed right side is the sharp upper bound for its magnitude by weighted Cauchy--Schwarz. Equality gives \eqref{ray}. Strict inequality gives a positive definite form on $\one^\perp$, hence an interior point of the face; such a point cannot be extreme. The nonnegative orthant is generated by the coordinate rays.
+
+This also answers the uniqueness question of \cite[Problem 2]{CD} within this face. A nonzero element has a unique decomposition, combining proportional summands and ignoring order, exactly when it is extreme or it has nonnegative coefficients with at least two zeros. In the latter case any two zero coordinates force the corresponding two coefficients of each summand to vanish, by testing their difference in the kernel. All summands thus have nonnegative coefficients. In the remaining cases the form is positive definite on $\one^\perp$, so a sufficiently small multiple of any prescribed extreme ray can be subtracted while retaining positivity. Since there are infinitely many different extreme rays, uniqueness is impossible.
+
+\section{Scope}
+
+The instances in Proposition~\ref{finite} suggest the following stronger question. For all $a,b\ge3$ and $d\ge a+b-1$ satisfying $\binom d2-1\le\binom a2\binom b2$, is the pair test \eqref{test} generically of maximal rank for $d+1$ product points obtained from full-column-rank $U,V$ with $U^{\mathsf T}V=0$? A positive answer would fill the entire nontrivial rank interval allowed by \eqref{necessary}. The grid argument proves interval inclusions, not this general assertion.
+
+\paragraph{Provenance.}
+The signed orthogonal construction and the transverse polynomial fiber came from a parallel investigation of PPT kernels in this research session. This note gives an elementary reciprocal-rank test and a block construction for extreme Hankel ranks. The additional symmetry tests establish extremality in the larger complex PPT cone. Strong extremality, requiring uniqueness among PPT states of the same range, is a further property. The proof of Theorem~\ref{good} uses the special rank and real spanning zeros. No priority, formal proof assistant verification, or external review is asserted.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{Blek} G. Blekherman. Nonnegative polynomials and sums of squares.
+\emph{J. Amer. Math. Soc.} 25 (2012), 617--635. \arxiv{1010.3465}.
+\bibitem{BDZ} G. Blekherman, A. Dunbar and K. Zhou.
+Pythagoras numbers of biquadratic forms. Preprint, 3 December 2026. \arxiv{2612.06574}.
+\bibitem{CD} L. Chen and D. Ž. Đoković.
+Properties and construction of extreme bipartite states having positive partial transpose.
+\emph{Comm. Math. Phys.} (2013).
+\href{https://doi.org/10.1007/s00220-013-1770-6}{doi:10.1007/s00220-013-1770-6}. \arxiv{1203.1364}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\newcommand{\shorttitle}{The least extreme PPT rank in five by five}
+\input{notes-style}
+\hypersetup{pdftitle={The least extreme PPT rank in five by five}}
+\begin{document}
+\opening{QUANTUM INFORMATION}{The least extreme PPT rank in five by five}
+\noindent\textbf{Abstract.} We propose that the least rank of an extreme bipartite state with positive partial transpose and local ranks $(5,5)$ is eight. The only new exclusion needed is rank seven. We develop two structural tools. An expected-dimensional component of the product-zero locus forces a decomposition below the critical rank. A transverse extreme compression at the critical rank cannot be extended by new local dimensions on one side without inducing a splitting. A final excess intersection calculation on $\mathbb P^2\times\mathbb P^3$ excludes the remaining configuration.
+
+This addresses the case $M=N=5$ of the conjecture attributed to Leinaas, Myrheim and Sollid in \cite[Conjecture 2(ii)]{CD}. Extremality means extremality in the full complex PPT cone, up to the normalization of trace. The proof does not assume partial transpose invariance.
+
+Write $A=\mathbb C^a$, $B=\mathbb C^b$. Let $\rho$ be a PPT matrix with full local ranks and rank $r$. Assume
+\[
+ 1<r<a+b-2.
+\]
+Let $Z$ be its projective product-zero locus.
+
+\noindent\textbf{Structural theorem.} If $Z$ has an irreducible component of the expected dimension $a+b-2-r$, then $\rho$ is not extreme in the PPT cone. The same holds when there are nonzero local subspaces, each maximal for the other, $U,V$ with $U\otimes V\subset\ker\rho$, $\dim U+\dim V=a+b-r$, and $\operatorname{rank}\rho_{U B}=b-\dim V,\ \operatorname{rank}\rho_{A V}=a-\dim U$, where subscripts denote compressions.
+
+\section{The components}
+
+Every irreducible component of $Z$ is a rectangle $\mathbb P U\times\mathbb P V$. Indeed partial conjugation sends its points to zeros of the positive matrix $\rho^{\Gamma_A}$. An entry of the latter kernel equation on a holomorphic chart of the smooth part has the form $\sum c_{ij}\bar x_i(z)y_j(z)=0$. Polarizing the convergent power series in $z,\bar z$ gives $\sum c_{ij}\bar x_i(z)y_j(w)=0$ for independent $z,w$ near the origin. A nonempty analytic open subset of the smooth locus is Zariski dense in an irreducible complex variety. Thus the two collections of local vectors in this chart span the respective full local linear spans $U,V$ of the component. Bilinearity yields $\bar U\otimes V\subseteq\ker\rho^{\Gamma_A}$, hence $U\otimes V\subseteq\ker\rho$. The maximality of a component yields equality of projective varieties. This argument is also consistent with the finite-union phenomena for PPT pencils in \cite{Tomar}.
+
+Write $\rho=C^*C$ with $C:A\otimes B\to\mathbb C^r$ surjective and $C(u,v)=C(u\otimes v)$. Put $m=\dim U,\ n=\dim V,\ p=a-m,\ q=b-n$. The spaces $C(U,B)$ and $C(A,V)$ are orthogonal, by testing the equation $\rho^{\Gamma_A}(\bar u\otimes v)=0$ on general product vectors. Full local ranks imply $p,q>0$. They also imply that the two positive compressions have respective local supports $(U,B/V)$ and $(A/U,V)$, after identifying quotients with complements. Indeed a larger kernel on either quotient would enlarge the rectangle, and a smaller support on the unquotiented side would contradict full local ranks. By the PPT local-rank inequality \cite[Theorem 9]{CD} their ranks are at least $q,p$. If $m+n=a+b-r$, then $p+q=r$, so equality holds on both sides and the two output spaces give an orthogonal direct sum of $\mathbb C^r$.
+
+\section{A normal form}
+
+Write $A=U\oplus P$ and $B=V\oplus Q$ with $\dim P=p,\dim Q=q$. For the two compressions use the low-rank PPT theorem \cite[Proposition 10]{CD}. Each compression is a sum of exactly as many rank-one products as the dimension of its larger side. The $Q$-factors in the first compression and the $P$-factors in the second are bases. By invertible local coordinate changes and by unitary choice of the two orthogonal Gram spaces the bilinear map has the form
+\[
+ \begin{split}
+ C(u,v)&=0,\\
+ C(u,e_i)&=\lambda_i(u)e_i\in Q,\qquad C(e_j,v)=\mu_j(v)e_j\in P,\\
+ C(e_j,e_i)&=M_j e_i\oplus N_i e_j\in Q\oplus P .
+ \end{split}                                                     \tag{1}
+\]
+Here and below $i,l$ index $Q$ and $j,k$ index $P$. The $\lambda_i$ span $U^*$ and the $\mu_j$ span $V^*$. Pick $u_0,v_0$ avoiding the finitely many vanishing hyperplanes and rescale the $Q,P$ coordinates so $\lambda_i(u_0)=\mu_j(v_0)=1$. Partition $Q$ into coordinate classes $I$ of equal $\lambda_i$ and $P$ into classes $J$ of equal $\mu_j$.
+
+Apply positivity to the Gram factorization $C'$ of $\rho^{\Gamma_A}$. Its columns on the two side compressions may be taken as $\overline{\lambda_i(u)}e_i$ at $(\bar u,e_i)$ and $\mu_j(v)e_j$ at $(e_j,v)$ with the same orthogonal decomposition $Q\oplus P$, enlarged by an extra summand if necessary. Testing against $(\bar u_0,e_l)$ and $(e_k,v_0)$ gives the projections of $C'(e_j,e_i)$ on those summands as $M_j^*e_i$ and $N_i^{\mathsf T}e_j$. Testing against all $u,v$ shows that $M_j$ preserves every class $I$ and $N_i$ every class $J$. For example $\lambda_l(u)\overline{(M_j)_{il}}=\lambda_i(u)\overline{(M_j)_{il}}$ for all $u$. The analogous identity follows with the $\mu_j$.
+
+The sum of squared norms of these projected components over $j,i$ is the sum of the squared Frobenius norms of all $M_j,N_i$. It equals the corresponding sum for $C$, which equals the sum for $C'$ by diagonal equality of the two states. All the extra components are therefore zero. The remaining central block identity is
+\[
+ [M_k^*,M_j]_{il}+[N_i^*,N_l]_{kj}=0 .                        \tag{2}
+\]
+In particular the mixed commutators $[M_k^*,M_j]$ vanish for $j,k$ in different $J$ classes. Summing (2) over $j=k$ in any class $J$ gives
+\[
+ \sum_{j\in J}[M_j^*,M_j]=0 ,
+\]
+since $N_i,N_l$ reduce that block. For any matrix $D$ this implies
+\[
+ \sum_{j\in J}\|[D,M_j]\|_F^2=\sum_{j\in J}\|[D,M_j^*]\|_F^2
+\]
+by expansion and trace cyclicity. Hence the unital star algebras generated by $\{M_j:j\in J\}$ commute for different $J$.
+
+\section{Excluding multiplicities}
+
+Within each $I$ block of $Q$, decompose the joint algebra of the $M_j$ into orthogonal summands on which its commuting subalgebras have tensor product form. Explicitly one first writes a finite-dimensional star algebra as a direct sum of full matrix algebras tensored with identity multiplicities. Every commuting algebra acts on the multiplicity spaces; iterate this procedure. Thus in one summand each class $J$ acts on a distinguished tensor factor and trivially on the rest. We may use this basis in (1): choose a unitary change in the corresponding $Q$ input coordinates and the inverse unitary in its output block. This preserves the scalar form of the $\lambda_i$ on that block, conjugates the $M_j$ and takes linear combinations of the $N_i$. Equation (2) is still valid by the Gram argument.
+
+Fix one $J$. Suppose that the factor on which $\{M_j:j\in J\}$ acts has multiplicity at least two in a summand. Distinct copies have the same matrices for all the $M_j$ in this class. For two distinct copies and labels $i,l$ in different copies, the entries $[M_k^*,M_j]_{il}$ vanish for $j,k\in J$. By (2) the restrictions $N_i^J=N_i|_{P_J}$ satisfy $[(N_i^J)^*,N_l^J]=0$.
+
+To infer full star commutation at this step one can argue directly on the two copies. The spans
+\[
+ \mathcal C_t=\operatorname{span}\{[(N_i^J)^*,N_l^J]:i,l\text{ in copy }t\}
+\]
+are identical by (2), since the corresponding matrices for the $M_j$ agree. They are also orthogonal in the Hilbert--Schmidt product, since one can recover the full star commutation as follows.
+
+
+Indeed, summing (2) over $i=l$ in one copy gives $\sum_{i\text{ in copy}}[(N_i^J)^*,N_i^J]=0$, because the left-hand commutators in (2) restrict to true commutators on that copy for $j,k\in J$. The same Hilbert--Schmidt identity as above upgrades cross-copy star commutation to full commutation of the generated star algebras. Commutators in one algebra are trace-orthogonal to the other algebra by cyclicity. Thus $\mathcal C_t=0$, forcing all $[M_k^*,M_j]$ on this summand to vanish for $k,j\in J$. Since this family would then consist of commuting normal matrices it can generate a full matrix algebra on its distinguished factor only if that factor is one-dimensional.
+
+In each summand, then, at most one class can act by a noncommutative algebra. If it does, that class acts with multiplicity one. Every other class acts by scalars on this summand. Assign such a summand to the unique noncommutative class $J$. On a summand with only scalar actions use a separate label 0. Denote the resulting orthogonal decomposition by
+\[
+ Q=Q_0\oplus\bigoplus_J Q_J .
+\]
+Each $Q_J$ is a reducing subspace of every $M_j$ and of every diagonal $\lambda(u)$. The commutators $[M_k^*,M_j]$ for $k,j\in J$ are supported in $Q_J$.
+
+\section{The PPT splitting}
+
+Take the orthogonal output projections $E_0$ onto $Q_0$ and $E_J$ onto $Q_J\oplus P_J$. For each projection $E$ the Gram matrix $C^* E C$ is PPT. Here is a check. Its two side blocks reduce the diagonal families of (1). They can be kept on their selected coordinates and set to zero elsewhere. For central columns in the proposed Gram factor of its partial transpose use $E(M_j^*e_i\oplus N_i^{\mathsf T}e_j)$; for side columns use the above conjugated first family and unchanged second family after projection. All side pairings agree since the projections reduce the indicated families. For central pairings it is enough to check the analog of (2) after inserting the output projections. For $E=E_J$ the first term becomes $[M_k^*,M_j]_{il}$ if both $k,j\in J$ and zero otherwise, since its only possible support is $Q_J$ and the commutators for other classes are supported on the other summands. The second term becomes $[N_i^*,N_l]_{kj}$ on $P_J$ and zero otherwise. Their sum is always zero. For $E=E_0$ both terms vanish. This is a Gram representation of the partially transposed summand.
+
+If $n\ge2$, the $\mu_j$ span $V^*$ and there are at least two distinct nonempty classes $J$. The corresponding summands are nonzero with disjoint Gram output subspaces, and are not proportional since $C$ is surjective. Their sum with any remaining summands equals $\rho$. If $n=1$, then $m\ge2$ and one interchanges the two local systems. This proves the theorem.
+
+\noindent\textbf{Boundary of the statement.} For every extreme PPT state below rank $a+b-2$ all product-zero components would therefore have to exceed the expected dimension. The argument does not yet exclude this possibility.
+
+
+\section{Rigidity of a transverse critical compression}
+
+There is a useful consequence of the argument of Section 3. Suppose $\sigma$ is PPT of rank $a+b-2$ with an isolated transverse product zero, has full local ranks and is extreme, $a,b\ge3$. If a larger PPT matrix has $\sigma$ as a principal compression to $A\otimes B$ with added columns only on side $B$, then it is reducible across $B$ after a change of those added coordinates, unless its actual $B$-local rank is unchanged.
+
+At the transverse zero take coordinates $e_0,f_0$. In (1) one has $m=n=1$, and $\lambda,\mu$ may be normalized to the constant families given by evaluation at the scalar coordinate. The two compressions at $e_0$ and $f_0$ exhaust the Gram space by transversality and orthogonality. In particular both Gram matrices for $\sigma$ and $\sigma^{\Gamma_A}$ have rank $a+b-2$ and the forms from Section 2. The only matrices commuting with every $N_i^*$ must be scalars. Indeed summing (2) over $i=l$ shows $\sum_i[N_i^*,N_i]=0$. This converts a simultaneous intertwining with $N_i^*$ into simultaneous commutation with the full star algebra. A nonscalar element of its commutant would have a nonscalar Hermitian real or imaginary part. Diagonalizing a nontrivial spectral projection would give a partition $J$ into two nonempty blocks preserving every $N_i$. The proof of Sections 3–4 applies to this finer partition because the $\mu$ family is scalar. It would give a nontrivial PPT decomposition of $\sigma$.
+
+For one of the new coordinates on $B$, let $D:A\to Q\oplus P$ and $D':\bar A\to Q\oplus P$ record the projection of its Gram columns onto the respective old Gram spaces for the larger matrix and its partial transpose on $A$. The zero at $e_0,f_0$ implies $D(e_0)\perp C(A,f_0)$, so by subtracting a linear combination of old columns we may set $D(e_0)=0$. This makes $D'(e_0)$ perpendicular to $Q$ (compare pairings at $e_0$) and also to $P$ (the old product zero for the partial transpose). Thus $D'(e_0)=0$ as well. The two cross relations, taking $e_0$ on the old side of each and allowing arbitrary $i$, now make $D,D'$ valued in $P$. Denote $D|_P$ by $T$. Pairings against the old $f_0$ give $D'|_P=T^{\mathsf T}$. The remaining pairings against old $i$ give
+\[
+ \langle C'(e_k,e_i),D'(e_j)\rangle
+ =\langle C(e_j,e_i),D(e_k)\rangle ,
+ \qquad\text{i.e. } T N_i^*=N_i^* T.
+\]
+Consequently $T$ is scalar. Subtracting that scalar times $f_0$ kills both projected new Gram columns. Doing this for all new coordinates gives block separation from the old coordinates. The complementary principal compression is PPT, proving the assertion.
+
+The same reasoning allows unused first-side coordinates in the old block. Their Gram columns on the old second-side space vanish in both representations by the common local kernel. Testing a new column at an unused first-side coordinate against any old column gives zero by the partial-transpose identity, since the crossed old column is zero. Its projection onto the old Gram space therefore vanishes, and likewise in the transposed representation. Exchanging the roles of $A$ and $B$ gives the version with added first-side coordinates.
+
+\section{The rank-seven case and two forbidden small compressions}
+
+\noindent\textbf{Main theorem.} Let $\rho$ be a complex positive operator on $\mathbb C^5\otimes\mathbb C^5$, with full local ranks, positive partial transpose and rank seven. Then $\rho$ is not an extreme ray of the PPT cone.
+
+Assume otherwise. Write $\rho=C^*C$ with $C$ onto $\mathbb C^7$. All changes of local coordinates are invertible congruences; these preserve the rank, local ranks, extremality and the PPT condition. We use actual local ranks when applying a result on compressed systems.
+
+No nonzero $u$ has $\operatorname{rank} C(u,B)=1$, and symmetrically on the second side. Such a compression would give a product summand by \cite[Proposition 38]{CD}. There is also an elementary proof: after changing coordinates take $C(u,e_1)$ to be a unit vector and $C(u,e_i)=0$ for $i>1$. The corresponding row of $C$ vanishes on $A\otimes\operatorname{span}\{e_i:i>1\}$ by the PPT product-zero identity. It gives a product summand; the same column pairings in the transposed Gram representation give its partial transpose as a summand, leaving a PPT remainder.
+
+More generally, suppose a first-side subspace $L$ has dimension $t\ge2$, the compression has second-side rank $q$, and $\dim C(L,B)=q$. Then $q\ge 2t$ is necessary for extremality. Indeed the rank-$q$ PPT compression on $L\otimes\mathbb C^q$ is a sum of $q$ products by \cite[Proposition 10]{CD}. Its second-side factors form a basis. We can write
+\[
+ C(u,e_i)=\lambda_i(u)e_i,\quad 1\le i\le q,\qquad
+ C(u,e_i)=0,\quad i>q,\qquad (u\in L)
+\]
+in input and Gram coordinates, with the first $q$ output vectors orthonormal. Normalize $\lambda_i(u_0)=1$ at a common $u_0$ and partition $[q]$ into equal-function classes. With $C'$ a Gram map of $\rho^{\Gamma_A}$ the corresponding old columns are $\overline{\lambda_i(u)}e_i$. For any added first-side input $h$, testing the pairings gives
+\[
+ \lambda_l(u)\langle e_l,C'(\bar h,e_i)\rangle
+ =\lambda_i(u)\overline{\langle e_i,C(h,e_l)\rangle}.
+\]
+Here take $l\le q$ and set $\lambda_i=0$ for $i>q$. For $i>q$ the right side is zero, and the reverse identity applies to $C$ as well. Thus the first $q$ rows of the new columns are block diagonal on equal-function classes, with the two projected Gram matrices related by adjunction. A singleton class splits off a rank-one product row, and the matching conjugate row in $C'$ gives its partial transpose. The remainder is PPT, contradicting extremality. As the $\lambda_i$ span $L^*$ there must be at least $t$ classes, each of size at least two.
+
+A different elementary obstruction applies when $\dim C(L,B)=t$. The compression is then a sum of $t$ products with independent first factors. Choosing a first-side vector annihilating all but one gives a forbidden rank-one compression of the full state. These obstructions are symmetric under interchange of the parties.
+
+\clearpage
+\section{The only possible rectangles}
+
+Every component of the product-zero locus is a rectangle $\mathbb P U\times\mathbb P V$ by Section 1. Write $m=\dim U,\ n=\dim V$. The rank-one obstruction shows $m,n\le3$. By the projective dimension theorem each component has dimension at least $5+5-2-7=1$. Section 4 excludes every component of dimension one. Thus $m+n\ge4$.
+
+Recall that $C(U,B)$ and $C(A,V)$ are orthogonal. The actual local ranks in the two compressions are $(m,5-n)$ and $(5-m,n)$ by maximality of the rectangle. Ranks are at least the respective larger local dimensions by the PPT local-rank inequality.
+
+\begin{itemize}
+\item For $(m,n)=(2,2)$ at least one compression has rank three, impossible by the $q\ge 2t$ condition.
+\item For $(3,3)$ at least one compression has rank three, impossible by the last obstruction in Section 6.
+\item For $(3,2)$ the second compression has rank at least three, since it has actual ranks $(2,2)$ and rank two is forbidden. The first compression has ranks $(3,3)$ and therefore rank at most four. Rank three is forbidden. If this $3$ by $3$ rank-four state is entangled it has an isolated transverse product zero and is strongly extreme by \cite[Theorems 11 and 32 and Proposition 13]{CD}. The one-sided rigidity of Section 5 then contradicts extremality of the full state. The two unused second-side coordinates cause no difficulty: pairings with their columns vanish under the projected cross equations by the PPT product-zero identity.
+  
+  If instead it is separable, take four products forming a basis of its range. Group them according to parallel first factors. For a group of $s$ basis products the compression to the two-dimensional orthogonal complement of its first direction has rank at most $4-s$. The second local rank $q'$ is the span dimension of the other second factors. We must have $q'\le 3-s$: otherwise equality $q'=4-s$ is forced by the local-rank inequality, violating the $q\ge 2t$ condition since $q'\le3$. Hence the $s$ second factors of this group are independent modulo the span of all other groups. Applying this to every group makes all four second factors independent, impossible in dimension three.
+\item Interchanging the parties excludes $(2,3)$.
+
+\end{itemize}
+
+The product-zero locus is nonempty by the dimension bound. Thus, after interchanging sides if needed, there is a component of type $(3,1)$, and every component has type $(3,1)$ or $(1,3)$.
+
+\section{An impossible intersection count}
+
+Fix a component $(U,V)$ of type $(3,1)$. The compression to $U\otimes B$ has actual ranks $(3,4)$ and rank at most five since $C(A,V)$ has dimension at least two. Rank four violates $q\ge2t$. Thus the rank is five. Identify its second local support with $B/V$ by a choice of complement.
+
+Its product-zero locus in $X=\mathbb P^2\times\mathbb P^3$ consists of finitely many disjoint lines of the form $[x]\times\mathbb P^1$. In fact for any zero $([x],[\bar y])$ with $\bar y\ne0$ in the quotient, $x$ annihilates both $V$ and a lift of $\bar y$. The entire rectangle determined by that $x$ and its full second-side zero space lies in a component with second dimension at least two. It must be of type $(1,3)$. Thus there are only finitely many such $[x]$, each with a two-dimensional zero space after quotienting by $V$.
+
+In the compressed system the five independent rows of the Gram map give a section of the rank-five bundle $E=\mathcal O(1,1)^{\oplus5}$ on $X$. Along each zero line the derivative has rank four. The two parts of this derivative have images $C(x,B/V)$ and $C(U,\bar y)$, each of dimension two. The second assertion uses that no two distinct first factors can annihilate $\bar y$, since that would give infinitely many first directions. The images are orthogonal by PPT. In particular each line is a smooth clean component of the zero scheme, with no extra embedded structure. Locally four combinations of the five sections already cut out the line by the implicit function theorem.
+
+Each line contributes exactly three to the count of zeros of a generic small perturbation. Indeed its normal bundle in $X$ is $\mathcal O^{\oplus2}\oplus\mathcal O(1)^{\oplus2}$. The derivative embeds this bundle in $E|_{\mathbb P^1}=\mathcal O(1)^{\oplus5}$. The quotient is a line bundle of degree $5-2=3$. A generic perturbing section induces a section of this quotient with three simple zeros. To see genericity, the ambient sections generate every fiber, so the induced linear system is basepoint free, and characteristic zero gives simple zeros for a general section. In local normal coordinates, solving four independent equations first gives the fifth equation as the perturbation parameter times the quotient section plus terms of order at least two. Dividing by the parameter and using simple zeros gives precisely one nearby zero at each of those three points. Compactness excludes extra zeros elsewhere. This is also the clean excess intersection formula.
+
+But a general five-section on $X$ has
+\[
+ \int_X c_5(E)=\int_X(H_1+H_2)^5=\binom52=10
+\]
+zeros, by the Segre degree. Ten cannot be three times an integer. This contradiction proves the theorem.
+
+Ranks below five violate the PPT local-rank inequality; rank five is separable; rank six is excluded by \cite[Theorem 43]{CD}. Theorem 57 of the same paper gives an extreme example at rank eight. Thus the minimum at full local ranks $(5,5)$ is eight. The general minimum-rank problem for arbitrary rectangular systems remains outside this result.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{CD} L. Chen and D. Ž. Đoković.
+Properties and construction of extreme bipartite states having positive partial transpose.
+\emph{Comm. Math. Phys.} (2013).
+\href{https://doi.org/10.1007/s00220-013-1770-6}{doi:10.1007/s00220-013-1770-6}. \arxiv{1203.1364}.
+\bibitem{Tomar} T. S. Tomar.
+On the minimal dimension of range-criterion counterexamples to the PPT squared conjecture.
+\href{https://hexagonmath.org/2611.00387v1}{Hexagon 2611.00387v1}, 2026.
+\end{thebibliography}
+\end{document}

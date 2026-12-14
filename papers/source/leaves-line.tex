@@ -1,0 +1,57 @@
+\section{Separating an isolated line}\label{singleline}
+
+Here we allow a nontrivial collinear group. Fix a regular pair with injective slices and simple joint characters. Assume each $c_i\ne0$. Normalize the joint eigenbasis so that $c_i=2$ for all $i$, and identify $E$ with its coordinate space in this basis. The metric need not be the coordinate metric. Define
+\[
+ U=\{C(u,y):u\in A\},\qquad W=\{C(x,v):v\in B\}.
+\]
+Write $u'=C(u,y)$ and $v'=C(x,v)$. The two slices are isomorphisms onto $U,W$. By regularity $U+W=E$, and $U\cap W$ consists exactly of the character evaluations $(\la_i(s))_i$, for $s\in D$. Indeed the pair of preimages of any vector in the intersection belongs to $D$, and $L_p(Js)=R_s c$.
+
+Call a line active if some $\Omega_{i,\ell}$ is nonzero. Suppose there is just one active line with index set $I$, and write $O$ for the indices off that line. We prove the following extension of Theorem~\ref{simplicial}.
+
+\begin{prop}\label{lineprop}
+Suppose $O\ne\varnothing$ and the images $U_I,W_I$ under restriction to $I$ satisfy
+\begin{equation}\label{tight}
+ \dim(U_I\cap W_I)=2 .
+\end{equation}
+Then $\rho$ splits as a sum of a PPT matrix of rank $|I|$ and $|O|$ rank-one product matrices, with mutually independent Gram outputs. In particular $\rho$ is not extreme. Condition \eqref{tight} is automatic if $|I|=4$.
+\end{prop}
+
+\begin{proof}
+We first identify the coordinates of the map.
+Put $\zeta_i=w_i L_p$ on $V$ and $\alpha_i=\zeta_i J/2$. The alternating form
+\[
+ \Theta_i=w_i\Psi-\alpha_i\wedge\zeta_i
+\]
+annihilates $D$ because $\alpha_i(s)=\la_i(s)$ there. It also annihilates $JD$ since $\Psi(Js,h)=-\Psi(s,Jh)$ and $\alpha_i(Js)=0$. It therefore descends through $L_p$ to a form on $E$ whose radical contains $U\cap W$. On coordinates different from $i$ it equals the corresponding entries of $\bh^i$. The remaining entries are determined by the all-ones vector in the radical. Hence the form vanishes for $i\in O$ and is supported on $I$ for $i\in I$. Its restrictions to both $U$ and $W$ vanish, since on each input summand $\Psi=0$ and $\alpha_i,\zeta_i$ are proportional. Substituting $(u,0),(0,v)$ shows that the map in these coordinates has the form
+\begin{equation}\label{lineform}
+ C(u,v)_O=(u'_j v'_j)_{j\in O},\qquad
+ C(u,v)_I=\mathcal B_I(u'_I,v'_I)
+\end{equation}
+for a fixed bilinear map $\mathcal B_I$ whose values span $\C^I$. The normalization gives the indicated unit coefficient on the ordinary products. For any $i$ with $\Theta_i\ne0$, both $U_I$ and $W_I$ are isotropic for the induced form on $\C^I$. Since their sum is $\C^I$, their intersection is in its radical. If $|I|=4$, a nonzero skew form has radical dimension at most two. The two independent affine coordinates on the line already belong to the projected intersection, proving \eqref{tight} in this case.
+
+\paragraph{Separating one external label.}
+Write $U_0=U\cap\C^O$, $W_0=W\cap\C^O$, identifying them with subspaces in the external coordinates. Their intersection has dimension $d-2$ since the character evaluations restrict to a space of dimension two on $I$. Condition \eqref{tight} gives $\dim U_I+\dim W_I=|I|+2$. Subtracting these two restricted dimensions from $\dim U+\dim W=|I|+|O|+d$ gives
+\begin{equation}\label{outside}
+ U_0+W_0=\C^O .
+\end{equation}
+At every $j\in O$ the intersection $U_0\cap W_0$ has a nonzero evaluation, since $\la_j$ is outside the span of the two character forms defining the line.
+
+For fixed $j\in O$ split the other external labels into two sets $S,T$ so that $U_0$ projects onto $S\cup\{j\}$ and $W_0$ onto $T\cup\{j\}$. This is the independent-representatives argument of Theorem~\ref{simplicial} with just one distinguished coordinate. On every set containing $j$ the sum of the two projected dimensions is at least its cardinality plus one, by \eqref{outside} and the nonzero evaluation. Thus in $U$ we can prescribe arbitrary data in $U_I$ and arbitrary $j$th coordinate while setting $S$ to zero, by first lifting the $I$ data and then using $U_0$. The corresponding assertion holds in $W$ with $T$. We may take these lifts to be linear.
+
+Consequently the restriction of $C$ to these lifted input spaces is exactly the direct-coordinate map
+\[
+ (u_I,a),(v_I,b)\longmapsto \mathcal B_I(u_I,v_I)+ab e_j .
+\]
+In this expression the product of $(0,1)$ with $(v_I,0)$ is zero, so the PPT product-zero identity gives $e_j\perp\mathcal B_I(u_I,v_I)$ for every $u_I,v_I$. This proves $\C^O\perp\C^I$ in the Gram metric. Also $\mathcal B_I$ itself has PPT Gram matrix by taking $a=b=0$ in the restriction.
+
+\paragraph{Separating two external labels.}
+For $j,k\in O$ distinct, let $U_O,W_O$ be the projections onto all external labels. The spaces
+\[
+ U_0\cap W_O,\qquad U_O\cap W_0
+\]
+sum to $U_O\cap W_O$. Indeed write an element of this intersection as $u_0+w_0$ by \eqref{outside}. Then $u_0\in W_O$ and $w_0\in U_O$. Both intersections contain $U_0\cap W_0$, whose projection onto $j,k$ is nonzero. Their sum projects onto both coordinates freely, by separation using $U\cap W$. Hence one of the two intersections already projects onto $\C^{\{j,k\}}$. Suppose it is the first, interchanging sides if needed.
+
+Now $U_0+W_O=\C^O$, and the independent-representatives argument with two distinguished labels applies to $U_0,W_O$. The resulting two first-side choices vanish on $I$, so no term from $\mathcal B_I$ is present in the three products in \eqref{selector}. We obtain $e_j\perp e_k$. Equation \eqref{lineform} is therefore an orthogonal sum of the indicated blocks, each with PPT Gram matrix. Their sum is the original matrix. The ranks follow from surjectivity of $C$.
+\end{proof}
+
+As an example of the scope of the argument, if $d\ge3$, all $c_i$ are nonzero and there is at most one line containing four labels and none containing five, every entangled matrix in this simple-spectrum case is non-extreme. Indeed there must be an external label since $s\mapsto R_s$ is injective. No conclusion about overlapping longer active lines is needed for this statement.

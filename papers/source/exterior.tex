@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\newcommand{\shorttitle}{A fourth exterior power and the next PPT rank}
+\input{notes-style}
+\hypersetup{pdftitle={A fourth exterior power obstruction at the next PPT rank}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\spn}{\operatorname{span}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\begin{document}
+\opening{QUANTUM INFORMATION AND GEOMETRY}{A fourth exterior power obstruction\\at the next PPT rank}
+
+\noindent\textbf{Abstract.}
+Suppose an extreme PPT matrix of actual local ranks $a,n$, with $a\ge6$, has rank $n+3$. We show that some nonzero vector in the second space induces a first-side slice of rank two or three. The general dimension bound gives only four. In the rank-four case maximal kernel fibers yield a partition of the fourth exterior power of the Gram space. Mixed exterior components force every fiber to have three classes of equal size, after which an incidence count is impossible. This is a restriction on a possible counterexample, leaving the lower slice ranks open.
+
+\section{Maximal first-side kernels}
+
+For complex spaces $A,B$ of dimensions $a,n$ take a PPT matrix $\rho=C^* C$, with $C:A\otimes B\to E$ onto, $\dim E=n+3$, and full local ranks. For $0\ne y\in B$ put $U_y=\ker C(\cdot,y)$ and $p=\min_{y\ne0}\rank C(\cdot,y)$. We use the product-zero orthogonality, the clean intersection count and the normal-block argument of \cite{low}. Specifically, $C(x,y)=0$ implies $C(x,B)\perp C(A,y)$. A rank-one slice precludes extremality by \cite[Proposition 38]{CD}. The product-zero locus is a finite union of products of projective linear spaces, by polarization as in \cite[Section 2]{low}.
+
+\begin{thm}\label{main}
+If $a\ge6$ and $\rho$ is extreme, then $p\in\{2,3\}$.
+\end{thm}
+\begin{proof}
+The subcritical bound \cite[Theorem 36(i)]{CD} gives $p\le4$. Assume $p=4$. Write $m=a-4\ge2$. For each distinct largest space $U=U_y$ of dimension $m$ let
+\[
+ V_U=\{v:C(U,v)=0\},\qquad k_U=\dim V_U,\qquad W_U=C(A,V_U).
+\]
+The list is finite by the rectangle description. For $0\ne v\in V_U$ the entire first kernel is $U$. In particular the $V_U$ are disjoint off zero. The map on $(A/U)\otimes V_U$ has no product zero, so $\dim W_U\ge k_U+3$ by the projective dimension theorem. The old compression on $U\otimes B$ has full local dimensions $m,n-k_U$ after restriction to its actual support, giving rank at least $n-k_U$. The two images are orthogonal, so
+\begin{equation}\label{old}
+ \dim W_U=k_U+3,\qquad C(U,B)=W_U^\perp,\qquad
+ \dim C(U,B)=n-k_U .
+\end{equation}
+
+For every such $U$ we have $k_U\ge2$. Otherwise the two-sided maximal rectangle $U\otimes V_U$ has dimension sum $m+1=a+n-\rank\rho$ and both complementary compressions have their lower ranks by \eqref{old}. The splitting theorem of \cite[Sections 1--4]{rect} then contradicts extremality. This is the only use of that companion result.
+
+\paragraph{Classes.}
+By \cite[Proposition 10]{CD}, the old compression is a sum of $n-k_U$ products with independent second factors. Split its coordinates into proportionality classes of the first functionals $\lambda_g\in U^*$. After normalization we have
+\begin{equation}\label{block}
+ W_U^\perp=\bigoplus_{g=1}^{t_U} E_g,\qquad
+ C(u,b)=\bigoplus_g\lambda_g(u) b_g\quad(u\in U),
+\end{equation}
+where $b\mapsto (b_g)_g$ is a quotient map with kernel $V_U$, and the Gram summands are orthogonal. Each $d_g=\dim E_g\ge2$, and $m\le t_U\le3$. Here are the details. The functionals span $U^*$, and the mixed Gram equations in \cite{low} put the projections of every extra slice $C(h,\cdot)$ to $E_g$ in the form $M_g(h)b_g$, with adjoint blocks on the partial-transpose side. For each fixed $0\ne h\in A/U$ choose a lift, and shift the second representatives by $V_U$ to make their residuals in $W_U$ orthogonal to $C(h,V_U)$. As $C(h,\cdot)$ is injective on $V_U$, only three residual dimensions remain. The negative index of
+\[
+ \bigoplus_g\big(M_g(h)^*M_g(h)-M_g(h)M_g(h)^*\big)
+\]
+is at most three by the diagonal Gram identity. Each nonnormal block contributes a negative eigenvalue. A block normal for every $h$ yields a simultaneous product summand by polarization and diagonalization as in \cite{low}. Each block must therefore be nonnormal for general $h$, giving both assertions. In particular $m=2$ or $3$.
+
+\paragraph{A spanning test.}
+Take a hyperplane $S=\ker\lambda_g$ in $U$ and let $B_*=\ker C(S,\cdot)$. It has dimension $b_*=k_U+d_g$. Put $E_*=C(S,B)^\perp$. Then $E_*=W_U\oplus E_g$ and the induced map
+\[
+ (A/S)\times B_*\longrightarrow E_*
+\]
+has dimensions $5,b_*,b_*+3$. Its product-zero components are precisely the first directions $U'/S$ for largest kernels $U'$ containing $S$, paired with $\PP V_{U'}$. Indeed a further zero enlarges $S$ by one direction to the largest possible dimension. No first slice vanishes identically, since outside $U$ the restriction to $V_U$ is injective and in $U/S$ the $g$th class is nonzero. By the spanning test in the last subsection of \cite{low}, these directions span $A/S$ and
+\begin{equation}\label{localcount}
+ \sum_{U'\supset S}\binom{k_{U'}+3}{4}=\binom{b_*+3}{4}.
+\end{equation}
+For clarity, the clean normal derivative has rank $4+b_*-k_{U'}$. If all first directions lay in one hyperplane, restricting to it and taking a general one-dimensional output quotient would give
+$\sum\binom{k_{U'}+2}{3}\le\binom{b_*+2}{3}$, contradicting \eqref{localcount} since $k_{U'}<b_*$.
+
+\paragraph{Excluding $m=3$.}
+There are precisely three classes at every $U$, with independent first functionals. On $S$ two distinct classes survive. At each $U'\supset S$ in \eqref{localcount} one class must vanish identically on $S$, since its common second kernel is strictly smaller than $B_*$. Thus two classes survive there also. They yield the same two output summands of $C(S,B)$ as the original classes, up to ordering. Indeed the one-dimensional directions of $S$ where $C(u,B)$ is smaller than $C(S,B)$ are exactly the two kernels, and their nonzero images recover the opposite class spaces. For either surviving class $E_j$ and $z\in U'$ the projected map $P_{E_j}C(z,\cdot)$ is therefore a scalar multiple of the fixed quotient map $b\mapsto b_j$, by \eqref{block} applied to $U'$. By the spanning test the same holds for all $z\in A$. This contradicts the nonnormality requirement. Hence $m=2$.
+
+\paragraph{The global exterior partition.}
+A general five-dimensional first-side subspace meets every $U$ in a line and avoids every smaller first fiber, by finiteness of the possible fibers and the dimension count. Finiteness here also follows by taking sums of first spaces of all rectangles through a given second vector. For the restricted map the same clean count gives
+\begin{equation}\label{totalcount}
+ \sum_U\binom{k_U+3}{4}=\binom{n+3}{4}.
+\end{equation}
+For distinct $U,U'$ write $c=\dim(U\cap U')\in\{0,1\}$. The image $C(U,V_{U'})$ lies in $W_{U'}\cap W_U^\perp$ and has dimension at least $k_{U'}+1-c$ by the no-product-zero bound on $(U/(U\cap U'))\otimes V_{U'}$. Thus the projection of $W_{U'}$ to $W_U$ has rank at most $2+c$. In particular \eqref{totalcount} gives the orthogonal decomposition
+\begin{equation}\label{extpart}
+ \bigwedge^4 E=\bigoplus_U\bigwedge^4 W_U .
+\end{equation}
+
+\paragraph{Using two different classes.}
+Fix $U$ and any two distinct classes $g,h$. Consider the nonzero exterior subspace
+\[
+ \mathcal S_{gh}=(\bigwedge^2 W_U)\wedge E_g\wedge E_h ,
+ \qquad \dim\mathcal S_{gh}=\binom{k_U+3}{2}d_gd_h .
+\]
+If $U'$ meets $U$ in a line $S$, then $S$ must be the kernel of a class in $U$. Indeed otherwise $\ker C(S,\cdot)=V_U$ would contain the disjoint nonzero $V_{U'}$. Thus $W_{U'}$ lies in $W_U$ plus just one old class, and its fourth exterior power is orthogonal to $\mathcal S_{gh}$. The same orthogonality holds if the projection to $W_U$ has rank below two.
+
+The only possible contributors are disjoint $U'$ whose spaces project to $W_U$ with rank two. Call them neighbors for this paragraph. By \eqref{extpart} some neighbor exists for each $U$. For such a pair the subspace $C(U,V_{U'})$ has dimension exactly $k_{U'}+1$, since it is contained in the kernel of that projection. Each class projection of this subspace has dimension at most one. To see this, take any nonzero $u$ in the kernel of its first functional. The $k_{U'}$-dimensional subspace $C(u,V_{U'})$ maps to zero in that class, leaving at most one dimension. It follows that $k_{U'}+1\le t_U\le3$. Using $k_{U'}\ge2$ and symmetry of the neighbor relation, we get
+\[
+ k_U=2,\quad t_U=3\qquad\text{for every }U .
+\]
+Moreover $C(U,V_{U'})$ is the orthogonal sum of three lines, one in each $E_g$.
+
+Let $H_{U'}$ be the two-dimensional complement of these three lines \emph{inside} $W_{U'}$, orthogonal in the Gram metric. Let $\eta_{U'}$ be the squared area scaling of its projection to $W_U$, namely the squared norm of the wedge of the projections of any orthonormal basis. The trace of the product of the projections onto $\mathcal S_{gh}$ and $\bigwedge^4 W_{U'}$ is exactly $\eta_{U'}$. Indeed in an exterior basis made from the three unit lines and the two basis vectors of $H_{U'}$, the two latter vectors are both needed to supply the two $W_U$ coordinates, and the other two vectors must be the unit lines in $E_g,E_h$. This calculation does not require $H_{U'}\subseteq W_U$.
+
+Taking traces in \eqref{extpart} gives
+\[
+ 10d_g d_h=\sum_{U'\ {\rm neighbor}}\eta_{U'} .
+\]
+The right side is independent of the chosen pair. Thus the three class dimensions at $U$ are equal to $d=(n-2)/3\ge2$, independent of $U$.
+
+\paragraph{The incidence contradiction.}
+Regard the projective spaces $\PP U$ as lines with three distinguished points, the three class kernels. There are
+$M=\binom{3d+5}{4}/5$ lines by \eqref{totalcount}, and
+$N=\binom{d+5}{4}/5$ lines through every distinguished point by \eqref{localcount}. The point is distinguished on each line through it by the preceding intersection argument. Thus the number of distinguished points is $J=3M/N$. Any one such point gives $2N$ other distinct points since two distinct lines meet in at most one point. Hence $J\ge2N+1$.
+
+For $d=2$ the number $J=198/7$ is not integral. For $d=3$ the number $M=1001/5$ is not integral, and for $d=4$ the number $N=126/5$ is not integral. At $d=5$ we have $M=969$, $N=42$ and $3M<2N^2$. The ratio $M/N^2$ decreases for real $d\ge5$: each factor $(3d+j)/(d+j)^2$, $2\le j\le5$, has negative derivative there. This contradicts $J\ge2N+1$ in all remaining cases.
+\end{proof}
+
+Theorem~\ref{main} restricts a hypothetical example at this rank. It gives no exclusion when the smallest slice rank is two or three. This note and its companions are AI-generated mathematical drafts awaiting independent review.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{low} \emph{Low ranks of extreme PPT states and one-sided rigidity}. Companion manuscript, supplied as \texttt{three-by-n.pdf}.
+\bibitem{rect} \emph{Excluding an extreme PPT state of rank seven in local ranks five and five}. Companion manuscript, Sections 1--4. Supplied as \texttt{rank-seven.pdf} in the extreme-rank supplement.
+\bibitem{CD} L. Chen and D. Ž. Đoković. Properties and construction of extreme bipartite states having positive partial transpose. \arxiv{1203.1364}.
+\end{thebibliography}
+\end{document}

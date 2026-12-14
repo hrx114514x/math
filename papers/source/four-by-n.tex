@@ -1,0 +1,80 @@
+\section{No product directions at rank \texorpdfstring{$n+2$}{n+2}}\label{four}
+
+\begin{thm}\label{noprod}
+For $a\ge4$ and $n\ge3$, an extreme PPT matrix $\tau$ of actual local ranks $(a,n)$ and rank $n+2$ has no product vector in its range. Its partial-transpose rank is unrestricted in the hypotheses.
+\end{thm}
+
+Suppose otherwise. Let $A$ denote the $(a-1)$-dimensional orthogonal complement of the first factor of such a product vector and $h$ a complementary first-side coordinate. Put $\sigma=\tau|_{A\otimes B}$ for the old compression, with $\dim B=n$. Its rank is at most $n+1$ because the product vector is lost under compression. It has full local ranks on $A\otimes B$: first-side fullness is inherited, and a lost second-side direction would have a rank-one slice in $\tau$, contradicting extremality by \cite[Proposition 38]{CD}. In particular the rank of $\sigma$ is $n$ or $n+1$.
+
+If the rank is $n+1$, split off second-side direct product summands until the remaining core is second-side irreducible. Here second-side direct sum means that, after a change of second coordinates, the matrix is block diagonal on a decomposition of the second space. For any nontrivial such splitting one block must have rank equal to its second local rank by additivity and the local-rank inequality. This block splits further into pure products with independent second-side factors by \cite[Proposition 10]{CD}. The remainder still has rank one above its second local rank. Thus, after finitely many steps, the core has actual local ranks $(t,q)$ and rank $q+1$, with $t,q\ge2$.
+
+If $t\ge3$ and the core range contains a product, the core is a sum of $q+1$ pure products by \cite[Proposition 39]{CD} when $q\ge3$, and by the rank-equals-local-rank result if $q=2$ (then $t=3$). If $t\ge3$ and the range contains no product, then $t=3$ and $q\ge3$. Indeed $t<q+1$ by entanglement and \cite[Theorem 9 and Proposition 10]{CD}, and $t,q>3$ would contradict \cite[Theorem 43]{CD} and irreducibility.
+
+As before use $C,C'$ for the two Gram maps of $\sigma,\sigma^\Gamma$ and $D,D'$ for the projections of the added columns onto their respective old Gram outputs. The mixed identity is \eqref{cross}. Splitting the two added-column maps into their old and orthogonal parts gives a positive matrix $P$ and its primed counterpart $P'$ on $B$ satisfying
+\begin{equation}\label{schur-four}
+ D^*D+P=(D')^*D'+P',\qquad P,P'\succeq0,\qquad
+ \rank P=n+2-\rank \sigma .
+\end{equation}
+Indeed these matrices are the Gram matrices of the respective orthogonal parts, and the diagonal block at $h$ is unchanged by first-side partial transpose. In particular the negative index of $D^*D-(D')^*D'$ is at most $\rank P$.
+
+\begin{prop}\label{four-product}
+Neither rank $n$ nor rank $n+1$ with a separable second-side irreducible core of first local rank at least three is possible.
+\end{prop}
+
+\begin{proof}
+In these two cases $\sigma$ is a sum of $m=\rank\sigma$ pure products by \cite[Propositions 10 and 39]{CD}. Write the Gram maps using these decompositions as
+\[
+ C(a,v)_i=\lambda_i(a)v_i,\qquad
+ C'(\bar a,v)_i=\overline{\lambda_i(a)}v_i ,
+ \qquad 1\le i\le m .
+\]
+Here the $v_i$ are the evaluations of the second-side factors, giving an isomorphism from $B$ onto a subspace $W\subseteq\C^m$ of dimension $n$. The second formula is a Gram factorization of the partial transpose regardless of independence; in the present cases it has independent rows. In fact, for $m=n$ we have $W=\C^m$. For $m=n+1$ the factors have just one dependence. Let $I$ index the core products. The dependence is supported exactly on $I$, since otherwise an omitted core factor would split off along the second side. By rescaling the second factors and inversely rescaling the first, arrange $W=\{v:\sum_{i\in I} v_i=0\}$. A dependence among the primed rows would force the corresponding multiples of all $\bar\lambda_i$ to be equal on $I$ and vanish elsewhere, impossible since the core functionals span a space of dimension at least three. We may identify the two old Gram spaces with $\C^m$. Calculations on $W$ are calculations of quadratic forms via an isomorphism and do not require preservation of the input metric.
+
+Partition the labels into parallel classes $G$ of the $\lambda_i$, at least three classes since $\dim A\ge3$. By rephasing Gram rows independently on both sides we may assume $\lambda_i=t_i\lambda_G$ with $t_i>0$. In these coordinates \eqref{cross} reads
+\begin{equation}\label{cross-four}
+ \sum_i\lambda_i(a)\bar v_i(D'w)_i
+    =\sum_i\lambda_i(a)\overline{(Dv)_i}w_i
+ \quad(a\in A,\ v,w\in W).
+\end{equation}
+We claim that $(Dv)_i$ depends only on the coordinates of $v$ in the class of $i$, and likewise for $D'$. When $W=\C^m$ this follows by taking distinct coordinate vectors on the two sides of \eqref{cross-four}. When $W$ is the hyperplane, set $v=e_j-e_k$ for $j,k\in I$ with $\lambda_i\notin\spn(\lambda_j,\lambda_k)$. Choose $a$ annihilating $\lambda_j,\lambda_k$ but not $\lambda_i$. The left side vanishes. The coefficients of $w$ on the right must vanish outside $I$ and be equal on $I$, and at $j$ the coefficient is zero. Hence $(D(e_j-e_k))_i=0$.
+
+For fixed $i$, the nonzero images of the core functionals in $A^*/\C\lambda_i$ span at least two dimensions. The graph of core labels outside the class of $i$, joined when their images are independent, is therefore connected: any pair with proportional images has a common neighbor of different direction. The corresponding differences span all vectors supported on those core labels with sum zero. For $j\notin I$ outside the class of $i$, use $v=e_j$. Choose $k\in I$ with $\lambda_i\notin\spn(\lambda_j,\lambda_k)$, possible since the core spans at least three dimensions. Taking $a$ annihilating $\lambda_j,\lambda_k$ but not $\lambda_i$ again forces the desired entry to vanish, since now the coefficient at $k$ is zero. This proves the claim for $D$. Interchange the two Gram maps to obtain the claim for $D'$.
+
+Write $H_G,H'_G$ for the resulting square blocks on each class and $T_G=\operatorname{diag}(t_i)_{i\in G}$. Each coordinate projection of $W$ onto a class is onto. Moreover
+\[
+ T_G H'_G=H_G^* T_G.
+\]
+To see this in the hyperplane case, prescribe $v,w$ freely on the class and offset their core sums at core coordinates in two distinct other classes, one for each input. In \eqref{cross-four} only the initial class can contribute. In the full-space case use only the class itself.
+
+Reparametrize second coordinates by $\tilde v_i=t_i v_i$, so the old map becomes $\lambda_G(a)\tilde v_G$ on each class. The domain remains either the full space or a hyperplane, with now a weighted sum condition. In the new coordinates the blocks are $K_G=H_G T_G^{-1}$ and $K'_G=H'_G T_G^{-1}=K_G^*$. The form $D^*D-(D')^*D'$ is consequently the restriction of
+\[
+ \bigoplus_G (K_G^*K_G-K_GK_G^*)
+\]
+to a subspace of codimension $m-n$. Every nonnormal block contributes at least one negative eigenvalue by trace zero. Restriction can decrease the negative index by at most $m-n$. If every block is nonnormal, the restricted negative index is at least $3-(m-n)$, greater than the allowed $n+2-m$ in \eqref{schur-four}. Hence some $K_G$ is normal.
+
+Diagonalize that block unitarily on its Gram space, with the same unitary in the primed representation. In a selected coordinate the old columns now have the form $\lambda_G(a)\ell(\tilde v)$ and $\overline{\lambda_G(a)}\ell(\tilde v)$ for a common nonzero linear functional $\ell$. The added columns in those rows are $\gamma\ell(\tilde v)$ and $\bar\gamma\ell(\tilde v)$ for an eigenvalue $\gamma$. Thus one pure product row and its first partial conjugate occur as Gram summands of the two full matrices. They may be subtracted simultaneously, contradicting extremality.
+\end{proof}
+
+\begin{prop}\label{four-core}
+The compression $\sigma$ cannot have a second-side direct summand $\sigma_0$ of actual local ranks $(3,q)$, rank $q+1$ and product-free range, with the other direct summands pure products.
+\end{prop}
+\begin{proof}
+By an invertible change of second-side coordinates write the direct sum with the core on $B_0$ and one independent coordinate for each other summand. The corresponding Gram spaces split into the core and one orthogonal coordinate per product, for both $\sigma$ and $\sigma^\Gamma$. Theorem~\ref{main} applied on the three-dimensional first support over $B_0$ allows subtraction of a first-side input $u\in A$ from $h$, so the added columns on $B_0$ project to zero on the core Gram space. The same holds in the primed representation, either by the proof of that theorem or by partial transposition of the resulting off-diagonal zero block. Unused old first coordinates on $B_0$ vanish there and require no subtraction.
+
+Take another second-side coordinate $f$, with old value $C(a,f)=\lambda(a)e_f$, $C'(\bar a,f)=\overline{\lambda(a)}e'_f$. For $v\in B_0$, the mixed identity gives
+\[
+ \ip{D f}{C(a,v)}
+ =\ip{C'(\bar a,f)}{D'v}=\lambda(a)\ip{e'_f}{D'v}.
+\]
+A nonzero form on the right would give a product functional in the row span of the core Gram map, contrary to the product-free range assumption. Therefore $Df$ projects to zero on the core. That projection of the full Gram map now consists precisely of the old core extended by zero on the other coordinates.
+
+To apply the same argument on the primed side, observe that $\sigma_0^\Gamma$ also has product-free range. Indeed it has rank $q+1$ by Lemma~\ref{count}, it is entangled, and a second-side direct product summand would persist after partial transposition back. Proposition 39 of \cite{CD} excludes a product in the range in the remaining irreducible case. Thus the core projection in the primed representation is likewise the old primed core extended by zero. Subtracting the core leaves a positive remainder in both Gram factorizations. This is a nontrivial decomposition because $\tau$ has full first local rank.
+\end{proof}
+
+\input{four-core-two}
+
+\begin{proof}[Conclusion of Theorem~\ref{noprod}]
+Rank $n$ and all separable cores of first rank at least three were excluded by Proposition~\ref{four-product}. The remaining cores of first rank at least three are covered by Proposition~\ref{four-core}. Section~\ref{twocore} excludes the two-dimensional first support. This exhausts the cases.
+\end{proof}
+
+The argument so far concerns product directions in the range. We next exclude the entire rank in a higher first dimension.

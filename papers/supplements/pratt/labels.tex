@@ -1,0 +1,615 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{18344A}
+\definecolor{sea}{HTML}{006B71}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Prime labels in Pratt trees}}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace December 2026}
+\fancyfoot[C]{\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{inputH}{Cofactor estimate H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\wt}{\mathfrak w}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bigO}{O}
+\newcommand{\llog}{\log\log}
+\newcommand{\Prime}{\mathbb P}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\title{\vspace{-1.4cm}\color{ink}\bfseries Prime labels, depth profiles and increasing chains in Pratt trees}
+\author{\small AI-generated research draft for independent mathematical review}
+\date{\small 13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Count every occurrence of a prime label in a Pratt tree and divide the counts by the logarithm of the root. We derive a candidate limiting measure for this random vector, with mean $\ell^1$ error asymptotic to $2/\log\log x$ for a prime root up to $x$. The limiting weights agree with $1/(q\log q)$ on the tail in a quantitative total-variation sense. We also obtain a local Poisson approximation for the empirical depth profile and a coupling of limiting ancestral log-log increments with independent exponentials. The mean depth has a nondegenerate limiting fluctuation of variance $2-\pi^2/6$. The proof combines a renewal argument, a bootstrap for centered second moments, and two estimates from the companion draft on short branches. It assumes the cofactor estimate in Hughes's preprint of 9 December 2026. We explicitly isolate that input. This draft has not been peer reviewed.
+\end{abstract}
+
+\section{A measure on the primes}
+
+The Pratt tree of $p$ has root $p$, its children are the distinct primes dividing $p-1$, and the same rule is applied recursively. The tree of $2$ has one vertex. We count repeated appearances in different branches separately. Write $N_p(q)$ for the number of vertices with label $q$, and set
+\[
+ \nu_p(q)=\frac{N_p(q)}{\log p},\qquad
+ F_g(p)=\sum_q N_p(q)g(q)=g(p)+\sum_{q\mid p-1}F_g(q).
+\]
+Here $p,q,r$ denote primes and $g$ is any real function on the primes with $|g|\le1$. The total number of vertices is also the number of prime chains ending at $p$, including the one-vertex chain. By Ford, Konyagin and Luca \cite[(1.5)]{fkl},
+\begin{equation}\label{bounded}
+ |F_g(p)|\le F_1(p)\le 2\log p/\log 2 .
+\end{equation}
+A measure here need not have mass one. The norm $\|\cdot\|_1$ means the sum of absolute values without a factor of $1/2$.
+
+\begin{theorem}\label{result}
+Assume the cofactor estimate H below and the two companion bounds stated in Section~\ref{inputs}. There is a finite positive measure $c$ on the primes with the following properties. For $c_g=\sum_q c(q)g(q)$ and each $\epsilon>0$,
+\begin{align}
+ \frac1{\pi(x)}\sum_{p\le x} \big|\nu_p(g)-c_g\big|^2
+ &\ll_\epsilon (\log x)^{-1+\epsilon},\label{scalar}\\
+ \sum_{q>z}\left|c(q)-\frac1{q\log q}\right|
+ &\ll_\epsilon (\log z)^{-3/2+\epsilon} \qquad(z\ge3).\label{tail}
+\end{align}
+The first estimate is uniform over all such $g$. Moreover
+\begin{equation}\label{l1}
+ \lim_{x\to\infty}\frac1{\pi(x)}
+  \sum_{p\le x}\left|(\log\log x)\|\nu_p-c\|_1-2\right|=0 .
+\end{equation}
+\end{theorem}
+
+In particular $F_1(p)$ has normal order $c_1\log p$ where $c_1=c(\Prime)>0$. Ford, Konyagin and Luca \cite[Theorem A]{fkl} deduced this scalar conclusion from a strong distributional hypothesis. Bansemer and Breyer \cite[Theorem 9.7 and Remark 9.8]{bb} discuss the mean and the additional second-moment problem. Our argument for arbitrary $g$ follows the first- and second-moment strategy used for Euler iteration in \cite{plasma}. The tail uniformity in \eqref{tail} and the exponent in \eqref{scalar} are both used to obtain \eqref{l1}.
+
+\section{Inputs and marked divisors}\label{inputs}
+
+The first companion bound \cite[Theorem 1]{short} is as follows. For fixed $D>0$, all but $O_D(X(\log X)^{-D})$ primes $X<p\le2X$ have no chain longer than $C_D\log\log X$ above the cutoff $\exp(C_D\log\log X\log\log\log X)$. The second bound \cite[Lemma 2]{short} states that if $\ell=\log Q$, $v=\log M$, $B_0\log\ell\le v\le 2\ell$ and $1\le H\le\ell/4$, then for all but $O(Q e^{-H})$ primes $Q<q\le2Q$,
+\begin{equation}\label{amplified}
+ \#\{M<m\le2M:mq+1\in\Prime\}\ll M\left(
+ \frac{1+H/v}{\ell}+\frac{1}{v(1+\log(v/\log\ell))^2}
+ \right)
+\end{equation}
+with absolute constants. These two bounds have arguments independent of the following input.
+
+For the rest of this section write $U=\log X$, where $(X,2X]$ is a source interval. Choose fixed parameters $C\ge2$, $0<\vartheta<1/2$ and $0<\kappa<\min(\vartheta,(1-2\vartheta)/3)$. Put $u_1=U^\kappa$ and $u_{i+1}=8C u_i$ until the last index $N$ with $C u_N\le U^\vartheta$. Define
+\[
+ \mathcal P_i=\{p:e^{u_i}<p\le e^{C u_i}\},\quad
+ \mathcal A_T=\left\{\prod_{i\in T}p_i:p_i\in\mathcal P_i\right\},
+ \quad\Lambda_w(n)=\prod_{p\le w}\frac p{p-1}\ind_{p\nmid n}.
+\]
+\begin{inputH}
+For every fixed $E>0$ there are an integer $k\ge1$ and a constant $B$ such that for $w=U^B$, uniformly over $T\subset\{1,\ldots,N\}$ of size $k$,
+\[
+ \sum_{h\ge1}\left|\sum_{\substack{a\in\mathcal A_T\\X<ah+1\le2X}}
+   (\Lambda(ah+1)-\Lambda_w(ah+1))\right|\ll_E X U^{-E}.
+\]
+\end{inputH}
+This is the prime part of Hughes \cite[Theorem 12]{hughes}, at $\nu=-1$ with multipliers of weight one. We allow $B$ to be increased as in that theorem. The arguments below need this estimate for fixed choices of the parameters, with the required logarithmic precision fixed before the bands are selected. We have not independently replayed its formalization or rechecked the proof of that result.
+
+\begin{lemma}\label{marked}
+Assume H. For $0<a<1/2$ and fixed $A>0$, put $D_X=X\exp(-\sqrt U)$ and $s_d=\log(X/d)$. For any real weights $W(d)$ supported on primes and products of two distinct primes $d\le D_X$, with $|W(d)|\le U^3$, let
+\[
+ S_X(W)=\sum_{X<p\le2X}\sum_{d\mid p-1} W(d).
+\]
+Then
+\begin{equation}\label{mark}
+ S_X(W)=\frac XU\sum_{d\le D_X}\frac{W(d)}{\phi(d)}
+   +O_{a,A}\left(
+    X U^{-a}\sum_{d\le D_X}\frac{|W(d)|}{d s_d}
+    +X U^{-A}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose the band parameters so that
+$\gamma=(\vartheta-\kappa)\log C/\log(8C)>a$.
+This is possible by taking $\vartheta$ sufficiently close to $1/2$, $\kappa$ small and $C$ large. Call $m$ marked if it has a prime factor in each of at least $k$ bands. The identity in \cite[Lemma 14]{hughes} is applied to the cofactor $m$ of $d$, not to $dm$. Here are details of the transfer.
+
+Write $\omega_i(v)=\#\{p\in\mathcal P_i:p\mid v\}$,
+$T^-=\{i\notin T:i<\max T\}$ and let
+\[
+ \rho_T(v)=\prod_{i\in T}(1+\omega_i(v))^{-1}
+         \prod_{i\in T^-}\ind_{\omega_i(v)=0}.
+\]
+Then $\sum_{a'\mid m,\ a'\in\mathcal A_T}\rho_T(m/a')$ indicates that the first $k$ occupied bands are $T$ whenever no band prime square divides $m$. Otherwise it is bounded by that indicator: in a selected band the number of choices is no larger than the denominator. The cost of repetitions in the weighted difference between $\Lambda(dm+1)$ and $\Lambda_w(dm+1)$ is
+\[
+ \ll XU^4\sum_{d\le D_X}\frac1d
+       \sum_{r>\exp(U^\kappa)}r^{-2}
+ \ll XU^5\exp(-U^\kappa).
+\]
+With $m=a'v$ and $h=dv$, the coefficient of the inner sum of H is now
+$\sum_{d\mid h}W(d)\rho_T(h/d)$, bounded by $U^3\tau(h)$. On $\tau(h)\le U^R$ the cost is $O(XU^{3+R-E})$. Else, putting $n=a'h$ and using at most $\tau(n)$ choices of $a'$, it is
+\[
+ \ll U^{4-R}\sum_{n\le 2X}\tau(n)^3\ll XU^{11-R}
+\]
+by $\tau^3\le d_8$ and the elementary divisor sum bound. Take $R>A+15$, $E>A+R+8$, and $B>A+10$. The $(1+N)^k=U^{o(1)}$ choices of $T$ are absorbed. Thus the marked weighted difference is $O(XU^{-A-1})$.
+
+For a fixed $d$ the full model sum on $X<dm+1\le 2X$ is
+\[
+ \frac Xd\prod_{\substack{r\mid d\\r\le w}}\frac r{r-1}
+      + O_A(X U^{-A-8}/d)
+ =\frac X{\phi(d)}+O_A(X U^{-A-8}/d).
+\]
+Indeed $s_d\ge\sqrt U$, and sieving at most one forbidden residue per prime up to $w$ gives the first estimate by truncating inclusion-exclusion at two consecutive orders near $C_A\log U$. The density tail is bounded by $\sum_{i>C_A\log U}(O(\log U))^i/i!$, as small a power of $U^{-1}$ as needed. Endpoint errors are $\exp(O_{A,B}((\log U)^2))$ before the $O_B(\log U)$ model normalization. At most two prime divisors of $d$ exceed $w$.
+
+For the unmarked contributions, we claim that both the prime count and $1/U$ times the model sum are bounded by
+\begin{equation}\label{res}
+ \ll_a\frac{X U^{-a}}{d s_d}.
+\end{equation}
+There is a set of fewer than $k$ bands outside of which all band primes are absent from $m$. In those other bands exclude $m\equiv0\bmod r$. For primality also exclude $dm+1\equiv0\bmod r$ up to $z=\exp(\xi s_d)$ with small fixed $\xi>0$. This covers all bands for large $X$. In the model case impose the latter exclusions only up to $w$. Where both conditions occur their roots are distinct; omitted roots at primes dividing $d$ cost a bounded factor. Each extra band contributes at most $\exp(-\sum_{r\in\mathcal P_i}1/r)$ relative to the product for the second condition. By Mertens and $\sum_i1/u_i=o(1)$, their combined cost is $O_k(C^{-N})=O_k(U^{-\gamma})$. The sieve density for the second condition is $O(1/s_d)$ for primes and $O(1/\log w)$ for the model, with its normalizing factor $O(\log w)$.
+
+For the needed upper sieve in the prime case, in each band $(z^{2^{-j-1}},z^{2^{-j}}]$ truncate at even order $2(C_0+j)$ with large absolute $C_0$. Each band has bounded reciprocal mass and at most two forbidden classes per prime. If a full local density vanishes the count is zero; otherwise the densities per band are bounded below uniformly. The exponential-series tail costs a relative factor $1+O(2^{-j})$ per band. The support of the product lies below $(X/d)^{1/4}$ for sufficiently small $\xi$, so the total endpoint error is at most $O((X/d)^{1/2})$ by the bound $2^{\omega(s)}\le s$. The same argument with the allowed primes omitted works for the model. Summing over the $U^{o(1)}$ possible allowed sets gives \eqref{res}.
+
+Finally, prime powers with exponent at least two contribute only $X^{1/2+o(1)}$ even before division by $U$. Replacing $\log p$ by $U$ in the prime sum gives an error at most $O(S_X(|W|)/U)$ after division. The already proved estimate for the log-weighted sum with $|W|$ bounds this by the error of \eqref{mark}, since $\phi(d)\gg d$ on the support and $s_d\le U$. This proves the lemma.
+\end{proof}
+
+\section{The renewal limit and the weights of large labels}
+
+A standard two-form upper sieve gives
+\begin{equation}\label{pairs}
+ \#\{R<r\le 2R: r,\ br+1\in\Prime\}
+ \ll \frac R{(\log R)^2}\frac b{\phi(b)}
+\end{equation}
+uniformly in positive integers $b$ for $R\ge3$. Indeed at primes not dividing $b$ the two excluded classes are distinct. Use the band argument of Lemma~\ref{marked} with $z=R^\xi$, omitting $2$ at bounded cost and one root for each prime dividing $b$.
+
+For any coefficients $|f(q)|\le\log q$ let $S_f(u)=\sum_{q\le e^u} f(q)/(q-1)$. We claim, uniformly for $0<a<1/2$ fixed and $x=e^u$ large,
+\begin{equation}\label{first}
+ \sum_{p\le x}\sum_{q\mid p-1} f(q)
+ =\frac{x}{u}S_f(u)+O_a(xu^{-a}).
+\end{equation}
+On a dyad $(X,2X]$ use Lemma~\ref{marked} for $q\le D_X$. Since $\sum_{Q<q\le2Q}(\log q)/q\ll1$, the sum of absolute weights divided by $q s_q$ is $O(\log U)$. Use a slightly larger exponent than $a$ in that lemma. For $q>D_X$, write $p=mq+1$ with $m\le 2e^{\sqrt U}$. Formula \eqref{pairs} bounds the cost by
+\[
+ \ll \frac XU\sum_{m\le 2e^{\sqrt U}}\frac1{\phi(m)}\ll X/\sqrt U .
+\]
+Here $\sum_{m\le M}1/\phi(m)\ll 1+\log M$ by the elementary divisor expansion of $m/\phi(m)$. On the dyads above $\sqrt x$ the extra cost of replacing the model limit $D_X$ by $x$ is $O(X(1+\sqrt U+u-U)/U)$ by the same dyadic prime sum. Also $\sum X/U=x/u+O(x/u^2)$ on these dyads and $|S_f(u)|\ll u$. Summing proves \eqref{first}.
+
+Set $R_g(u)=e^{-u}\sum_{p\le e^u}F_g(p)$ and $J_g(u)=u^{-1}\int_0^u R_g(v)\dd v$. Both are bounded. By partial summation,
+\begin{equation}\label{partial}
+ S_{F_g}(u)=R_g(u)+\int_0^u R_g(v)\dd v
+       +\sum_{q\le e^u}\frac{F_g(q)}{q(q-1)} .
+\end{equation}
+Apply \eqref{first}, by scaling, to $F_g$ and add the root terms. We get
+$R_g(u)=J_g(u)+O_a(u^{-a})$.
+Since $J'_g(u)=(R_g(u)-J_g(u))/u$ almost everywhere, $J_g$ has a limit $c_g$, and
+\begin{equation}\label{mean}
+ R_g(u)=c_g+O_a(u^{-a}),\qquad S_{F_g}(u)=u c_g+O_a(u^{1-a}).
+\end{equation}
+All constants are uniform over $|g|\le1$. The functionals $R_g(u)$ are finite positive measures acting on $g$. Uniformity makes the measures Cauchy in $\ell^1$ by duality with $\ell^\infty$. Completeness gives a positive finite measure $c$ representing the limits.
+
+\paragraph{Large labels.}
+Take $z=e^Z$ with $Z$ large and fix $g$ supported on primes $q>z$, $|g|\le1$. Then $R_g$ vanishes up to $Z$. For $Z\le u\le Z^B$, where $B>1$ is any fixed constant, we prove
+\begin{equation}\label{renew}
+ R_g(u)-J_g(u)
+ = e^{-u}\sum_{p\le e^u}g(p)
+   +O_{a,B}\left(\frac{\log Z}{Z}u^{-a}+Z^{-3}\right).
+\end{equation}
+For $z<q\le e^{Z^B}$ outside a set of size $O(Q/(\log Q)^8)$ on each dyad $(Q,2Q]$, the first companion bound gives
+\[
+ |F_g(q)|\ll_B \frac{\log Z}{Z}\log q .
+\]
+Indeed the cutoff of that theorem at scale $Q$ is at most $z$ since $\log\log Q=O_B(\log Z)$. Each level of the tree has total logarithmic mass at most $\log q$, because the product of the distinct prime divisors of $r-1$ is less than $r$. A label exceeding $z$ has mass at least $Z$, and there are $O_B(\log Z)$ levels containing such labels. On the exceptional primes use \eqref{bounded}: summing $\log q/q$ over these dyads and exceptional primes costs $O(Z^{-6})$. This bounds their contribution both in $e^{-u}$ times the left side of \eqref{first}, by counting multiples of $q$, and in its model.
+
+Apply \eqref{first} to the retained coefficients after rescaling by $O_B((\log Z)/Z)$. The same good and exceptional split gives $R_g(u)\ll_B (\log Z)/Z$ by the prime number theorem and the exceptional count on dyads. The last sum in \eqref{partial} is $O(Z e^{-Z})$. These bounds prove \eqref{renew}.
+
+Integrate \eqref{renew} against $\dd u/u$ and use $J_g(Z)=0$. Beyond $Z^B$, the original error $O_a(u^{-a})$ suffices, taking $Ba>2$. For each $a'<a$ this yields
+\[
+ c_g=\sum_{q>z}g(q)\int_{\log q}^\infty \frac{e^{-u}}{u}\dd u
+       +O_{a'}(Z^{-1-a'}).
+\]
+The root integrals are absolutely summable. Replacing each by $1/(q\log q)$ costs $O(Z^{-2})$ in total by partial integration and the prime number theorem. Taking the supremum over such $g$ proves \eqref{tail}. In particular
+\begin{equation}\label{asymptail}
+ \sum_{q>z}c(q)\sim\frac1{\log z}.
+\end{equation}
+Thus the measure is nonzero.
+
+\section{A bootstrap for the centered second moment}\label{bootstrap}
+
+Let $Y(p)=F_g(p)-c_g\log p$ and $A(u)=e^{-u}\sum_{p\le e^u}Y(p)^2$. The letter $Y$ in this section denotes a function, not a tree cutoff. We have
+\begin{equation}\label{y}
+ Y(p)=\sum_{q\mid p-1}Y(q)+G(p),\qquad
+ G(p)=g(p)-c_g\left(\log p-\sum_{q\mid p-1}\log q\right).
+\end{equation}
+Uniformly in $g$ we have $\sum_{p\le x}|G(p)|^2\ll x$. Indeed the difference in parentheses is at most $\log2+\sum_{q^j\mid p-1,\ j\ge2}\log q$. Squaring and counting multiples over all integers uses the convergence of $\sum_{q,j\ge2}(\log q)/q^j$ and $\sum_q\sum_{h,j\ge2}(\log q)^2/q^{\max(h,j)}$, where $q$ is prime. By \eqref{mean} and Mertens' theorem,
+\begin{equation}\label{cancel}
+ \sum_{q\le e^v}\frac{Y(q)}{q-1}\ll_a (1+v)^{1-a}
+ \qquad(0<a<1/2).
+\end{equation}
+
+\begin{proposition}\label{boot}
+If $A(u)\ll_\beta (1+u)^{1-\beta}$ uniformly in $g$ for some $0\le\beta<1$, then
+$A(u)\ll_{\beta'} (1+u)^{1-\beta'}$ for any $\beta<\beta'<(1+\beta)/2$.
+\end{proposition}
+
+\begin{proof}
+Write $d=1-\beta'>0$ and choose $0<a<1/2$ with $\beta'<a+\beta/2$. On each prime dyad $Q<q\le2Q$, putting $v=\log Q$, the hypothesis and Cauchy's inequality give
+\begin{equation}\label{signed}
+ \sum_{Q<q\le2Q}\frac{Y(q)^2}{q}\ll(1+v)^{1-\beta},\qquad
+ \sum_{Q<q\le2Q}\frac{|Y(q)|}{q}\ll(1+v)^{-\beta/2}.
+\end{equation}
+We bound the square of the child sum in \eqref{y}, first on a dyad $(X,2X]$ with $U=\log X$.
+
+\paragraph{Interior off-diagonal terms.}
+Use Lemma~\ref{marked} with $W(qr)=2Y(q)Y(r)$ on products of distinct primes $qr\le D_X$. The model, divided by $X$, has absolute value at most
+\[
+ \ll \frac1U\sum_{q\le D_X}\frac{|Y(q)|}{q-1} (1+U)^{1-a}
+       +O(1/U)
+ \ll U^{1-a-\beta/2}=o(U^d).
+\]
+Here we summed first on $r$ by \eqref{cancel} and subtracted the absolutely bounded diagonal. For the error in \eqref{mark}, use $|Y(r)|\ll\log r$, so for each $q$ the inner sum over $r$ with denominator $r s_{qr}$ is $O(\log U)$, by dyadic decomposition and $s_{qr}\ge\sqrt U$. The total divided by $X$ is $O(U^{1-a-\beta/2}\log U)=o(U^d)$.
+
+\paragraph{Boundary off-diagonal terms.}
+For $qr>D_X$, assume $r\ge q$ and write $p=mqr+1$. Then $r\ge X^{1/3}$ and $m\le 2e^{\sqrt U}$. Fix $q,m$ with a nonempty range and sieve in $r$ using \eqref{pairs} with $b=mq$. Using $|Y(r)|\ll U$ and $q/(q-1)\le2$, the entire cost is
+\[
+ \ll \frac XU\sum_{m\le2e^{\sqrt U}}\frac1{\phi(m)}
+         \sum_{q\le 2X}\frac{|Y(q)|}{q}
+ \ll X U^{1/2-\beta/2}=o(XU^d).
+\]
+If needed, cover the possible $r$ by the two dyads adjacent to $X/(mq)$; their logarithms are $\gg U$.
+
+\paragraph{Interior diagonal terms.}
+For $q\le D_X$ take $W(q)=Y(q)^2$ in Lemma~\ref{marked}. The error is $O(X U^{1-a-\beta}\log U)=o(XU^d)$ by \eqref{signed}. On summing over dyads above $\sqrt x$, the positive main terms are at most
+\[
+ x\left(\frac1u+O(u^{-2})\right)\sum_{q\le x}\frac{Y(q)^2}{q-1}
+ =\frac{x}{u}\int_0^u A(v)\dd v+O(x).
+\]
+Indeed \eqref{partial} applies to the coefficients $Y(q)^2$ as an identity, and $A(u)\ll 1+u$.
+
+\paragraph{Boundary diagonal terms.}
+Define $K(u)=\sup_{0\le w\le u} A(w)/(1+w)^d$. We will bound this quantity by an absolute constant for fixed $\beta,\beta'$. For $q>D_X$ first take $m=(p-1)/q\le U^B$, with $B$ a large constant. By \eqref{pairs} in $q$ the contribution, even with $Y(q)^2\ll U^2$, is $O_B(X\log U)=o(XU^d)$.
+
+Split the other $m\le 2e^{\sqrt U}$ into dyads $(M,2M]$, $v=\log M\ge B\log U-O(1)$. The relevant $q$ lie in a bounded number of dyads $Q\asymp X/M$ with $\log Q\sim U$. A minor issue is that extending a $q$-dyad could pass $e^u$ in the definition of $K(u)$; here $2Q\ll X/U^B< x$, so this does not occur. Use \eqref{amplified} with $H=10\log U$ for each of these intervals. The exceptional primes cost $O(X U^{-8})$ per dyad even with the trivial bound $2M$ and $Y(q)^2\ll U^2$. At all other primes use
+$\sum_{Q<q\le2Q}Y(q)^2\ll Q K(u)(1+U)^d$.
+The total, apart from the exceptional contribution, is bounded by
+\[
+ C X K(u)(1+U)^d
+ \sum_{B\log U-O(1)\le v\le 2\sqrt U}
+ \left(\frac{1+10(\log U)/v}{U}
+  +\frac1{v(1+\log(v/\log U))^2}\right)
+\]
+where $v$ runs over multiples of $\log2$. The constant $C$ can be taken independent of $B$ for large $U$. The sum is $O(1/\log B)+o(1)$ by integration. Thus for any fixed $\nu>0$ the boundary cost is at most $\nu X K(u)(1+U)^d+o(XU^d)$ on choosing $B$ sufficiently large. This is the step where control of sparse large moduli is needed.
+
+\paragraph{Closing the estimate.}
+Terms below $\sqrt{x}$ are negligible by \eqref{bounded}. Sum the preceding estimates over the larger dyads, use \eqref{y} and $(s+t)^2\le(1+\nu)s^2+(1+1/\nu)t^2$. We obtain
+\[
+ A(u)\le\frac{1+\nu}{u}\int_0^u A(v)\dd v
+   +(1+\nu)\nu K(u)(1+u)^d +o(u^d).
+\]
+The constants and little-oh terms are uniform over $g$. The integral divided by $u$ is at most $(1/(1+d)+o(1)) K(u)(1+u)^d$. Choose $\nu>0$ so small that $(1+\nu)(1/(1+d)+\nu)<1$. Then $A(u)/(1+u)^d\le\rho K(u)+O(1)$ for some $\rho<1$, and the bounded initial interval has uniform constants. Taking the supremum at smaller arguments yields $K(u)=O(1)$, proving the proposition.
+\end{proof}
+
+\section{The absolute-error constant}
+
+\begin{proof}[Proof of Theorem~\ref{result}]
+By \eqref{bounded} and the prime number theorem, Proposition~\ref{boot} starts at $\beta=0$. Finitely many applications reach any exponent $\beta<1$, so $A(u)\ll_\epsilon (1+u)^\epsilon$. For $p>\sqrt x$ we have $\log p\ge u/2$. Divide the square sum by $\pi(x)$ and the square of this bound, and treat smaller primes trivially. This proves \eqref{scalar}. Equation~\eqref{tail} was proved in Section~3.
+
+Choose $p$ uniformly among primes up to $x$, denote expectation by $\mathbb E$, and put $\Delta_p(q)=\nu_p(q)-c(q)$. Taking $g$ to be independent random signs on any finite set of primes and zero elsewhere in \eqref{scalar} shows by orthogonality and monotone convergence that
+\[
+ \mathbb E\sum_q|\Delta_p(q)|^2\ll_\epsilon u^{-1+\epsilon}.
+\]
+For fixed $0<\eta<1/2$, Cauchy's inequality gives
+\[
+ \mathbb E\sum_{q\le u^{1-\eta}}|\Delta_p(q)|\ll_\eta u^{-\eta/4}.
+\]
+Also $\mathbb E|\sum_q\Delta_p(q)|\ll u^{-1/4}$ by \eqref{scalar} with $g=1$. Define the deficit $B_p=\sum_q(c(q)-\nu_p(q))_+$. By nonnegativity and \eqref{asymptail},
+\[
+ B_p\le\sum_{q\le u^{1-\eta}}|\Delta_p(q)|
+        +\frac{1+o(1)}{(1-\eta)\log u}.
+\]
+In the opposite direction, $\nu_p$ is supported on at most $2u/\log2$ labels by \eqref{bounded}. For all $p\le x$, the total $c$-mass of these labels above $u^{1+\eta}$ is at most
+\[
+ \frac{2u}{\log 2}\cdot\frac{1}{u^{1+\eta}\log(u^{1+\eta})}
+ + O_\eta\!\left((\log u)^{-5/4}\right)
+ =o(1/\log u)
+\]
+by \eqref{tail}. Hence $B_p\ge(1-o(1))/((1+\eta)\log u)$ uniformly. Letting first $x\to\infty$ and then $\eta\downarrow0$ proves that $B_p\log u$ tends to one in mean absolute deviation. Finally
+\[
+ \|\nu_p-c\|_1 = 2B_p+\sum_q\Delta_p(q).
+\]
+This proves \eqref{l1}.
+\end{proof}
+
+\paragraph{Interpretation.}
+The measure $c$ has an infinite tail of mass asymptotic to $1/\log z$ above $z$. A tree at scale $x$ has only $O(\log x)$ vertices. Consequently it misses almost all limiting mass beyond $(\log x)^{1+\eta}$. Uniform second-moment control accounts for the smaller labels. This support constraint explains both the slow rate in \eqref{l1} and the factor two.
+
+
+\section{A local law for the depth of a vertex}\label{depth}
+
+Let $N_{p,j}(q)$ count vertices labelled $q$ at distance $j$ from the root. Define
+\[
+ D_{p,j}(g)=\frac1{\log p}\sum_q N_{p,j}(q)g(q),
+ \qquad P_T(j)=e^{-T}T^j/j!\quad(j=0,1,2,\ldots).
+\]
+Take $p$ uniformly among the primes up to $x$ and let $T=\log\log x$. We study the empirical depth profile of the entire tree. Its maximum depth is a separate statistic.
+
+\begin{theorem}\label{local}
+Under the assumptions of Theorem~\ref{result}, for each fixed $g$ with $|g|\le1$,
+\begin{equation}\label{llocal}
+ \sqrt T\,\mathbb E\sup_{j\ge0}|D_{p,j}(g)-c_g P_T(j)|\ \longrightarrow\ 0.
+\end{equation}
+Moreover
+\begin{equation}\label{joint}
+ \mathbb E\sum_{q,j}\left|\frac{N_{p,j}(q)}{\log p}-c(q)P_T(j)\right|
+ \ \longrightarrow\ 0.
+\end{equation}
+After division by the number of vertices, the empirical joint law approaches the product of $c/c_1$ and a Poisson law of mean $T$, in total variation in probability. The empirical distribution of $(j-T)/\sqrt T$ therefore converges weakly in probability to the standard normal law.
+\end{theorem}
+
+\begin{proof}
+For $|z|=1$, put $G_z(p)=\sum_{q,j}z^j N_{p,j}(q)g(q)$. Then
+\[
+ G_z(p)=g(p)+z\sum_{q\mid p-1}G_z(q),\qquad |G_z(p)|\le F_1(p)\ll\log p.
+\]
+Write $u=\log x$, $a=2/5$, $b=\Re z$, and
+\[
+ R_z(u)=e^{-u}\sum_{p\le e^u}G_z(p),\quad
+ I_z(u)=\int_0^u R_z(v)\dd v,\quad S_z(u)=\sum_{q\le e^u}\frac{G_z(q)}{q-1}.
+\]
+By \eqref{first} and \eqref{partial}, applied to real and imaginary parts,
+\[
+ S_z(u)=I_z(u)+O(1),\quad R_z(u)=z I_z(u)/u+E_z(u),
+ \quad E_z(u)=O(u^{-a})\quad(u\ge1).
+\]
+The constants are uniform for $|z|=1$. Solving the differential equation gives
+\[
+ I_z(u)=u^z\left(I_z(1)+\int_1^u E_z(v)v^{-z}\dd v\right).
+\]
+For $b\ge7/8$ extend the integral to infinity and call the resulting coefficient $C(z)$. It is continuous by uniform convergence and $C(1)=c_g$. Thus
+\begin{equation}\label{generatingmean}
+ S_z(u)=C(z)u^z+O(u^{1-a}),\qquad R_z(u)=z C(z) u^{z-1}+O(u^{-a}).
+\end{equation}
+For $b<7/8$, take absolute values inside the integral using $(u/v)^b\le (u/v)^{7/8}$; then $S_z(u)\ll(1+u)^{7/8}$.
+
+Set $V_z(u)=e^{-u}\sum_{p\le e^u}|G_z(p)|^2$. We have
+\begin{equation}\label{depthrec}
+ V_z(u)=\frac1u\int_0^u V_z(v)\dd v+
+ \frac1u\sum_{qr\le e^u}\frac{G_z(q)\overline{G_z(r)}}{(q-1)(r-1)}+O(u^{1-a}).
+\end{equation}
+Indeed expand the square on $(X,2X]$. The bounded root term costs $O(X)$ including its cross term since the child sum is $O(U)$. The model weights are $|G_z(q)|^2$ and $2\Re(G_z(q)\overline{G_z(r)})$ for $q<r$. Below $D_X$ use \eqref{mark} with exponent $9/20$. The errors are $O(X U^{1-9/20}\log U)$ by summing the bounds $(\log q)^2$ and $\log q\log r$ over prime dyads. The actual terms above $D_X$ cost $O(X\sqrt U)$ by \eqref{pairs}: use the boundary off-diagonal estimate of Proposition~\ref{boot} at $\beta=0$, and sum the diagonal over $m\le2e^{\sqrt U}$ with $|G_z(q)|^2\ll U^2$. Extending both model cutoffs to $x$ on dyads above $\sqrt x$ costs $O(X(1+\sqrt U+u-U))$ by Mertens, applying it first to the inner prime of a pair. The equal-prime correction to the double sum is absolutely bounded before division by $u$. Summing the dyads and using \eqref{partial} on the diagonal gives \eqref{depthrec}.
+
+For $b<7/8$ the double sum is $O(u^{15/8})$ by summing first over $r$ and then using the absolute bound on $G_z(q)$. Consequently $V_z(u)\ll(1+u)^{7/8}$. Here we use the elementary rule that if a locally bounded function $V$ satisfies
+\[
+ V(u)=u^{-1}\int_0^u V(v)\dd v+O(u^\lambda)
+\]
+for $u\ge1$ and fixed $\lambda>0$, then $V(u)=O(u^\lambda)$, by differentiating its average. The rule is uniform for uniform input bounds.
+
+For $b\ge7/8$ write the double sum as
+$\int_0^u\overline{S_z(u-v)}\dd S_z(v)$.
+Replacing the first factor by its main term in \eqref{generatingmean} costs $O(u^{2-a})$ since the total variation of $S_z$ is $O(u)$ on $[0,u]$, and the error for $S_z(v)$ is $O((1+v)^{1-a})$ down to $v=0$. Integrate by parts to replace the second factor at the same cost, using $b>0$. By the beta integral the main term is
+\[
+ K(z)u^{2b},\qquad K(z)=|C(z)|^2
+ \frac{\Gamma(1+z)\Gamma(1+\bar z)}{\Gamma(1+2b)}.
+\]
+The average of $u^{2b-1}$ is $u^{2b-1}/(2b)$. Subtract the corresponding particular solution in \eqref{depthrec} and apply the same elementary rule:
+\[
+ V_z(u)=\frac{2b}{2b-1}K(z)u^{2b-1}+O(u^{1-a}).
+\]
+At $z=1$ the leading coefficient is $c_g^2$.
+
+Set $Z_p(z)=G_z(p)/\log p$. In its first and second moments replacing $\log p$ by $u$ in the denominator costs $O(1/u)$ by \eqref{bounded} and $\sum_{p\le x}\log(x/p)\ll x/u$. The prime number theorem gives
+\[
+ \mathbb E |Z_p(z)-c_g e^{(z-1)T}|^2
+ \le\begin{cases}
+ \delta(z)e^{-2(1-b)T}+O(e^{-aT}),& b\ge7/8,\\
+ O(e^{-T/8}),&b<7/8,
+ \end{cases}
+\]
+where $\delta$ is bounded and tends to zero at $1$. Indeed the coefficient in the first line before taking absolute value is
+$2b K(z)/(2b-1)-2c_g\Re(z C(z))+c_g^2$, continuous and zero at $1$.
+
+Apply Fourier inversion with $z=e^{i\theta}$ for $-\pi\le\theta\le\pi$. The coefficient of $z^j$ in $e^{(z-1)T}$ is $P_T(j)$. The expected supremum in \eqref{llocal} is at most the integral of the square root of the last bound against $\dd\theta/(2\pi)$. Since $1-\cos\theta\gg\theta^2$, changing variables to $\sqrt T\theta$ and using dominated convergence proves \eqref{llocal}.
+
+For each fixed label $q$, use \eqref{llocal} at $g=\ind_{\{q\}}$ on $|j-T|\le R\sqrt T$. The expected sum of errors there tends to zero for fixed $R$. The expected total mass at $q$ tends to $c(q)$ by \eqref{scalar}. The complementary expected mass is therefore bounded by $c(q)/R^2+o(1)$ using the variance of the Poisson law. Send $R$ to infinity and sum over any finite set of labels. For the remaining labels use \eqref{l1} and finiteness of $c$. This proves \eqref{joint}. The normalization follows from $\nu_p(\Prime)\to c_1>0$ in probability, and the normal limit follows from the Poisson central limit theorem.
+\end{proof}
+
+
+
+\section{An infinite increasing chain}\label{markov}
+
+Write $q\prec r$ if $q\mid r-1$. The limiting measure has an exact balance law:
+\begin{equation}\label{balance}
+ c(q)=\sum_{r\succ q}c(r)>0.
+\end{equation}
+Indeed $N_p(q)=\ind_{p=q}+\sum_{r\succ q}N_p(r)$ by counting parents. Divide by $\log p$ and take expectations using \eqref{l1}. Positivity at every fixed prime follows from \eqref{tail} and the prime number theorem in the fixed progression $1\bmod q$, since
+\[
+ \sum_{\substack{r>z\\r\succ q}}c(r)\sim\frac{1}{(q-1)\log z}
+ \qquad(z\to\infty,\ q\ \text{fixed}).
+\]
+Consider the increasing Markov chain starting at any fixed prime and moving from $q$ to each $r\succ q$ with probability $c(r)/c(q)$.
+
+\begin{theorem}\label{walk}
+Under the assumptions of Theorem~\ref{result}, one can realize this chain $(Q_j)_{j\ge0}$ together with independent standard exponential random variables $(E_j)_{j\ge1}$ such that
+\[
+ \mathbb E\sum_{j\ge0}\big|\log\log Q_{j+1}-\log\log Q_j-E_{j+1}\big|<\infty .
+\]
+In particular the difference between $\log\log Q_n$ and $\sum_{j=1}^n E_j$ converges almost surely and in $L^1$.
+\end{theorem}
+
+\begin{proof}
+For a step from $q$ denote by $D(q)$ the integral over $t\in[0,\infty)$ of
+\[
+ \left|
+ \frac1{c(q)}\sum_{\substack{r\succ q\\\log r>e^t\log q}} c(r)-e^{-t}
+ \right|.
+\]
+We prove
+\begin{equation}\label{summable}
+ \sum_q(\log q)c(q)D(q)<\infty .
+\end{equation}
+First replace the $c(r)$ in the numerator by $b(r)=1/(r\log r)$ and the term $c(q)e^{-t}$ after clearing the denominator by $e^{-t}/((q-1)\log q)$. The total errors are at most
+\[
+ \sum_r |c(r)-b(r)|\sum_{q\prec r}(\log q)
+      \log\left(\frac{\log r}{\log q}\right)
+ +\sum_q (\log q)\left|c(q)-\frac{1}{(q-1)\log q}\right|.
+\]
+Both are finite by \eqref{tail}, as the inner sum is $O((\log r)(1+\log\log r))$ for $r\ge3$. Use dyads of $\log r$ and any exponent in \eqref{tail} strictly larger than one in absolute value. For $r=2$ the inner sum is empty.
+
+For the remaining comparison put $s=e^t\log q$. We claim for every fixed $0<a<1/2$ and $s$ large that
+\begin{equation}\label{wass}
+ \sum_{q\le e^s}(\log q)\left|
+  \sum_{\substack{r>e^s\\r\succ q}}\frac1{r\log r}
+       -\frac1{(q-1)s}\right|\ll_a s^{-a}.
+\end{equation}
+Linearize the absolute values with coefficients $|f(q)|\le\log q$ supported on $q\le e^s$. For each $v\ge s$, \eqref{first} gives
+\[
+ \sum_{e^s<r\le e^v}\sum_{q\prec r} f(q)
+ =\left(\frac{e^v}{v}-\frac{e^s}{s}\right)S_f(s)
+   +O_a(e^v v^{-a}+e^s s^{-a}).
+\]
+Partial summation against $e^{-v}/v$ shows that the weighted sum extended to infinity is
+\[
+ S_f(s)\int_s^\infty(v^{-2}-v^{-3})\dd v +O_a(s^{-a})
+ = S_f(s)/s+O_a(s^{-a}),
+\]
+using $S_f(s)\ll s$. This proves \eqref{wass}. Integration against $\dd s/s$ now gives \eqref{summable} by Tonelli's theorem, the bounded initial range being harmless.
+
+At each step use a fresh independent uniform random variable and the quantile functions of the conditional increment and of the standard exponential. The expected absolute difference conditional on the starting label $q$ is $D(q)$: integrating the mismatch of the two threshold indicators gives the displayed integral, since the quantile coupling makes the two threshold events nested. For a chain starting at $q_0$, each specified path to $q$ has probability $c(q)/c(q_0)$ by telescoping. There are at most $F_1(q)\ll\log q$ such paths of all lengths together. Consequently the expected total mismatch is bounded by a constant times the sum in \eqref{summable} divided by $c(q_0)$. The convergence claims follow.
+\end{proof}
+
+This chain is also the limit of the first finitely many ancestors of a uniformly sampled vertex, with the ancestors listed upwards. More precisely, sample $p\le x$ uniformly from the primes, then choose a vertex uniformly in its tree. For a prescribed string $q_0\prec\cdots\prec q_j$ the conditional probability of seeing the string beginning at that vertex is $N_p(q_j)/F_1(p)$. Each occurrence of $q_j$ supplies exactly one downward path with the prescribed labels. By \eqref{scalar} this tends to $c(q_j)/c_1$ in probability, equal to the path probability for the increasing chain started with distribution $c/c_1$. These limiting probabilities sum to one by \eqref{balance}. The theorem concerns this sampling law, which need not agree with sampling a longest path.
+
+
+
+\section{Fluctuations of the mean vertex depth}\label{fluct}
+
+The local law describes the broad profile of the depths. There is also a nondegenerate random shift on the scale of one step. For $p$ prime let
+\[
+ \overline D(p)=\frac{\sum_{q,j}jN_{p,j}(q)}{F_1(p)} .
+\]
+Let $U_i$ be independent uniform variables on $(0,1)$ and set $X_i=U_i\prod_{h<i}(1-U_h)$. These are the size-biased stick lengths for the Poisson--Dirichlet law of parameter one. Define $Z$ by the centered, finite-variance fixed point
+\begin{equation}\label{fix}
+ Z\ \stackrel{\rm law}{=}\ 1+\sum_i X_i\log X_i+\sum_i X_i Z_i ,
+\end{equation}
+where the $Z_i$ are independent copies of $Z$ independent of the lengths.
+
+\begin{theorem}\label{fluctthm}
+Under the assumptions of Theorem~\ref{result}, there exists a real constant $\beta_0$ such that for $p$ uniform among primes up to $x$,
+\[
+ \overline D(p)-\log\log p\ \Longrightarrow\ \beta_0+Z,
+ \qquad
+ \operatorname{Var}(\overline D(p)-\log\log p)
+ \ \longrightarrow\ 2-\frac{\pi^2}{6}.
+\]
+The convergence also holds in quadratic Wasserstein distance.
+\end{theorem}
+
+The recursion \eqref{fix} is related to the total path length of random recursive trees, studied for instance in \cite{df}. Here it is deduced from the actual prime labels, with no independence premise for the different branches of a Pratt tree.
+
+\paragraph{Existence of the fixed point.}
+Write $S=1+\sum_i X_i\log X_i$. The series converges in $L^2$: the bound $|x\log x|\ll\sqrt x$ and $\mathbb E X_i=2^{-i}$ imply absolute summability of the $L^2$ norms. Splitting off the first stick gives
+\[
+ S\stackrel{\rm law}{=}U+U\log U+(1-U)\log(1-U)+(1-U)S',
+\]
+where $S'$ is an independent copy. Hence $\mathbb ES=0$ and
+\[
+ \mathbb E S^2=\tfrac32\int_0^1
+ \big(v+v\log v+(1-v)\log(1-v)\big)^2\dd v=1-\frac{\pi^2}{12}.
+\]
+The last integral follows by differentiating the beta integral. Also $\mathbb E\sum_i X_i^2=1/2$. On centered laws with finite second moment, use the quadratic Wasserstein distance $W_2$ (on the line this is the $L^2$ distance between quantile functions). Couple two right sides with the same lengths and independent optimally coupled pairs. Squaring the difference gives contraction factor $1/2$ for the squared distance. Completeness follows from the closedness of nondecreasing quantile functions of mean zero in $L^2$. Thus \eqref{fix} has a unique such law with variance $2-\pi^2/6$.
+
+\paragraph{Moments at a prime root.}
+Put $c_*=c_1$, $P(p)=\sum_{q,j}jN_{p,j}(q)$ and
+\[
+ B(p)=\frac{P(p)}{c_*\log p}-\log\log p .
+\]
+We show the mean and variance of $B(p)$ tend to $\beta_0$ and $2-\pi^2/6$. First, for every fixed positive integer $k$ the companion height bound and \eqref{bounded} give
+\begin{equation}\label{depthmom}
+ \mathbb E H(p)^k \ll_k (1+T\log(2+T))^k .
+\end{equation}
+Indeed $H(p)\le O(\log x)$ everywhere, so one can take $D>k+2$ on each dyad in that bound. The difference between $B(p)$ and $\overline D(p)-\log\log p$ has $L^2$ norm $o(1)$ by \eqref{scalar}, \eqref{depthmom}, and boundedness of $\nu_p(\Prime)$. Replacing $\log\log p$ by $T$ in this comparison also costs $o(1)$ in $L^2$, using $\log(p)/u=1+o(1)$ uniformly above $x/\log^2 x$ and counting the omitted primes trivially.
+
+We use Section~\ref{depth} with $g=1$, keeping two possibly different phases. For $z=e^{i\theta}$, $w=e^{i\phi}$ close to one set $y=\bar w$, $A(z)=z C(z)$ and $Z_p(z)=G_z(p)/\log p$ as before. Uniformly in these phases,
+\begin{align}
+ \mathbb E Z_p(z)&=A(z)u^{z-1}+O(u^{-a}),\label{zmean}\\
+ \mathbb E Z_p(z)\overline{Z_p(w)}
+ &= A(z)A(y) \mathcal K(z,y)u^{z+y-2}+O(u^{-a}),\label{zmixed}\\
+ \mathcal K(z,y)&=\frac{\Gamma(1+z)\Gamma(1+y)}
+                  {(z+y-zy)\Gamma(z+y)},\qquad a=2/5.\nonumber
+\end{align}
+To see \eqref{zmixed}, replace $|G_z|^2$ by $G_z\overline{G_w}$ in \eqref{depthrec}. Both terms on the right now have multiplier $zy$, because the two child sums have factors $z$ and $y$. The bounded root and all error estimates are unchanged. The double sum before this multiplier and division by $u$ is
+\[
+ C(z)C(y)\frac{\Gamma(1+z)\Gamma(1+y)}{\Gamma(1+z+y)}u^{z+y}+O(u^{2-a})
+\]
+by the same Stieltjes calculation. The average of $u^{z+y-1}$ is $u^{z+y-1}/(z+y)$, giving the displayed coefficient after solving. The residual integral equation has multiplier $zy$ of modulus one, so the same error bound follows by absolute values and integration, or by the integrating factor $u^{-zy}$.
+
+The function $\theta\mapsto A(e^{i\theta})$ is differentiable near zero. Indeed, from the proof of \eqref{generatingmean}, $\sup_\theta|E_z(v)|\ll v^{-a}$, and $\sup_\theta|\partial_\theta^2 E_z(v)|\ll (1+\log v)^4$ for $v\ge2$ by \eqref{depthmom} and $E_z(v)=R_z(v)-zI_z(v)/v$. A first difference with step $v^{-a/2}/(1+\log v)^2$ gives $\sup_\theta|\partial_\theta E_z(v)|\ll v^{-a/2}(1+\log v)^2$. Differentiation in the integral for $C(z)$ is justified whenever $\Re z>1-a/4$ close to one.
+
+Set $W_p(\theta)=e^{-iT\theta} Z_p(e^{i\theta})$ and take $h=u^{-1/10}$. The difference quotient $(W_p(h)-W_p(0))/(ih)$ differs from $P(p)/\log p-T F_1(p)/\log p$ by $o(1)$ in $L^2$, since its pointwise error is $\ll h(H(p)+T)^2$. After division by $c_*$ the latter expression differs from $B(p)$ by $o(1)$ in $L^2$ by \eqref{scalar}. Equation \eqref{zmean} gives the limiting mean
+\[
+ \beta_0=(i c_*)^{-1}\left.\frac{\dd}{\dd\theta}A(e^{i\theta})\right|_{\theta=0},
+\]
+since $\exp((e^{ih}-1-ih)T)=1+O(h^2 T)$. In the covariance kernel from \eqref{zmean}--\eqref{zmixed}, $\mathcal K(z,1)=\mathcal K(1,y)=1$. Therefore the leading terms involving a zero phase drop out of the variance of the difference quotient. Dividing by $c_*^2$, the limit is
+\[
+ \lim_{h\to0}\frac{\mathcal K(e^{ih},e^{-ih})-1}{h^2}
+ =\partial_z\partial_y\mathcal K(1,1)
+ =1-(\log\Gamma)''(2)=2-\frac{\pi^2}{6}.
+\]
+All moment errors are $O(u^{-a}/h^2)=o(1)$, and the remaining prefactor tends to one. This proves the moment assertions.
+
+\paragraph{A subsequence of marked prime factors.}
+Consider the laws of $B(p)$ at a uniform prime $p\le x$ and let $\mathcal L$ denote their weak subsequential limits as $x\to\infty$. These laws are tight by the moment estimates. Each limit has mean $\beta_0$ and second moment bounded by the limiting second moment. For a sequence giving any one limit, pass to a further subsequence along which
+\[
+  \lambda_u=\frac1u\sum_{q\le e^u}\frac{\log q}{q-1}
+       \delta_{(\log q/u,B(q))}
+ \ \Longrightarrow\ \dd v\,\rho_v(\dd y)
+ \quad\text{on }[0,1]\times\mathbb R .
+\]
+The first marginal converges to Lebesgue measure by Mertens, and tightness follows by partial summation from the bounded second moments. For almost all $v$, the conditional measure $\rho_v$ belongs to the weakly closed convex hull of $\mathcal L$. In detail, for any fixed interval $0<s<t\le1$ the normalized restriction to $s<v\le t$ has mark marginal, up to a weakly negligible error, a mixture of prime-prefix laws at heights between $e^{su}$ and $e^{tu}$. Apply partial summation to the decreasing function $\log q/(q-1)$; the boundary contributions after division by $u$ are $O(1/u)$, and the interior weights are positive. All these prefix laws approach the compact limit set in the weak topology. This proves the assertion first for interval averages. Shrinking rational intervals and applying differentiation to a countable convergence-determining class of bounded continuous test functions proves it for almost every $v$.
+
+For a root $p\le x$ assign a distinct child $q\mid p-1$ mass $t_q=(\log q)/u$. The sum of the masses is at most one. Sample children without replacement, at step $i$ dividing each remaining mass by $1-\sum_{l<i} t_{q_l}$. Use a cemetery state for the unused probability. For every fixed $k$, the first $k$ sampled masses and marks converge jointly to
+\[
+ (X_i,Y_i)_{1\le i\le k},\qquad
+ (Y_i\mid (X_j)_j)\text{ independent with laws }\rho_{X_i}.
+\]
+Here are details. In Lemma~\ref{marked} one may replace the limit of two distinct primes in the support by any fixed number $k$. Indeed $d/\phi(d)\le 2^k$, and omitting the primes above $w$ costs $O_k(1/w)$; all other bounds there are unchanged. Take a bounded continuous test supported on the masses $v_i\ge\delta>0$, $\sum v_i\le1-\delta$. For each ordered distinct tuple of primes use the weight
+\[
+ \prod_{i=1}^k\frac{t_{q_i}}{1-\sum_{l<i}t_{q_l}}
+\]
+times the test of masses and marks, adding the at most $k!$ terms for each product $d$. This is bounded and the sum of its absolute values divided by $d$ is $O_{k,\delta}(1)$, by Mertens. On dyads above $x^{1-\delta/2}$ one has $s_d\gg_\delta U$, so \eqref{mark} gives error $o(\pi(x))$ in total. The lower range is negligible by the bounded sampling probability. Thus we may evaluate the test against $\lambda_u^{\otimes k}$ times $\prod_i(1-\sum_{l<i}v_l)^{-1}$, with repeated primes negligible because all primes in the test exceed $x^\delta$. The limiting mass density integrates to one on the open simplex by the change of variables $v_i=U_i(1-\sum_{l<i}v_l)$. Exhaustion by the indicated compact mass ranges proves the full joint convergence and loss of the cemetery event. This argument derives the needed finite-dimensional mass law directly.
+
+\paragraph{Passing the recursion to the limit.}
+The identity $P(p)=\sum_{q\mid p-1}P(q)+F_1(p)-1$ gives, in probability,
+\[
+ B(p)=1+\sum_{q\mid p-1} t_q\log t_q
+              +\sum_{q\mid p-1} t_q B(q)+o(1).
+\]
+Indeed replacing $\log p$ by $u$ costs $o(1)$ by \eqref{depthmom}. The total mass error $(1-\sum t_q)T$ tends to zero in probability by the square bound on $\log p-\log\operatorname{rad}(p-1)$ in the proof of \eqref{y}, and the prime number theorem. The normalized vertex count tends to $c_*$.
+
+For $0<\delta<1/2$, the expected sum of $t_q(|B(q)|+|\log t_q|)$ over $q\mid p-1$ with $t_q\le\delta$ is $O(\delta(1+|\log\delta|))+o(1)$. Indeed Brun--Titchmarsh \cite[Theorem 2]{mv} gives $\mathbb P(q\mid p-1)\ll1/q$ in that range, and the uniform second moment of $B$ gives $\sum_{Q<q\le2Q}|B(q)|(\log q)/q\ll1$ by Cauchy. Sum on dyads, using Mertens for the entropy part. For each child of mass at least $\delta$, the probability of both missing it and avoiding the cemetery for the first $k$ draws is at most $(1-\delta)^k$. There are at most $1/\delta$ such children and the cemetery probability tends to zero for fixed $k$. The limiting stick sequence has the analogous negligible small-mass tails by bounded second moments and the integrability of its entropy. Truncating the sums and then sending $k$ to infinity and $\delta$ to zero proves that the chosen weak limit is the law of
+\[
+ S+\sum_i X_iY_i .
+\]
+
+Let $D$ be the supremum of the $W_2$ distances from laws in $\mathcal L$ to the law of $\beta_0+Z$. It is finite. Squared distance to a fixed law is convex under mixtures and lower semicontinuous for weak convergence, so almost all $\rho_v$ also have distance at most $D$. They have mean $\beta_0$ by the uniform second-moment bound and uniform integrability of the first moments. Couple each $Y_i$ with a copy of $\beta_0+Z$ by independent conditional quantile couplings given the lengths. The conditional differences have zero means, so the chosen limit has squared distance at most $D^2\mathbb E\sum_i X_i^2=D^2/2$. It follows that $D=0$. This proves weak convergence. Convergence of the second moments to the moments of the limit proves quadratic Wasserstein convergence, also for the mean depth by the initial $L^2$ comparison. \hfill$\square$
+
+\paragraph{Status.}
+The limiting measure, depth profile, coupling and fluctuation results of this draft depend on H. The upper-bound argument of the companion draft uses no input from this note. Neither note has been peer reviewed. The normal order $e\log\log p$ of the \emph{height} is a separate problem.
+
+\begin{thebibliography}{9}
+\bibitem{fkl}
+K. Ford, S. V. Konyagin and F. Luca,
+\href{https://arxiv.org/abs/0904.0473}{Prime chains and Pratt trees},
+\emph{Geom. Funct. Anal.} \textbf{20} (2010), 1231--1258.
+\bibitem{bb}
+J. Bansemer and D. Breyer,
+\href{https://doi.org/10.5281/zenodo.24986379}{Shifted primes: further consequences of a bilinear hypothesis},
+preprint, 8 December 2026, Section 9.3.
+\bibitem{plasma}
+Plasma AI, \href{https://github.com/plasma-ai/erdos-408/blob/main/paper/totient_iterates.pdf}{The normal order of the number of iterations of Euler's function}, 2026, Sections 4 and 5.
+\bibitem{hughes}
+S. D. Hughes,
+\href{https://arxiv.org/abs/2612.15815v1}{Two-point Chowla and multiplicative functions at shifted primes},
+preprint, 9 December 2026. See Theorem 12 and Lemma 14.
+\bibitem{short}
+\emph{Short branches in prime chains and a bound for the typical height of Pratt trees}, companion research draft, 13 December 2026, Theorem 1 and Lemma 2.
+\bibitem{df}
+R. P. Dobrow and J. A. Fill, \href{https://doi.org/10.1017/S0963548399003855}{Total path length for random recursive trees}, \emph{Combin. Probab. Comput.} \textbf{8} (1999), 317--333.
+\bibitem{mv}
+H. L. Montgomery and R. C. Vaughan, \href{https://doi.org/10.1112/S0025579300004708}{The large sieve}, \emph{Mathematika} \textbf{20} (1973), 119--134.
+\end{thebibliography}
+\end{document}

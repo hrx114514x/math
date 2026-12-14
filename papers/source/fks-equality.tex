@@ -1,0 +1,86 @@
+\section{All equality cases and the minimal face}\label{equality}
+
+We now identify precisely which inequalities can be tight at $y$. Write $H^+$ for the hypergraph after deletion of labels with $x_e=0$. In the following statement a component means a connected component of its intersection graph. We count a triangle as the projective plane of line size two.
+
+Call a component \emph{saturated} in either of the following cases.
+\begin{enumerate}
+\item It consists of copies of a singleton whose $x$-values sum to one.
+\item For some $k\ge2$ its distinct edges are the lines of a projective plane of line size $k$, with total $x$-value $1/k$ on the copies of each line.
+\end{enumerate}
+A saturated component is intersecting and has $y$-mass one. Each ground point in it has $x$-load one.
+
+\begin{thm}\label{face}
+In the matching polytope the minimal face containing $y$ is given by
+\[
+ p_e=0\quad(x_e=0),\qquad
+ \sum_{e\in C}p_e=1\quad(C\text{ a saturated component of }H^+).
+\]
+On $H^+$ a nonnegative price vector $h$ satisfies
+$\max_S h(S)=h\cdot y$ if and only if it is zero off the saturated components and constant on each of them. All other positive coordinates of $y$ can therefore be increased strictly and simultaneously with the saturated components left fixed.
+\end{thm}
+\begin{proof}
+It suffices to work inside $H^+$, since imposing zeros is itself a face condition. Any supporting functional at the positive vector $y$ is nonnegative by downward closure. If $h$ is such a functional, restrict further to the edges of positive price. This preserves the optimum and equality, because deleting zero-price edges from any matching leaves its price unchanged. An empty restriction is immediate.
+
+\paragraph{Singletons.}
+By Theorem~\ref{main} a random matching of marginals $y$ on the restriction is supported on maximum-price matchings. Every such matching meets every singleton of positive price at its point, by maximality. Thus the total $y$-load at that point is one. Since $g_i<1$ for $i>1$, the $x$-load is one entirely on singleton copies. Each has positive inclusion probability, so their prices coincide. Remove these components. In what follows every edge has size at least two.
+
+\paragraph{A basic solution.}
+First take a basic $x$ on its positive support, assuming positive prices and equality there. The proof of Theorem~\ref{main} now applies with $\alpha=1$ and $z=y$. All its inequalities through the component comparison still apply, and the two ends of the comparison are both $2E$. But each unretained edge of rank $i$ gives a strictly better singleton estimate than the one used in that proof, since
+\[
+ \cost(\{e\})=A_i y_e-(i-1)y_e^2<A_i y_e .
+\]
+The partition precedes the second matching, so an unretained edge with positive probability would give a strict inequality in expectation. Hence the pivot cliques cover the entire support almost surely. Every clique has mass at most one by Theorem~\ref{main}. Their total mass is $y(\mathcal E)=\E|S|$, and their number is $|S|$. Thus each has mass exactly one almost surely.
+
+Take one such clique, with minimum edge size $k$. In the notation of Section~\ref{moments}, $\Lambda-1\le\sum_{e\in Q} A_{|e|}y_e$ by \eqref{cliquevalue}, \eqref{inside} and the capacity bound $\cost(Q)\ge Y^2-Y$. Also $\Lambda-1\ge A_k$. For $k\ge3$ this follows from Lemma~\ref{cap}, since $p_v\le g_k$. For $k=2$ use cap $2/3$. The active-cap bound in that proof is $1/3$. In the interior, $d<1/3$ would make the polynomial there strictly positive both at $(1+d)/2$ and at $2/3$, contradicting \eqref{diagonal} and the first variation on a two-edge. Since $A_i$ decreases strictly for $i\ge2$, the whole clique is $k$-uniform, with $x(Q)=R_k$.
+
+For clarity, any intersecting $k$-uniform hypergraph having fractional size greater than $k-1$ contains a projective plane. Take a maximum-size basic fractional matching on it. A positive value $u_e$ satisfies $u(\mathcal E)+(k-1)u_e\le k$, so $u_e<1/(k-1)$. Each tight row now has at least $k$ incidences, and there are at least as many tight rows as positive columns. Counting incidences forces all used rows to be tight of degree $k$. The unique solution is identically $1/k$. There are more than $k(k-1)$ columns and at most $k(k-1)+1$ by counting neighbors on a line. The resulting $k^2-k+1$ columns meet pairwise once, and counting point pairs gives a projective plane.
+
+Every set meeting all lines uses at least $k$ points by incidence counting. A hitting set of size $k$ must itself be a line. Otherwise a line through two of its points has a point outside the set, and the other $k-1$ lines through this point require $k-1$ further hitting points off that line. Hence all distinct edges of $Q$ are plane lines. Parallel copies are absent on the basic support. Since $x(Q)=R_k$, summing capacities forces every plane point to be tight already within $Q$, and all lines have value $1/k$. This also precludes any intersection between different pivot cliques. Prices are constant on each, since every line occurs with positive probability in an optimal matching and can be exchanged for any other line of the clique.
+
+\paragraph{Removing basicity.}
+Write $x$ as a positive mixture of basic solutions on the positive-price restriction. Each gives equality with the same optimum by linearity and Theorem~\ref{main}. In particular on each basic support we have a disjoint union of planes as just proved. Every choice of one line per plane is a maximum-price matching even on the full restriction.
+
+Let $k$ be the smallest size in the restriction and let $e$ be any edge of size $k$. In each basic support, $e$ must hit all lines of at least one plane. Otherwise choosing a line disjoint from $e$ in every plane gives an optimum to which $e$ can be added. All plane line sizes are at least $k$, so the hitting-set fact shows that a copy of $e$ occurs in every basic support. Consequently the distinct lines of size $k$ are identical across all supports. Their intersecting components are the same planes and each distinct line has total $x$-value $1/k$ over its copies. Every positive label occurs in some basic support. Thus no larger edge touches these planes. All their copies have the same price on each plane, since they are freely exchangeable. Remove those planes and repeat on the next size. Removal preserves the common optimality of the choices in the remainder by adjoining fixed lines from the deleted planes.
+
+All points of the identified components are saturated in $x$, so there is no additional positive edge of zero price touching them when we return to $H^+$. This proves necessity, and sufficiency follows by choosing one label per component. The minimal face is the intersection of all supporting equalities. The point $y$ is in its relative interior. The only affine restrictions on its directions are the stated equalities, since the matching polytope of $H^+$ is full dimensional and a face is cut out by its tight inequalities. This proves the simultaneous increase assertion.
+\end{proof}
+
+\begin{cor}
+There is a distribution with marginals $y$ assigning strictly positive probability to every matching of $H^+$ which uses one edge of each saturated component.
+\end{cor}
+\begin{proof}
+The indicated matchings are exactly the vertices of the minimal face. Subtract a sufficiently small positive proportion of their barycenter from $y$ and normalize the remainder. Relative interior ensures that the remainder is still in the face.
+\end{proof}
+
+\subsection{The face for integer capacities}
+
+The description has a counterpart for the polytope of edge sets of degrees at most $b_v$, with each edge used at most once. Here a singleton variable of value one has to be removed first. A larger edge of fractional value one is not removed by this rule.
+
+\begin{thm}\label{bface}
+In Corollary~\ref{capcor}, impose $p_e=0$ for $x_e=0$, impose $p_e=1$ for each singleton label with $x_e=1$, delete these labels and reduce the capacities by the forced singleton counts. Denote the residual capacities by $b'_v$. The minimal face at $y$ in the remaining polytope is cut out by exactly the following types of equalities.
+\begin{enumerate}
+\item At a point $v$ with total remaining singleton load $b'_v$, the sum of the corresponding coordinates is $b'_v$.
+\item On a saturated plane component as in Theorem~\ref{face}, all of whose points have $b'_v=1$, the sum of its coordinates is one.
+\end{enumerate}
+In particular, if every capacity is at least two and there are no singletons, then every positive $x$ maps to an interior point of the capacitated matching polytope.
+\end{thm}
+\begin{proof}
+The forced coordinates cut out a face naturally identified with the residual polytope. Remove unused ground points. In this polytope $y$ is positive and every supporting functional $h$ at it is nonnegative. Restrict to positive prices, preserving equality as before. Write $x$ on this restriction as a positive mixture of basic solutions to the fractional capacity constraints including the individual upper bounds. Each basic solution has equality for the same $h$ by Corollary~\ref{capcor}. In a basic solution retain only its positive labels.
+
+\paragraph{Singletons in a basic solution.}
+All singleton values in a basic solution giving equality are integral. Indeed, there is at most one fractional singleton at a point by a two-coordinate perturbation, and if present it makes the point tight by a one-coordinate perturbation. Temporarily remove the singleton labels of value one and consume their capacity. With a fractional singleton still at $v$, write the nonsingleton load as $B+u$ as in Section~\ref{capacities}. Necessarily $0<u<1$, the remaining capacity is $B+1$, and the singleton demand is $1-u$. In the clone construction, the probability of using the fractional slot is at most $2u/3$ because all nonsingleton ranks are at least two. Thus with probability at least $1-2u/3>1-u$ the singleton fits. Restoring it with its demand leaves a positive probability of a feasible extra insertion at $v$, even after the other points are treated. This contradicts optimality of every positive-mass outcome.
+
+\paragraph{Uncloning a plane.}
+Having removed the value-one singleton labels of the basic solution, lift the nonsingletons to the slots in Section~\ref{capacities}. Give every piece the price of its original label. Each matching projects injectively on its selected labels to a feasible capacitated matching. The fractional adjusted price is unchanged by splitting. Hence the lifted instance must have equality for this positive price vector. By Theorem~\ref{face} its components are saturated planes.
+
+No plane contains two clones of one ground point, since any two of its points lie on a common line, and no piece uses two such clones. All pieces of a given edge share one designated clone and thus belong to the same plane. They must coincide there, as within the plane each original point determines at most one clone. Hence each original nonsingleton label belongs to just one projected plane. After projection the number of planes using any $v$ is at most its capacity left after the integral singletons. Any choice of one label in each plane, with the integral singletons restored, is feasible and price-optimal by the constant-price conclusion of Theorem~\ref{face}.
+
+In fact if a plane uses $v$, the capacity there after these singletons must be one. Otherwise take two of its lines meeting at $v$. The other planes each contribute at most one line, and if the number of planes through $v$ already equals the available capacity, choose a line avoiding $v$ from one other such plane. Every plane has a line avoiding a specified point. The only point using two units in the first plane is $v$. Thus the resulting selection is feasible and has strictly greater price. We conclude that the projected planes in the basic solution are pairwise disjoint.
+
+\paragraph{Across the basic solutions.}
+If some basic solution uses a plane through $v$, then it also uses exactly $b'_v-1$ singleton labels there. No positive-price singleton at $v$ can be omitted by that solution, since choosing a plane line avoiding $v$ would allow its insertion. All those $b'_v-1$ singleton labels must be used by every basic solution. Indeed they are the full list of positive-price singletons at $v$, and any omission in another basic solution would permit insertion after choosing lines avoiding $v$. No remaining singleton has fractional value one in the original mixture. It follows that $b'_v=1$ at every point of every plane.
+
+At any point touched by positive-price singletons, no positive-price nonsingleton is therefore present. Each basic solution uses exactly $b'_v$ of these singleton labels, since otherwise an unused one could be inserted, or all would be forced in the mixture. Their total $x$-load is $b'_v$. The ordinary polytope of these labels is the unit cube cut by a single sum constraint, by the same perturbation argument as before. All the remaining singleton coordinates are strictly between zero and one, so a supporting price is constant on the labels at that point.
+
+The nonsingleton part now has unit capacities on its entire positive-price support, and Theorem~\ref{face} applies. All identified groups use the full fractional capacity at their points, so restoring the positive labels of zero price cannot add incidences there. This proves necessity of the description. The listed equations are supporting equalities by feasibility, and they imply every supporting equality just obtained. This proves the theorem.
+\end{proof}

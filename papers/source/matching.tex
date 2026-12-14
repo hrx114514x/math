@@ -1,0 +1,409 @@
+\documentclass[11pt]{article}
+\newcommand{\shorttitle}{Matching in hypergraphs with two edge sizes}
+\input{notes-style}
+\hypersetup{pdftitle={Weighted matching in hypergraphs with two edge sizes and a counterexample to local rounding}}
+\begin{document}
+\opening{EXTREMAL COMBINATORICS}{Weighted matching in hypergraphs with two edge sizes and a counterexample to local rounding}
+
+\noindent\textbf{Abstract.}
+We prove the weighted Füredi--Kahn--Seymour bound for hypergraphs with at most two distinct edge sizes. A distribution supported on matchings of maximum auxiliary weight provides exchange inequalities for induced paths and for simultaneous replacement of several blocking edges. The remaining inequalities reduce to finitely many exact comparisons of rational numbers and quadratic extrema. We also disprove the stronger local rounding conjecture of Bansal and Harris by a linear hypergraph with edge sizes ten and sixteen. In our examples the fractional optimum is unique and every edge fails the proposed selection rule. This is an independent approach to the two-size case. The companion manuscript \texttt{fks.pdf} treats arbitrary edge sizes.
+\section{Statement and a critical point}
+
+Write $R_i=i-1+1/i$, $g_i=1/R_i$. A fractional matching is a nonnegative vector $x$ with $\sum_{e\ni v}x_e\le1$ for each vertex $v$.
+
+\begin{thm}If every edge of a finite hypergraph has size in $\{k,\ell\}$, where $1\le k\le\ell$, then for every fractional matching $x$ there is a random matching $S$ such that
+\[
+ \Pr(e\in S)=g_{|e|}x_e
+\]
+for all edges. In particular, for all nonnegative weights $w$ there exists a matching of adjusted weight $\sum_{e\in S}R_{|e|}w_e$ at least the optimum fractional weight.
+\end{thm}
+
+The final assertion follows by averaging at a fractional optimum. This is the two-size case of \cite[Conjecture 1.1]{FKS}, also stated in marginal form in \cite[Conjecture 1.1]{BH}. Uniform hypergraphs are classical. Theorem 3.4 of \cite{BH} gives an approximate result for two adjacent sizes. We prove the exact bound for all pairs of sizes, without assuming the stronger local selection rule proposed there. Section 8 exhibits its failure. Edge labels may distinguish parallel edges. All edges are nonempty.
+
+Suppose a counterexample has the fewest possible edges. We may choose an extreme fractional matching $x$ for which $y_e=g_{|e|}x_e$ lies outside the convex hull of matching indicators, by convexity. Every $x_e$ is positive by minimality. On tight vertices the incidence columns are linearly independent, since otherwise we could perturb $x$ a little in both directions. In particular for any set of edges $F$ at least $|F|$ tight vertices meet $F$. Also
+\[
+ \sum_e (|e|x_e-1)\ge0. \tag{1}
+\]
+
+Let $0<\alpha<1$ be maximal with $z=\alpha y$ in the matching hull. A supporting hyperplane at $z$ is given by maximizing some nonzero functional $h$. The hull is full dimensional and down-closed, so $h\ge0$ since each positive coordinate at $z$ can be decreased. If any coefficient vanishes, deleting that edge preserves the strict violation of the supporting inequality by $y$, which is impossible. Take a random matching $S$ with marginals $z$. Every matching in its support maximizes $h$ and is maximal.
+
+Let $B(e)$ be the closed neighborhood of $e$ in the intersection graph, including $e$. Write $x(A)=\sum_{e\in A}x_e$, and similarly for other vectors. Use the following notation for an edge of size $i$:
+\[
+ X_e=x(B(e)),\quad \Omega_e=i-(i-1)x_e-X_e\ge0,
+ \quad \delta_e=y(B(e))-1>0,\quad \varepsilon_e=z(B(e))-1\ge0.
+\]
+The first inequality follows from the capacities on $e$, the other two from $|S\cap B(e)|\ge1$. In particular no singleton edge is possible.
+
+Let $K,L$ be the small and large edges respectively, when both sizes occur. Put
+\[
+\begin{gathered}
+ r=R_k,\quad s=R_\ell,\quad p=1/r,\quad q=1/s,\quad d=s-r,\\
+ \theta=r/s,\quad\eta=1-\theta,\quad
+ c_1=(k-1)/k,\quad c_2=(\ell-1)/\ell.\end{gathered}
+\]
+We use $W=\sum_{e\in K,f\in L,\,f\in B(e)} x_e x_f$, counting each mixed pair just once.
+
+\section{An energy identity and adjacent sizes}
+
+For any size $i\ge2$ put $a_i=(i-1)g_i$ and $\beta_i=i^2/a_i=i^2+i/(i-1)$. In a single-edge sum below $i$ denotes $|e|$. Define
+\[
+ Q=\sum_e\beta_i x_e\delta_e,\qquad A=\sum_e\beta_i y_e\Omega_e,
+ \qquad V=\sum_e (i x_e-1)^2.
+\]
+Since
+\[
+ \delta_e=-a_i(x_e-1/i)-g_i\Omega_e+
+        \sum_{f\in B(e)}(g_{|f|}-g_i)x_f,
+\]
+multiplication by $\beta_i x_e$ and summation give
+\[
+ Q+A+V+\sum_e (i x_e-1)=(\beta_\ell-\beta_k)(p-q)W. \tag{2}
+\]
+The right side is zero for a single size, contradicting (1) and $Q>0$. Hence $k<\ell$ and $W>0$.
+
+For completeness we include the adjacent case. When $\ell=k+1$, set
+\[
+ \lambda=\frac{a_k+a_\ell}{2k\ell},\quad
+ F_i(t)=\frac{a_i}{i}t(t-1/i)+\frac\lambda i,\quad
+ T_i(t)=\frac{a_i}{i^2}t+\frac\lambda i-\frac{a_i}{i^3}.
+\]
+Both quadratics dominate both lines. For the same index this is tangency. For the cross differences $F_\ell-T_k,F_k-T_\ell$, multiply the discriminants by $-k^2\ell^2(k^2-k+1)^2(\ell^2-\ell+1)^2$. With $u=k-2$ the results are respectively
+\[
+ 3u^4+26u^3+81u^2+102u+39,\qquad
+ 3u^4+22u^3+61u^2+74u+31.
+\]
+The intercepts of $T_k,T_\ell$ are respectively negative and positive, by substitution. In particular $F_i(t)\ge0$ for $t\ge0$. At a tight vertex of degree at most $k$ sum $T_k$ over its incident variables, and at larger degree sum $T_\ell$. Either gives at least $\lambda$, since $i T_i(1/i)=\lambda$. There are at least as many tight vertices as edges, whence
+\[
+ \sum_e a_i x_e(x_e-1/i)\ge0 .
+\]
+But interchanging sums in $\sum_e x_e\delta_e$ gives exactly the negative of this last sum minus $\sum_e y_e\Omega_e$, a contradiction. We may assume $\ell\ge k+2$.
+
+\section{A path inequality}
+
+For $e\in K$ we have
+\[
+ 1<pX_e-(p-q)x(B(e)\cap L)
+ \le p(k-(k-1)x_e)-(p-q)x(B(e)\cap L).
+\]
+Thus $x_e<1/k$ and
+\[
+ x(B(e)\cap L)\le c_1s(1-kx_e)/d. \tag{3}
+\]
+
+Set $m_e=|S\cap B(e)|$ and $t_{ef}=\Pr(m_e\ge2\mid f\in S)$ for $f\in B(e)$. Then
+\[
+ \sum_{f\in B(e)} z_f t_{ef}\le 2\varepsilon_e\le 2\alpha\delta_e,
+ \tag{4}
+\]
+since $m\mathbf 1_{m\ge2}\le2(m-1)$ on positive integers.
+
+For an induced path $e,f,g$ with $e\in K$, $f,g\in L$ and $g\notin B(e)$,
+\[
+ 1\le t_{ef}+t_{gf}+t_{fe}.
+\]
+Indeed when $h_f<h_e+h_g$ and $f$ is selected, $e,g$ cannot both have $f$ as sole blocker, by a two-for-one exchange. Otherwise $h_f>h_e$ and $t_{fe}=1$ by a one-for-one exchange. The ordered pair types in these three terms are disjoint. Multiplying by $x_e x_f x_g$ and summing the paths costs at most $2\ell s\sum x_e\delta_e$, since the unused endpoint contributes at most $\ell$ and (4) bounds the remaining ordered pairs.
+
+For $e\in K,f\in L$ meeting each other, the identity $X_e=r(1+\delta_e)+(d/s)x(B(e)\cap L)$ and its counterpart at $f$ give
+\[
+ X_f-X_e\le r\delta_f+(d/s)x((B(f)\setminus B(e))\cap L).
+\]
+The weighted sum over these pairs with factors $x_e x_f$ is therefore at most
+\[
+ (2\ell d/\beta_k)Q_K+
+       (\ell(2s-r)/\beta_\ell)Q_L,
+\]
+where subscripts restrict sums to the corresponding class. Choose
+\[
+ U\ge \max\{1,2\ell d/\beta_k,\ell(2s-r)/\beta_\ell\}.
+\]
+To bound $d$ from the comparison of $X_f$ and $X_e$ one must add at most
+\[
+ \Omega_f+c_1(1-kx_e)+c_2(\ell x_f-1)_+ .
+\]
+The weighted cost of the first term is at most $A$, since $\beta_i g_i\ge i$. For the second, $w_e=x_e x(B(e)\cap L)$ has sum $W$ and maximum at most $c_1 s/(4kd)$ by (3). Its cost is therefore at most $c_1\sqrt{V_K W c_1 s/(4kd)}$.
+
+For the third term set $t=\ell x_f-1\ge0$ on the terms involved. Then $w_f=x_f x(B(f)\cap K)\le(1+t)(1-a(1+t))$, where $a=c_2/\ell$. For any $b>0$, the nonnegative square $(t-b w_f)^2$ yields
+\[
+ c_2 t w_f-U t^2
+ \le w_f\big[(c_2-2Ub)t+U b^2(1+t)(1-a(1+t))\big]\le w_f J,
+\]
+where
+\[
+ J=U b^2(1-a)+\frac{(c_2-2Ub+U b^2(1-2a))^2}{4U b^2a}.
+\]
+Thus the last term costs at most $UV_L+JW$. Combining these estimates with (2), using $V=V_K+V_L$ and completing the square in $\sqrt{V_K}$, gives the necessary condition
+\[
+ 1\le U\frac{\beta_\ell-\beta_k}{rs}
+       +\frac1d\left(J+\frac{c_1^3s}{16kdU}\right). \tag{P}
+\]
+
+\section{Replacing many blockers simultaneously}
+
+Set $c=1-c_1/d>0$. By (3), $z(B(e)\cap L)\le1-c$ for small $e$. For a fixed matching $S$ in the support and each $f\in S\cap L$ let
+\[
+ C_f=\{g\in L:S\cap B(g)=\{f\},\ h_g=h_f\}.
+\]
+These sets are disjoint cliques. Two nonadjacent members would improve the matching by replacing $f$. Put
+\[
+ U_f=1-z(C_f)\ge0,\qquad
+ V_f=\sum_{g\in C_f}z_g\,\xi_g.
+\]
+Here either $\xi_g=\varepsilon_g$ or $\xi_g=(z(B(g)\cap L)-1)_+$ is permitted. In both cases the total $z$-mass of the large neighbors of $g$ outside $C_f$ is at most $U_f+\xi_g$. Write
+\[
+ M=1/c,\qquad N=1/c^2,\qquad b_f=\min\{1,M U_f+N V_f\}.
+\]
+
+\noindent\textbf{Claim.} If a small edge $e$ has no selected small blocker, the sum of $b_f$ over its selected large blockers is at least one.
+
+Suppose the sum is below one, using indices $i$ to enumerate those blockers. None of the charges is truncated. Write $u_i=U_i/c$, $v_i=V_i/c^2$, $a'_i=1-u_i>0$. The alternatives in $C_i\setminus B(e)$ have mass at least $c-U_i$. Retain a submeasure of $z/c$ on these alternatives of mass exactly $a'_i$. Let $w_{ij}$ be the product mass of conflicting pairs between the retained measures in groups $i,j$. Then
+\[
+ \sum_{j\ne i} w_{ij}\le a'_i u_i+v_i.
+\]
+Draw one candidate independently from each group according to its normalized measure. Choose $i$ maximizing $v_i/a'_i$. The probability of any conflict is at most
+\[
+ \sum_{j<j'}\frac{w_{jj'}}{a'_j a'_{j'}}
+ \le\frac1{a'_i}\sum_{j\ne i}\frac{\sum_{j'\ne j}w_{jj'}}{a'_j}
+ \le\frac1{a'_i}\sum_{j\ne i}(u_j+v_j/a'_j)<1 .
+\]
+The middle comparison is exact for pairs meeting $i$, and for other pairs uses $a'_j+a'_{j'}\ge1\ge a'_i$. The strict inequality follows because $\sum u_j<1$ implies $v_i/a'_i\ge\sum_j u_j v_j/a'_j$, so $\sum_{j\ne i} v_j/a'_j\le\sum_j v_j$. We assumed $\sum_j(u_j+v_j)<1$. A conflict-free choice replaces the blockers, preserves their weights, avoids the rest of $S$, and allows insertion of $e$. This proves the claim.
+
+Put $\pi_f=\mathbb E(b_f\mid f\in S)$ for $f\in L$. For intersecting large edges $f,g$, the conditional probability of $g\notin C_f$ given $f\in S$ is at most $t_{gf}+t_{fg}$. For equal weights use the sole-blocker definition. For unequal weights a lighter edge cannot be the sole blocker of a heavier one. By (4) and $U_f=z(B(f)\setminus C_f)-\varepsilon_f$,
+\[
+ \mathbb E\sum_{f\in S\cap L} U_f
+ \le \alpha^2 p q W+3\sum_{f\in L} z_f\varepsilon_f .
+\]
+Disjointness of the cliques also gives $\sum_{f\in S\cap L}V_f\le\sum_{f\in L}z_f\xi_f$. Hence
+\[
+ \sum_{f\in L} x_f\pi_f
+ \le M\alpha p W+3M\sum_{f\in L}x_f\varepsilon_f
+                         +N\sum_{f\in L}x_f\xi_f. \tag{5}
+\]
+
+\section{The small-edge constraints}
+
+At each vertex incident with small edges write $n$ for their number and define
+\[
+ A_v=\sum_{e\in K:v\in e}x_e,\quad Y_v=1-A_v,\quad
+ B_v=\sum_{f\in L:v\in f}x_f\pi_f,\quad v'=\theta B_v.
+\]
+Below $A,Y,v'$ refer to these vertex quantities, so $A$ no longer denotes the energy term in Section 2. Write $D=\sum_{e\in K}(1-kx_e)>0$. The tight-row rank bound for the small columns gives $D\le\sum_v Y_v$. The claim and a union bound, followed by division by $\alpha p$, give for each $e\in K$
+\[
+ c_1(1-kx_e)>\sum_{v\in e}(Y_v-\theta B_v).
+\]
+Indeed the small-neighbor mass in $x$ is at most $k-(k-1)x_e-\sum_{v\in e}Y_v$. We conclude that
+\[
+ \sum_v n(Y-v')<c_1D\le c_1\sum_vY,
+ \quad 0\le v'\le\theta Y,
+ \quad v'\ge 1/k+((k-1)/n-1)A, \tag{6}
+\]
+where the last bound comes from summing only the inequalities of the $n$ edges at this vertex. If $\theta\le 1/k$, then $n(Y-v^\prime)\ge c_1Y$ for every vertex, contradicting the strict inequality in (6). Hence $\theta>1/k$. For $n<k$,
+\[
+ A\le A_n:=\frac{n(\theta-1/k)}{k-1-n+n\theta}.
+\]
+For $n\ge k$ just use $A\le1$.
+
+For $f\in L$ let $t_f=\ell x_f-1$ and $b_0=c_2q/\ell$. By (1), $\sum_{f\in L}t_f\ge D$. Write $W_f=x(B(f)\cap K)$. The neighborhood bound at $f$ implies
+\[
+ x_f\varepsilon_f\le\alpha\big((p-q)x_f W_f-b_0(t_f+t_f^2)\big).
+ \tag{7}
+\]
+Indeed $\delta_f\le(p-q)W_f-(\ell-1)q(x_f-1/\ell)$.
+
+\section{Two ways of summing the charges}
+
+In each argument we seek a function $F_v$ and $P>0$ satisfying
+\[
+ \sum_v(F_v-v')\ge P c_1 D. \tag{8}
+\]
+By (6) this is impossible if for some $\lambda\ge0$,
+\[
+ F_v-v'-(P+\lambda)n(Y-v')+\lambda c_1 Y\le0\quad\text{at all vertices}. \tag{9}
+\]
+
+\subsection{Coarse estimate}
+
+Choose $\xi_f=\varepsilon_f$ and put
+\[
+ G=3M+N,\qquad R=\ell q(M+G\eta),\qquad P=\theta G c_2 q/c_1.
+\]
+Then (8) holds with $F_v=R A Y$. Indeed, bound $\sum B_v$ by $\ell\sum x_f\pi_f$, substitute (5) and (7), drop the negative squares, use $\sum t_f\ge D$, and bound $W\le\sum AY$. The overall factor $\alpha$ on the resulting upper bound can be dropped since its left side is nonnegative.
+
+Put $T=v'/Y$ at vertices with $Y>0$. For $n<k$, $A\le n(T-1/k)/(k-1-n+nT)$ by (6). To ensure (9) it suffices that
+\[
+ \max\left(0,\frac12-P,1-R/k-P,
+                  \frac{R-\theta-kP\eta}{k\eta-c_1}\right)
+ \le \frac{\theta+P\eta}{\theta-1/k}-\frac{R}{k-2+\theta}. \tag{D}
+\]
+Indeed take $\lambda$ in the indicated interval. After division by $Y$, the upper bound in (9) is largest at $T=\theta$. For $n\ge2$ this follows from $P+\lambda\ge1/2$, and for $n=1$ the derivative of the bound for $A$ is at least $1/k$, as $(k-1)^2/(k(k-2+T)^2)\ge1/k$ for $0\le T\le1$. At $T=\theta$ the bound for $A$ is convex in real $n\in[1,k]$ and equals one at $k$. Thus only $n=1,k$ need checking, giving the remaining two restrictions on $\lambda$. For $n>k$ the left side of (9) divided by $Y$ decreases with $n$ at fixed $A,T$. The case $Y=0$ is immediate. Note $k\eta>c_1$ when $\ell\ge k+2$.
+
+\subsection{Retaining the number of mixed vertices}
+
+Use $\xi_f=(z(B(f)\cap L)-1)_+$. This gives
+\[
+ x_f\xi_f\le\alpha b_0(t_f^--(t_f^-)^2),\qquad t_f^-=\max(-t_f,0),
+\]
+by the capacity bound on the large neighbors alone. Put
+\[
+ R=\ell q(M+3M\eta),\qquad P_0=3M\theta c_2q,\qquad Q_0=N\theta c_2q .
+\]
+Choose $\nu\ge Q_0$ with $(\nu-\theta/\ell)^2\le4P_0\theta/\ell$, and put $P=(P_0+\nu)/c_1$. Let $m_f$ be the number of vertices of $f$ incident with small edges. Using $\sum_v B_v=\sum_f m_f x_f\pi_f$, (5) and (7) give
+\[
+ \sum_v v'+(P_0+\nu)D\le R W
+ +\sum_{f\in L}\left[\Phi(t_f)-\theta x_f\pi_f(\ell-m_f)\right], \tag{10}
+\]
+where
+\[
+ \Phi(t)=\nu t-P_0t^2+Q_0(t^--(t^-)^2).
+\]
+In detail, first multiply (5) by $\theta\ell$ and substitute the two bounds on excesses. Drop the common $\alpha$ from the nonnegative right side. Subtract the missing-incidence cost $\theta\sum_f x_f\pi_f(\ell-m_f)$ and use $\sum t_f\ge D$.
+
+We distribute the last sum of (10) over the $m_f$ mixed vertices of each $f$. For $t_f\ge0$ we have $\Phi(t_f)\le\theta x_f$ by the chosen discriminant bound, and $m_f\ge1$ by strict positivity of $\delta_f$. An upper charge at each such vertex is
+\[
+ \theta x_f(1-\pi_f+\pi_f/\ell).
+\]
+Indeed $1-(\ell-m)\pi\le m(1-\pi+\pi/\ell)$ for $1\le m\le\ell$, as is seen at both endpoints $\pi=0,1$.
+
+For $t_f<0$ one has $\Phi(t_f)\le0$. Charge zero except at incident vertices with $Y<1/\ell$, where necessarily $-t_f\ge1-\ell Y=:h>0$. At each such vertex we may charge at most
+\[
+ -[(\nu-Q_0)h+(P_0+Q_0)h^2]/\ell ,
+\]
+since the nonnegative loss is increasing with $-t_f$ and there are at most $\ell$ mixed vertices. If $m_f=0$ dropping the whole term is valid.
+
+Finally count $W$ by summing $A$ times the actual large-edge load at each vertex, an upper bound even with multiple intersections. We get (8) for
+\[
+ F_v=\begin{cases}
+ R A Y+\theta Y-v'+v'/\ell, &Y\ge1/\ell,\\
+ \max\left\{0,R A Y-[(\nu-Q_0)h+(P_0+Q_0)h^2]/\ell\right\},
+ &Y<1/\ell .
+ \end{cases} \tag{O}
+\]
+For the first line one may use the displayed nonnegative upper charge on every incident large edge. For the second, if such an edge exists it has negative $t_f$ and supplies the indicated loss. If none exists the local contribution is zero.
+
+When $k(P+\lambda)\ge2$ inequality (9) for $n\ge k$ is most restrictive at $n=k$ and $v'=\theta Y$. For $n<k$ take $0\le A\le A_n$ and check both endpoints of (6) for $v'$ by affinity. On either side of $A=1-1/\ell$ this leaves only concave quadratics or affine functions of $A$ after testing both parts of the maximum. Checking the stationary point clipped to each interval or the endpoints for affine pieces suffices.
+
+\section{Parameter coverage}
+
+For $k\ge40$, $\ell/k\le5/4$, choose $U=3/2$ in (P). The permitted lower endpoint is at most $6/5$, since $2\ell d/\beta_k\le5/8$ and $\ell(2s-r)/\beta_\ell\le2-k/\ell$. A simpler version of (P) replaces $J$ by $c_2^2/[4(U-c_2)]$. Indeed $w_f\le 1+t$, so writing $w_f=\min(x_f,1/\ell)x(B(f)\cap K)+(t/\ell)x(B(f)\cap K)$, the second part costs at most $c_2 t^2$ while the first sums by Cauchy--Schwarz to at most $c_2\sqrt{V_L W}$. Completing the square proves the replacement. We may also use $w_e\le1$ in the small term. Thus a necessary inequality is
+\[
+ 1\le U\frac{\beta_\ell-\beta_k}{rs}
+      +\frac1{4d}\left(\frac{c_1^2}{U}+\frac{c_2^2}{U-c_2}\right).
+\]
+For $\ell-k\ge3$, bound the ratio by $(9/20)(40/39)^2$ and use $d\ge3(1-1/1600)$. For gap two, use $(21/20-20/21)(40/39)^2$ and $d\ge2(1-1/1600)$. The bounds follow from $\beta_\ell-\beta_k\le\ell^2-k^2$ and $R_i\ge39i/40$. Both substitutions make the right side strictly less than one.
+
+For $k\ge40$, $\ell/k>5/4$ use Section 6.1 with $\lambda=7/10$. Here $c>9/10$, $\eta>1/5$ and
+\[
+ R\le(40/39)\left(\tfrac{10}9+\left(\tfrac{10}3+\tfrac{100}{81}\right)\eta\right).
+\]
+This gives $R/k<3/10$. The $n=1$ endpoint follows from $A_1\le\theta/k$ and $R/k<1-\lambda$. At $n=k$ it suffices that $R\le\theta+\lambda(k\eta-c_1)$, immediate from the displayed estimate and $\eta>1/5$. These verifications give (9) by the same endpoint argument.
+
+For all $k$, if $\ell\ge k^2$ then $\theta\le1/k$, excluded by (6). The remaining finite comparisons for $2\le k\le39$, $k+2\le\ell\le k^2$ are given by the accompanying exact-arithmetic certificate \texttt{check\_two\_rank.py}. It uses only the Python standard library and integer fractions, with no solver or floating-point comparison. Of 19,722 rank pairs, 741 are excluded by $\theta\le1/k$, 65 by (P), 18,893 by (D), and 23 by (O) with explicit rational $\lambda,\nu$. The program computes the needed extrema over the entire continuous intervals. It does not sample hypergraphs or restrict their order. This completes the proof. \hfill$\square$
+
+\section{The stronger local rounding statement fails}
+
+For a fractional matching $x$ call $w_x(e)=\sum_{f\in B(e)}g_{|f|}x_f$ its closed-neighborhood mass at $e$. Conjecture 2.4 of \cite{BH} asserts that in any nonempty instance with a basic fractional matching some edge has $w_x(e)\le1$. This property would suffice for the original conjecture via deletion and reinsertion. We show that it can fail even for two edge sizes, where the original conclusion holds by the theorem just proved.
+
+\begin{thm}
+There is a linear hypergraph with edge sizes $10$ and $16$ and a positive basic fractional matching satisfying $\min_e w_x(e)=1+22/65793$. The objective with weights $w(e)=|e|$ has this point as unique optimum.
+\end{thm}
+
+\subsection{Removing multiplicities by a cyclic construction}
+A template is a square nonnegative integer matrix $A$ with rows representing vertex types and columns representing edge types. Each entry specifies a number of distinct incidence slots. Write $k_j$ for the sum of column $j$, assume $k_j\ge2$, and suppose that $A$ is nonsingular over $\mathbb Q$ and $A x=\mathbf 1$ with $x>0$. For $y_j=g_{k_j} x_j$, put
+\[
+ b_j=(A^\top A y)_j-(k_j-1)y_j.
+\]
+Then some finite linear hypergraph has an invertible incidence matrix, with a basic fractional matching obtained by repeating these values and with closed-neighborhood masses exactly $b_j$ on copies of type $j$.
+
+\noindent\emph{Proof.} Give all slots distinct labels $2^u$ for $u=0,\ldots,T-1$, where $T=\sum_{ij}A_{ij}$. Take any prime $P>2^T$ not dividing $\det A$. Replace each point and each edge by a fibre indexed by $\mathbb Z/P$. A slot labelled $s$ at $(i,j)$ connects edge $(j,r)$ to vertex $(i,r+s)$ for each $r$. Distinct slots of a common cell give distinct incidences. Two different edges meeting at a vertex determine an ordered pair of different slots whose label difference is their index difference. Such a nonzero difference determines its ordered pair uniquely. Indeed, $P>2^T$ makes equality of signed differences modulo $P$ into equality over the integers, and unique factorization of $2^a-2^b$ into a power of two and an odd number gives $\{a,b\}$ and the sign fixes their order. A fixed pair of slots gives at most one common point to the two specified edges. Hence the lift is linear.
+
+For invertibility, identify a fibre over $\mathbb F_P$ with $R=\mathbb F_P[t]/(t^P-1)=\mathbb F_P[t]/((t-1)^P)$. The lifted operator is represented over $R$ by replacing each slot $s$ by $t^s$ and adding in each cell. At $t=1$ its determinant reduces to $\det A\ne0$ in $\mathbb F_P$. Thus the determinant is a unit in $R$ by the finite geometric series for a nilpotent perturbation of a unit. The lifted operator is invertible over $\mathbb F_P$, hence over $\mathbb Q$. Every vertex is tight by construction. The matching is basic since the tight equations have a unique solution. Counting the $y$-mass along all points of an edge counts each other neighbor exactly once by linearity, while the edge itself is counted $k_j$ times. This gives $b_j$. $\square$
+
+\subsection{A nonsingular template}
+
+Use the following column types with their proposed fractional weights.
+
+\begin{center}\begin{tabular}{lccc}
+\toprule
+Columns & Number & Column sum & Weight\\
+\midrule
+$X_1,\ldots,X_4$ & 4 & 10 & $20/360$\\
+$H_1,\ldots,H_8$ & 8 & 16 & $25/360$\\
+$L_1,\ldots,L_7$ & 7 & 16 & $23/360$\\
+$Z_1,\ldots,Z_{11}$ & 11 & 16 & $24/360$\\
+\bottomrule
+\end{tabular}\end{center}
+Specify each row of $A$ as a formal linear combination of its columns. For example, $9X_1$ denotes nine slots in column $X_1$ of that row.
+
+\begin{itemize}
+\item Two pure small rows are $9X_1+9X_2$ and $9X_3+9X_4$.
+\item Four mixed rows are
+\[
+ X_1+3H_8+3H_1+2L_1+3Z_{10}+3Z_{11},
+\]
+\[
+ X_i+3H_{2i-2}+3H_{2i-1}+L_{2i-2}+L_{2i-1}
+       +2\sum_{j=3i-5}^{3i-3}Z_j
+ \qquad (2\le i\le4).
+\]
+\item Nine rows are $14Z_j+Z_{10}$ for $1\le j\le 3$ and $14Z_j+Z_{11}$ for $4\le j\le9$.
+\item Fourteen rows, in two cyclic lists with $L_8=L_1$, are
+\[
+ 7H_i+7L_i+Z_{10},\qquad
+ 6H_i+H_8+7L_{i+1}+Z_{11}
+ \qquad (1\le i\le7).
+\]
+\item The last row is $6H_8+\sum_{i=2}^7 L_i+3Z_{10}$.
+
+\end{itemize}
+Each mixed row has one $X$, six $H$, two $L$, and six $Z$ slots. Every pure large row has fifteen slots with equal counts of $H$ and $L$. These facts give $Ax=\mathbf 1$. The displayed sums also give exactly the column sums in the table. The mixed incidence counts are one for every $X$, three for every $H$, two for $L_1$ and one for each other $L$, and three for $Z_{10},Z_{11}$ and two for each other $Z$.
+
+\paragraph{Nonsingularity.}
+
+In the homogeneous system $A u=0$, use the column symbols for the coordinates of $u$, and put $s=Z_{10}$. Eliminating $H_i$ in the cyclic lists shows that $7L_{i+1}-6L_i$ is independent of $i$. Since $(6/7)^7\ne1$, all seven $L_i$ have a common value $L$. The two lists and the last row then give
+\[
+ H_i=-L-s/7\quad(i\le7),\qquad H_8=-L-s/2,
+ \qquad Z_{11}=19s/14.
+\]
+The nine pure $Z$ rows give $Z_1=Z_2=Z_3=-s/14$ and $Z_4=\cdots=Z_9=-19s/196$. Substitution in the mixed equations yields
+\[
+ X_1=4L-36s/7,\quad X_2=4L+9s/7,\quad
+ X_3=X_4=4L+141s/98.
+\]
+Since both $X_1+X_2$ and $X_3+X_4$ vanish, subtracting gives $330s/49=0$. Thus $s=L=0$, proving nonsingularity.
+
+\paragraph{All edges are stuck.}
+
+Set $p=10/91$ and $q=16/241$, the two discount factors. At a pure point the discounted load is $p$ or $q$ respectively. At a mixed point it is $q+(p-q)/18$. The lifting lemma now gives the following exact values for $w_x(e)-1$.
+
+\begin{center}\begin{tabular}{lcc}
+\toprule
+Type & Mixed incidences $r$ & Surplus\\
+\midrule
+$X$ & 1 & $10p-9p/18-(p-q)17/18-1=9/3133$\\
+$H$ & 3 & $22/65793$\\
+$L$ & 1 & $68/65793$\\
+$L$ & 2 & $227/65793$\\
+$Z$ & 2 & $15/21931$\\
+$Z$ & 3 & $68/21931$\\
+\bottomrule
+\end{tabular}\end{center}
+For any large type of weight $x_j$ the quantity is $16q-15qx_j+r(p-q)/18-1$. All surpluses are positive. This proves the theorem.
+
+Taking the positive objective $w(e)=|e|$ makes the fractional solution the unique optimum, since its value equals the number of vertices and any optimum must saturate all vertices. Thus Algorithm 1 of Bansal--Harris enters its error branch at the first call, independently of tie breaking.
+
+
+\paragraph{A smaller witness.}
+An independent template with the same local counts is supplied as \texttt{base.json} and \texttt{voltage.json}. The cyclic group has order $149$. The determinant is $23461280640\equiv49\pmod {149}$, so the same ring argument applies. The program \texttt{verify.py} tests the explicit incidences and the closed masses by exact arithmetic, and \texttt{audit\_4470.py} uses a separate integer bit-mask construction. Among $9988215$ unordered pairs of edges, exactly $483654$ intersect, each in just one vertex. There are $4470$ vertices and $4470$ edges. The hand construction above does not require this computation.
+
+\paragraph{A distribution on the smaller witness.}
+The selection obstruction can be seen alongside the requested marginals on precisely the same point. Index the columns by $j=0,\ldots,29$. Working in order, greedily choose the least offset $s_j\in\{0,\ldots,148\}$ giving an edge disjoint from all previous choices. The accompanying \texttt{witness\_sampler.py} verifies that this succeeds on the supplied instance. Take a common uniform shift $r$ in the fibre group and a common uniform variable $U\in[0,1)$ independent of $r$. Keep $(j,s_j+r)$ exactly when $U<149g_{k_j}x_j$. These thresholds are at most one. Translation preserves disjointness and each original edge has the desired probability. Splitting at the four distinct thresholds and merging the empty outcomes gives exactly $597$ atoms, recorded with rational masses in \texttt{witness\_distribution.json}.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{FKS} Z. Füredi, J. Kahn and P. D. Seymour.
+On the fractional matching polytope of a hypergraph.
+\emph{Combinatorica} 13 (1993), 167--180.
+\href{https://www.renyi.hu/~furedi/PUBS3/furedi_121_kahn_seymour_fractional_matching_polytope.pdf}{Article}.
+\bibitem{BH} N. Bansal and D. G. Harris.
+Some remarks on hypergraph matching and the Füredi--Kahn--Seymour conjecture.
+\emph{Random Structures \& Algorithms} 62 (2023), 52--67. \arxiv{2011.07097v3}.
+\end{thebibliography}
+\end{document}

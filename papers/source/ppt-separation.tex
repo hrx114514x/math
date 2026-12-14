@@ -1,0 +1,77 @@
+\section{Operational separation under fast entropy decay}\label{operational}
+
+In the clock constructions a corner of very small probability can certify failure of entanglement breaking. We next show that one can instead make a single measurement distinguish the channel from \emph{every} entanglement-breaking channel with arbitrarily small error. The construction preserves reversibility and permits arbitrarily fast relative entropy contraction, even in the presence of a reference system. We state this separately from diamond-norm closeness to a depolarizing channel, since the final tensor amplification has a different effect on that norm.
+
+For a system $A$ of dimension $D$ and any finite reference $R$ write
+\[
+ \mathfrak D_A(\rho)=D_{\rm rel}(\rho_{RA}\Vert\rho_R\otimes I_A/D)
+                   =\log D-S(A\mid R)_\rho .
+\]
+Here $D_{\rm rel}$ is quantum relative entropy and $S(A\mid R)=S(RA)-S(R)$ is conditional von Neumann entropy. We use the contraction convention in the next display to avoid possible normalization differences for logarithmic Sobolev constants.
+
+\begin{thm}\label{strongsep}
+Fix $m\ge2$, $a>0$ and $0<\eta<1$. There is a finite-dimensional primitive bistochastic quantum Markov semigroup $(\mathcal T_t)$ with Hilbert--Schmidt self-adjoint generator such that $t_{\PPT}=1$ and for all $t\ge0$ and all $\rho_{RA}$,
+\begin{equation}\label{decay}
+ \mathfrak D_A\big((\id_R\otimes\mathcal T_t)(\rho)\big)
+       \le e^{-at}\mathfrak D_A(\rho).
+\end{equation}
+One may require either of the following additional conclusions.
+\begin{enumerate}[label=(\roman*)]
+\item $\|\mathcal T_1-\Delta_D\|_\diamond<\eta$ and $\mathcal T_m$ is not EB.
+\item For every $0\le t\le m$,
+\[
+ \inf_{\Phi\ {\rm EB}}\|\mathcal T_t-\Phi\|_\diamond\ge 2(1-\eta).
+\]
+At time $m$ the maximally entangled input suffices, with one fixed test based on local product measurements and classical processing of their outcomes.
+\end{enumerate}
+The examples for (i) and (ii) may have different dimensions.
+\end{thm}
+
+\subsection{Fixing the PPT threshold}
+
+Start with a reversible example $\mathcal P_t$ from Theorem~\ref{continuous} on a space of dimension $b$, with $\mathcal P_1$ PPT and $\mathcal P_m$ not EB. Fix $\gamma>2a$ large enough that $2e^{-\gamma/2}<\eta$. Introduce a second space of dimension $l$ and let $D=b+l$. On the direct sum run the given dynamics on the first block and the semigroup
+\[
+ \mathcal B_t=e^{-ct}\id+(1-e^{-ct})\Delta_l,\qquad c=\log(l+1)+1
+\]
+on the second. More explicitly take Lindblad operators of each dynamics supported in its block, and include a dephasing generator $M(\mathcal D-\id)$ between the two blocks. The reversible generator just constructed in Section~\ref{markov} uses jumps in adjoint pairs and dephasing projections. The bath generator uses the matrix units with equal rates $c/l$. Extending these lists by zero preserves the adjoint pairing. The resulting semigroup $\mathcal V_t$ is bistochastic and symmetric. On diagonal inputs its blocks do not depend on $M$, and on off-diagonal inputs its action tends to zero as $M\to\infty$ at each fixed positive time.
+
+Add $\gamma(\Delta_D-\id)$ to the generator. The resulting semigroup is
+\begin{equation}\label{resetmix}
+ \mathcal U_t=e^{-\gamma t}\mathcal V_t+(1-e^{-\gamma t})\Delta_D
+\end{equation}
+by commutativity. At time one both individual blocks are PPT. The extra reset term gives a strictly positive partially transposed Choi matrix in the limit $M\to\infty$, hence also for sufficiently large finite $M$ at fixed $l$. At time $m$ the first block corner is
+\[
+ e^{-\gamma m}\mathcal P_m+
+ (1-e^{-\gamma m})\tr(\,\cdot\,)I_b/D .
+\]
+It remains non-EB for sufficiently large $l$ by closedness of the separable cone. At time $1/2$ the partial transpose of the bath corner has eigenvalue
+\[
+ e^{-\gamma/2}\left[-e^{-c/2}+\frac{1-e^{-c/2}}l\right]
+ +\frac{1-e^{-\gamma/2}}D
+\]
+on antisymmetric vectors. This is negative for large $l$, since $e^{-c/2}=e^{-1/2}/\sqrt{l+1}$. These two corner tests are independent of $M$. Choose $l$ first and then $M$.
+
+We now have $t_0=t_{\PPT}(\mathcal U)\in(1/2,1]$. Rescale by setting $\mathcal W_t=\mathcal U_{t_0t}$. Then $t_{\PPT}(\mathcal W)=1$, the diamond distance at time one is at most $2e^{-\gamma t_0}<\eta$, and $\mathcal W_m$ is not EB since $mt_0\le m$. The dynamics is primitive by \eqref{resetmix}. Joint convexity and data processing of relative entropy give \eqref{decay} with $\gamma t_0>a$, by the exact reset term and unitality of the other term. This proves (i). In particular the two optional features in Theorem~\ref{continuous} can hold simultaneously.
+
+\subsection{Amplification against arbitrary separable alternatives}
+
+We give a direct finite-dimensional argument. If $\omega$ is any entangled state on $A_1\otimes A_2$, choose fixed informationally complete local POVMs on its two factors. For example normalize the spanning lists of projectors in Corollary~\ref{reversible}. The product measurement is injective on Hermitian matrices. Its outcome law on $\omega$ lies outside the compact convex set of laws from separable states. Strictly separate by a real score, and rescale it to $[0,1]$. Let the score mean on $\omega$ be $p$ and the maximum on separable states be $q<p$.
+
+On $N$ pairs perform these measurements in succession and accept if the average score exceeds $(p+q)/2$. On $\omega^{\otimes N}$ the scores are independent. On any separable state across the two large parties, conditioning on previous local outcomes leaves a separable state on the unmeasured pairs. Thus the conditional mean of every score is at most $q$ even when the copies on each side are correlated. The two error probabilities are at most $\exp[-N(p-q)^2/2]$. Indeed a $[0,1]$-valued variable $Z$ obeys $\mathbb E\exp(s(Z-\mathbb E Z))\le\exp(s^2/8)$ since the second derivative of its log moment-generating function is a variance on $[0,1]$, at most $1/4$. Apply this conditionally and multiply the bounds, using $s=2(p-q)$ for the upper tail and its negative for the lower tail.
+
+Use $\omega=J(\mathcal W_m)/D$ and set $\mathcal T_t=\mathcal W_t^{\otimes N}$. This is a reversible primitive bistochastic semigroup. A tensor product of identical Choi matrices is PPT exactly when the factor is, by taking partial traces for necessity. Thus $t_{\PPT}=1$ remains exact. The normalized Choi state at time $m$ is $\omega^{\otimes N}$, up to rearrangement. For any EB channel on the tensor-power space the corresponding state is separable across the large parties. Take $N$ with $2\exp[-N(p-q)^2/2]<\eta$. The difference in acceptance probabilities is at least $1-\eta$, so the trace-norm distance is at least $2(1-\eta)$, and the diamond-norm distance is at least as large. The bound for earlier times follows by post-composition, which contracts the diamond norm and preserves EB.
+
+\paragraph{Entropy contraction with an arbitrary reference.}
+It remains to check that the rate in \eqref{decay} survives the amplification. Write $A=A_1\cdots A_N$ for the $N$ replicas of the channel input. In \eqref{resetmix} at time $t_0t$, independently retain each site with probability $u=e^{-\gamma t_0t}$ and reset the others. For a retained set $S$, data processing on its unital channel part bounds the relative entropy after this operation by
+\[
+ |S|\log D-S(A_S\mid R)_\rho
+ \le\sum_{j\in S}\big(\log D-S(A_j\mid R A_{<j})_\rho\big).
+\]
+Here the conditional entropy chain rule first conditions on just the retained earlier sites. Strong subadditivity allows all earlier sites to be added to the conditioning. Average over $S$, use convexity on the left and sum the chain rule on the right. This gives contraction by $u$ with respect to $\rho_R\otimes I_A/D^N$, proving (ii). \hfill$\square$
+
+\begin{cor}
+For every $m\ge1$ and $\eta>0$ some bistochastic PPT channel of EB index exactly $m+1$ has its $m$th power at diamond distance at least $2(1-\eta)$ from all EB channels. It can have a positive definite rational Choi matrix invariant under each partial transpose.
+\end{cor}
+\begin{proof}
+Amplify the channel in Theorem~\ref{main} by the same product test on its normalized Choi state at step $m$. Its $(m+1)$st power stays EB under tensor products. All the indicated matrix properties are preserved.
+\end{proof}

@@ -1,0 +1,55 @@
+\section{Several disjoint active lines}\label{disjointlines}
+
+Keep the normalized coordinates of Section~\ref{singleline}. Suppose the active lines have pairwise disjoint sets of labels. Partition all labels into the sets of labels on these lines and ordinary singleton sets containing the remaining labels. Write $\mathcal I$ for this partition, and put $E_I=\C^I$ for $I\in\mathcal I$. Set $t_I=2$ on a line and $t_I=1$ on a singleton.
+
+The argument giving \eqref{lineform} applies separately to each output coordinate. Indeed $\Theta_i$ is zero off its group and is zero identically at a singleton. Thus we have
+\[
+ C(u,v)=\sum_{I\in\mathcal I}\bh_I(u'_I,v'_I),\qquad
+ \bh_I:U_I\times W_I\longrightarrow E_I .
+\]
+Each term spans its output space because the full map spans $E$. The displayed direct sum is algebraic at this stage. We call the product zeros of $\bh_I$ \emph{unextendible} if for every pair of nonzero linear functionals $\ell$ on $U_I$ and $m$ on $W_I$ some pair $a,b$ satisfies
+\[
+ \bh_I(a,b)=0,\qquad \ell(a)m(b)\ne0.
+\]
+This condition precludes any rank-one bilinear form in the span of the output coordinates. No local PPT assumption is made.
+
+\begin{prop}\label{disjointprop}
+Assume $\dim(U_I\cap W_I)=2$ on each active line and the product zeros of every active line map are unextendible. Then all the $E_I$ are mutually orthogonal in the Gram metric and each $\bh_I$ has PPT Gram matrix. Thus $\rho$ is a sum of PPT matrices of ranks $|I|$, with independent ranges, and is not extreme when $|\mathcal I|>1$.
+\end{prop}
+\begin{proof}
+We first construct local lifts removing irrelevant groups. On the direct sums of the projected input spaces take the quotient maps
+\[
+ F:\bigoplus_{I\in\mathcal I} U_I\longrightarrow L,\qquad
+ G:\bigoplus_{I\in\mathcal I} W_I\longrightarrow M
+\]
+with kernels $U,W$ respectively. Write $Z_I=F(U_I)\oplus G(W_I)\subseteq L\oplus M$, using the individual coordinate summands.
+
+\paragraph{Selecting adjustment vectors.}
+Designate one or two groups as targets, indexed by $\mathcal J$. Every remaining group $I$ can supply up to $t_I$ vectors of $Z_I$. We claim one can span a subspace of $L\oplus M$ of codimension at most $\delta$, where $\delta=1$ if both targets are lines, and $\delta=0$ in every other case.
+
+For a set of nontarget groups $\mathcal S$ let $\mathcal H=\mathcal I\setminus\mathcal S$ and let $H$ be the union of its labels. We have
+\begin{align*}
+ \codim_{L\oplus M}\sum_{I\in\mathcal S} Z_I
+ &=\sum_{I\in\mathcal H}(\dim U_I+\dim W_I)-\dim U_H-\dim W_H\\
+ &\le\sum_{I\in\mathcal H}t_I-\dim (U\cap W)_H\\
+ &\le\sum_{I\in\mathcal H\setminus\mathcal J}t_I+\delta .
+\end{align*}
+For the equality, modding out the adjustable groups leaves the quotient by the projections $U_H,W_H$. The first inequality uses $U_H+W_H=\C^H$ and the projected common directions. For the second, the character evaluations project to dimension two on one line, to one on a singleton, to at least three on two distinct lines, and to two on two distinct singletons. A singleton off a target line raises its two-dimensional evaluation rank to three. Thus the shortfall of one is allowed only for two line targets.
+
+To see that these inequalities suffice, take $N$ slots, with the subspace $Z_I$ assigned to $t_I$ of them. Put $m=\dim(L\oplus M)$. Append a common auxiliary summand of dimension $N-m+\delta\ge0$ to every slot. Then every subset of slots has combined span of dimension at least its cardinality. It suffices to check subsets containing all slots of each represented group, which is precisely the preceding bound. By the independent-representatives argument of \cite[Section 6]{completion}, choose independent vectors, one per slot. Projection off the auxiliary summand leaves rank at least $m-\delta$. The same conclusion is automatic if no slots occur.
+
+We can choose a spanning independent sublist consisting of pure first-side or pure second-side adjustments. Indeed expand a nonzero maximal minor of the selected columns by multilinearity in their two summands. For any group with two retained columns of opposite sides, we may further require their preimages $a_I,b_I$ to be a product zero of $\bh_I$. To see this, choose witnessing rows for the independent lists on the two sides separately. When all other columns are fixed the product of the two minors is a product of nonzero linear functionals of $a_I$ and $b_I$. Unextendibility gives a zero of $\bh_I$ on which that product is nonzero. Treat these groups successively. If the slots in a group are used on one side only, the other side can be set to zero.
+
+The span now has the form $L_0\oplus M_0$ with total codimension at most $\delta$. Any target inputs whose quotient images lie in $L_0,M_0$ can be adjusted to belong to $U,W$ by linear maps on the two sides separately. At each nontarget group the two lift spaces give zero output for \emph{every} pair of choices. This follows either from the prescribed pair of product-zero lines or from a zero space on one side.
+
+\paragraph{One target.}
+There is no shortfall. Arbitrary inputs of $\bh_I$ can be lifted separately with no contribution elsewhere. This realizes $\bh_I$ as a local compression, proving its PPT assertion.
+
+\paragraph{Two targets.}
+The only possible shortfall is a single scalar constraint on one side. In that case both targets are lines. Suppose the shortfall is on $L$, say. Impose the scalar constraint separately on each of the two first-side target spaces. Each loses at most one dimension, and the two second-side target spaces are unchanged. Each restricted target still spans its entire output. Otherwise a nonzero output functional killing this restricted image would give a nonzero bilinear form of rank at most one, contrary to unextendibility. If the shortfall is on $M$, interchange the two sides.
+
+Lift a first-side input supported on the first target and a second-side input supported on the second. Their product is zero. Lifting also arbitrary allowed inputs in the two opposite positions, the mixed images are orthogonal by the PPT product-zero identity. These images span the respective target spaces, proving the required orthogonality. Pulling back each block Gram matrix to the original input spaces now gives the asserted decomposition. Its ranges are independent because the adjoint of the linearization of $C$ is injective.
+\end{proof}
+
+One sufficient test for the unextendibility assumption is that the projective product zeros on a line form a transverse finite section of the Segre variety and that no linear combination of the output coordinates has rank one. Indeed the group has output dimension $\dim U_I+\dim W_I-2$, so these product zeros span the kernel by \cite[Corollary 26]{CD}. A product functional annihilating them all would then be in the output span. The extra assumptions of Proposition~\ref{disjointprop} are not needed in the one-line proof of Section~\ref{singleline}.
+

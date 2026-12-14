@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\newcommand{\shorttitle}{Weighted matching with different numbers of parts}
+\input{notes-style}
+\hypersetup{pdftitle={Weighted matching with different numbers of parts}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\Pj}{\mathcal P}
+\begin{document}
+\opening{EXTREMAL COMBINATORICS}{Weighted matching with different numbers of parts}
+
+\noindent\textbf{Abstract.}
+We propose a nonuniform analogue of the weighted fractional Ryser bound. In a hypergraph whose edges of size $i$ use the first $i$ vertex classes, with $i\ge4$, every fractional matching admits simultaneous inclusion probabilities $x_e/(i-1)$. It suffices for each intersecting subfamily to have four disjoint exact transversals. The proof also works with integral vertex capacities. A conditional second-moment bound in a transversal class replaces the usual projective-plane estimate. The exchange argument uses just the strict and tied clients from the companion work on the Füredi--Kahn--Seymour conjecture.
+
+\section{The setting}
+
+Call a pairwise intersecting subfamily a clique. A set of vertices is an exact transversal of a family if it contains exactly one point of each member. Assume the following local property of a finite hypergraph $H=(V,\mathcal E)$.
+\begin{equation}\label{local}
+ \begin{gathered}
+ \text{Each nonempty clique admits four pairwise}\\[-1pt]
+ \text{disjoint exact transversals.}
+ \end{gathered}
+\end{equation}
+The transversals may depend on the clique. One example has a sequence of disjoint parts $V_1,V_2,\ldots$ such that every edge of size $i$ meets the first $i$ parts in one point each. For edges of size at least four one may instead require just four fixed disjoint parts each met once, with all extra points arbitrary. No bound on the number of different sizes is assumed.
+
+\begin{thm}\label{main}
+Suppose \eqref{local} holds and all edges have size at least four. If $b_v$ are nonnegative integers, $0\le x_e\le1$, and $\sum_{e\ni v}x_e\le b_v$, there is a random subfamily $S$ of degrees at most $b_v$, using each edge at most once, with
+\[
+ \Pr(e\in S)=x_e/(|e|-1)\qquad(e\in\mathcal E).
+\]
+In particular for nonnegative prices $w_e$ some feasible $S$ satisfies
+$\sum_{e\in S}(|e|-1)w_e\ge\sum_e w_ex_e$.
+\end{thm}
+
+At unit capacities and one common size this includes the weighted partite bound of Füredi, Kahn and Seymour \cite{FKS}. The point is that a different factor applies to each edge. The larger nonpartite denominator $i-1+1/i$ allows complete projective planes and is treated by a different argument in \cite{companion}. This paper uses several of its ideas but gives the unit-capacity proof in full.
+
+\section{A second moment on one transversal}
+
+First take $b_v=1$. Put
+\[
+ g_i=\frac1{i-1},\quad y_e=g_{|e|}x_e,\quad
+ \phi_{ij}=\frac{g_i}{g_j}+\frac{g_j}{g_i}-2 .
+\]
+For a clique $Q$ let $Y=\sum_{e\in Q}y_e$, $z_v=\sum_{e\in Q:v\in e}y_e$ and
+\[
+ d_Q=\sum_v z_v^2-Y^2
+    =\sum_{e,f\in Q} y_e y_f(|e\cap f|-1)\ge0 .
+\]
+The following estimate holds independently of the fractionality constraints.
+
+\begin{lem}\label{transversal}
+For any exact transversal $V_0$ of $Q$ let $L=\sum_{v\in V_0}z_v^2$ and $m_0=\max_{v\in V_0}z_v$. Then
+\[
+ L\le d_Q+(2m_0-Y)_+^2 .
+\]
+\end{lem}
+\begin{proof}
+Group the edges according to their unique point $v\in V_0$. For a positive group let $u_v$ be its average incidence vector outside $V_0$, with weights $y_e/z_v$. Different groups have $\langle u_v,u_w\rangle\ge1$ because every pair meets outside $V_0$. Thus
+\[
+ d_Q=L+\Big\|\sum_{v\in V_0}z_v u_v\Big\|^2-Y^2
+       \ge\sum_{v\in V_0}z_v^2\|u_v\|^2 .
+\]
+This suffices if all norms are at least one. At most one norm can be below one. Let the corresponding mass be $a>0$ and squared norm $s<1$. The case of only one group follows from $d_Q\ge0$. Otherwise $s>0$, and the vector sum over the other groups has norm at least $(Y-a)/\sqrt s$ by its inner product with the exceptional vector. Keeping the cross terms with that vector yields
+\[
+ d_Q-L\ge a^2(s-1)+(Y-a)^2(1/s-1).
+\]
+For $a\le Y/2$ this is nonnegative. Otherwise its minimum over $s>0$ is $-(2a-Y)^2$ by the arithmetic-geometric mean inequality.
+\end{proof}
+
+\begin{lem}\label{clique}
+Every clique of minimum edge size $k\ge4$ satisfying \eqref{local} has
+\[
+ \sum_{e\in Q}g_{|e|}y_e-d_Q\le\tfrac13(1-Y).
+\]
+\end{lem}
+\begin{proof}
+Let $G=\sum_{e\in Q}g_{|e|}y_e$. For each of four disjoint exact transversals use Lemma~\ref{transversal} and the capacity bound $z_v\le 1/3$. At any remaining point Cauchy's inequality gives
+\[
+ z_v^2\le \Big(\sum_{e\in Q:e\ni v}x_e\Big)
+             \Big(\sum_{e\in Q:e\ni v}g_{|e|}^2 x_e\Big)
+       \le \sum_{e\in Q:e\ni v}g_{|e|} y_e .
+\]
+Every edge of size $i$ has $i-4$ points outside the transversals. Hence
+\[
+ Y^2+d_Q\le 4d_Q+4(2/3-Y)_+^2+Y-3G,
+\]
+or
+\begin{equation}\label{raw}
+ G-d_Q\le \tfrac13\big[Y(1-Y)+4(2/3-Y)_+^2\big].
+\end{equation}
+We also have $G-d_Q\ge Y^2-Y$. Indeed
+\[
+ \sum_v z_v^2\le\sum_{e\in Q}|e|g_{|e|}y_e=Y+G .
+\]
+If $Y>1$, \eqref{raw} contradicts this lower bound. For $Y\le1/2$ simply use $G\le Y/3$. For $1/2\le Y\le1$,
+$2(2/3-Y)_+\le 1-Y$. Now \eqref{raw} gives the claim.
+\end{proof}
+
+\section{An exchange argument}
+
+Assume a unit-capacity counterexample with the fewest edges. Delete zero coordinates. The matching polytope, the convex hull of ordinary matching indicators, contains $z=\alpha y$ for a maximal $0<\alpha<1$. It has a nonzero supporting price vector $h$ at $z$. Downward closure gives $h\ge0$, and every $h_e$ is positive since otherwise deletion would preserve a strict violation. A random matching $S$ of marginals $z$ is supported on maximum-price matchings. Every such matching meets every edge.
+
+Write $B(e)=\{f:e\cap f\ne\varnothing\}$ and
+\[
+ E=\sum_e y_e(y(B(e))-1)>0,\qquad
+ E_z=\sum_e z_e(z(B(e))-1)
+     =\alpha^2 E-\alpha(1-\alpha)\sum_e y_e<\alpha^2E .
+\]
+The strict positivity follows since $z(B(e))\ge1$ for every edge. For distinct meeting edges of sizes $i,j$ retain the nonnegative term $\phi_{ij}y_e y_f$. For any partition into cliques $\mathcal Q$ the capacity inequalities give
+\begin{equation}\label{budget}
+ E+\sum_{\{e,f\}:\ e\cap f\ne\varnothing}\phi_{ij}y_ey_f
+ \le\sum_{Q\in\mathcal Q}\Big(\sum_{e\in Q}g_{|e|}y_e-d_Q\Big).
+\end{equation}
+To see this multiply $\sum_f |e\cap f|x_f\le i$ by $g_i^2x_e$ and sum. Each unordered distinct pair contributes $(2+\phi_{ij})|e\cap f|y_e y_f$ on the left, and $i g_i=1+g_i$. Keep the excess for every pair inside one clique, including the diagonal.
+
+Given $S$ assign each edge $e$ to a meeting $f\in S$ of maximum price. Put
+\[
+ d_e=\sum_{r\in B(e)\cap S}h_r-h_e\ge0.
+\]
+Call $e$ strict, tied or rejected according as $2d_e<h_f$, $2d_e=h_f$ or $2d_e>h_f$. A pivot $f\in S$ is strict for itself. Inserting any pairwise disjoint group $I$ assigned to one $f$ would gain at least $\sum_{e\in I}(h_f-d_e)-h_f$, necessarily nonpositive. Thus strict clients form a clique and meet every tie. No three ties at one pivot are disjoint.
+
+Retain all strict clients. With ties, write $r$ for the shortest tie size and $j=|f|$. There are two available partitions of the ties into cliques. One uses the $j$ points of $f$, assigning a tie by any meeting point. The other uses the $r$ points of a shortest tie and a further group for the ties avoiding it, which form a clique. Use the smaller of $j,r+1$ and retain a uniform group, allowing empty groups. With the strict clients this gives a clique $Q_f$. Unretained labels form individual singleton parts.
+
+Set $a=1/3$. On each $Q_f$ apply Lemma~\ref{clique}, and on unretained singletons use the bound $g_i y_e$. For an independent matching $T$ with law that of $S$, assign each $e\in T$ ordinary cost $a+g_i$ if it was unretained by $S$, zero otherwise. In expectation this accounts for $\alpha$ times the cost of unretained clients in \eqref{budget} after subtracting the baseline $a(|S|-\sum_e y_e)$. The baseline is nonpositive on average. Make the same construction in reverse. For the bipartite graph joining meeting edges on the two labelled sides $S,T$, let $C$ denote the sum of all ordinary costs in both directions less the sum of $\phi_{ij}$ on its links. By independence the latter sum has expectation $2\alpha^2\sum_{\{e,f\}}\phi_{ij}y_ey_f$ over distinct meeting pairs. Since $\alpha^2\le\alpha$, \eqref{budget} gives
+\begin{equation}\label{global}
+ 2\alpha E\le\E C .
+\end{equation}
+
+\paragraph{Tie costs.}
+Strict vertices have cost zero, rejections cost at most $2/3$. A tie of size $i\ge5$ has expected cost at most $(1/3+1/(i-1))i/(i+1)\le1/2$. A tie of size four at a size-four pivot costs at most $(2/3)(3/4)=1/2$. Against a larger pivot it costs at most $8/15$. Debit $1/30$ from the link to that pivot in the latter case. The reserve is at least $\phi_{45}=1/12$, and only the rank-four endpoint can make this debit. Thus we may bound every tie by $1/2$ in conditional expectation.
+
+\paragraph{Components.}
+A component on $v$ vertices and $d$ links has two sides of equal total price, by flipping it in either direction. It has no isolate. We claim its conditional cost is at most $2d-v$. Cycles and trees of order at least six follow from the bound $2v/3$. On a single link both ends are strict. On a star the center is strict, so four or five vertices pose no problem. In a tree with two vertices on one side, those vertices' losses sum to the price of their common neighbor. At least one is strict, or both are tied, since their maximum blockers each have at least this price. Their total cost is at most one. This covers the three-vertex path, both sides of a four-vertex path, and the short side of the remaining five-vertex trees. In the last case the other side costs at most two. This proves the claim.
+
+Sum over components. The expectation of the sum of $2d-v$ is $2E_z$ by independence. Thus \eqref{global} implies $2\alpha E\le2E_z<2\alpha^2E$, a contradiction.
+
+\paragraph{Capacities.}
+Apply the unsplit-endpoint reduction of \cite[Section 9]{companion}. Briefly, pair the edges eligible at each point by decreasing fractional value, with two eligible endpoints per edge, and find distinct representative pairs. Each edge remains unsplit at its assigned endpoint. Fill the other clones fractionally and use common refinements to split labels. All the pieces of one label share a clone, and ranks are unchanged. In a clique of pieces the distinct original labels form a clique of the same minimum rank. The inverse images of its exact transversals give disjoint exact transversals of the pieces. The unit-capacity theorem therefore applies, and projection gives the claimed marginals. This finishes the proof of Theorem~\ref{main}. \hfill$\square$
+
+\section{Scope}
+The proof uses the threshold $k\ge4$ both in the estimate on cliques and in the component costs. It gives no conclusion here for general mixtures that include edges of size three. All results in this manuscript are AI-generated mathematical claims awaiting independent review.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{FKS} Z. Füredi, J. Kahn and P. D. Seymour. On the fractional matching polytope of a hypergraph. \emph{Combinatorica} 13 (1993), 167--180. \href{https://doi.org/10.1007/BF01303202}{DOI}.
+\bibitem{companion}\emph{The weighted Füredi--Kahn--Seymour bound for nonuniform hypergraphs}. Companion draft, 13 December 2026. Supplied as \texttt{fks.pdf}.
+\end{thebibliography}
+\end{document}

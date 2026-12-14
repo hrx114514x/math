@@ -1,0 +1,416 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{18344A}\definecolor{sea}{HTML}{006B71}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Prime divisors of iterated totients}}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace December 2026}
+\fancyfoot[C]{\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\wt}{\mathfrak w}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\bad}{\mathcal E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\phiit}{\varphi}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\title{\vspace{-1.4cm}\color{ink}\bfseries Simultaneous prime divisors and the full time profile of iterated totients}
+\author{\small AI-generated research draft for independent mathematical review}
+\date{\small 13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Under a specified estimate on primes in progressions, we give an argument for the small-prime assertion of Conjecture 1 of Erd\H os, Granville, Pomerance and Spiro, in its simultaneous form. For almost all integers up to $x$, the $\lfloor\log\log x\rfloor$th iterate of Euler's function is a multiple of every integer up to $(\log x)^{1-\epsilon}$. We obtain the corresponding logarithmic threshold at every time, including the later decay, and a uniform normal profile for ratios of consecutive iterates. The same conclusions hold for prime initial values. The proof uses exact-length propagation, simultaneous amplification and a deterministic count of prime factors that can persist to late times. The early profile extends to iterates of the Carmichael function. The progression input is conditional. The uniform exclusion of an individual large prime in the other half of the conjecture is left open. This draft has not been peer reviewed.
+\end{abstract}
+
+\section{Statement}
+
+Let $\varphi_0(n)=n$, $\varphi_{k+1}(n)=\varphi(\varphi_k(n))$, and define $\lambda_k(n)$ similarly using Carmichael's function. Both functions take the value $1$ at $1$. Let
+\[
+ b(m)=\max\{d\in\mathbb N:\lcm(1,\ldots,d)\mid m\},\qquad
+ \omega(m)=\#\{p\text{ prime}:p\mid m\}.
+\]
+Put $L=\log x$, $T=\log L$, and use the natural logarithm throughout. Define
+\[
+ F(c)=c(1-\log c)\ (c>0),\quad F(0)=0,
+ \qquad
+ A_x(k)=
+ \begin{cases}
+ F(k/T),&1\le k\le T,\\[2pt]
+ \max(0,1-\log(k/T)/T),&k>T .
+ \end{cases}
+\]
+We work in either of two probability spaces, the integers in $(x,2x]$ and the primes in $(x,2x]$, with uniform measure in each case. Write $\gamma_{\rm E}$ for Euler's constant.
+
+\paragraph{Hypothesis P.}
+For every fixed $0<\eta<1$, $R>1+\eta$ and $D>0$, outside $O_{\eta,R,D}(Q(\log Q)^{-D})$ prime moduli $q$ in each dyad $(Q,2Q]$, assume
+\[
+ \pi(y;q,1)=\frac{y}{q\log y}
+   \left(1+O_{\eta,R,D}\big((\log q)^{-1/20}\big)\right)
+ \qquad(q^{1+\eta}\le y\le q^R).
+\]
+The usual Elliott--Halberstam conjecture implies this estimate. The companion draft \cite[\S2]{critical} also gives the deduction from the prime part of Hughes \cite[Theorem 12]{hughes}. We regard that preprint as an explicit conditional input. The arguments below use the upper-sieve estimates of \cite{short,critical}, supplied in the same research package.
+
+\begin{theorem}\label{profile}
+Assume P. In both probability spaces the following three suprema tend to zero in probability:
+\begin{align}
+ &\sup_{k\ge1}\left|\frac{\log b(\varphi_k(n))}{T}-A_x(k)\right|,\label{lcm}\\
+ &\sup_{k\ge1}\left|\frac{\log(1+\omega(\varphi_k(n)))}{T}-A_x(k)\right|,\label{omega}\\
+ &\sup_{k\ge1}\left|\frac{\varphi_k(n)}
+ {e^{\gamma_{\rm E}} T\varphi_{k+1}(n)}-A_x(k)\right|.\label{ratio}
+\end{align}
+For $1\le k\le T$ the first two statements also hold with $\lambda_k$ in place of $\varphi_k$. In \eqref{ratio} the corresponding statement on this range uses $\lambda_k(n)/\varphi(\lambda_k(n))$.
+\end{theorem}
+
+For example, at time $k=\lfloor cT\rfloor$ with $0<c\le1$, the threshold for simultaneous divisibility is $L^{F(c)+o(1)}$. At time $k=\lfloor L^\theta\rfloor$ with $0<\theta<1$, it is $L^{1-\theta+o(1)}$ for Euler's function. The latter upper bound uses the companion almost-everywhere height estimate \cite[Theorem 1]{short} and does not require P.
+
+\begin{corollary}\label{egps}
+Assume P. For every fixed $\epsilon>0$, almost all $n\le x$ satisfy
+\[
+ \lcm\big(1,\ldots,\lfloor(\log x)^{1-\epsilon}\rfloor\big)
+ \ \big|\ \varphi_{\lfloor\log\log x\rfloor}(n).
+\]
+The same holds for $\lambda_{\lfloor\log\log x\rfloor}(n)$ and in the corresponding prime model. In particular, if $\Phi(n)=\prod_{i\ge0}\varphi_i(n)$, then
+\[
+ \#\{n\le x:q\mid\Phi(n)\}=(1+o(1))x
+ \qquad\text{uniformly over primes }q<(\log x)^{1-\epsilon},
+\]
+with one exceptional set valid for all such $q$. Also
+\[
+ \max_{k\ge1}\frac{\varphi_k(n)}{\varphi_{k+1}(n)}
+      \sim e^{\gamma_{\rm E}}\log\log n
+\]
+for almost all integers and almost all primes.
+\end{corollary}
+
+Indeed \eqref{lcm} and \eqref{ratio} give the dyadic Euler assertions. For the Carmichael assertion at a fixed time defined in terms of the original $x$, one can use the slight extension around $T$ in Section~\ref{assemble}. To pass to $n\le x$ first use finitely many dyads with endpoints comparable with $x$ and then let their number tend to infinity. At each of these scales $T$ changes by $o(1)$.
+
+The prime assertion for $\Phi$ is the second part of \cite[p.~168, Conjecture~1]{egps}, in the stronger simultaneous sense discussed there. Their Theorem~4.5 provides simultaneous divisibility up to a small power of the logarithm at some time. The first part of Conjecture~1 asks for uniform absence when $q>(\log x)^{1+\epsilon}$. Bounding the total number of labels gives no such conclusion for an individual prime. We do not establish this part.
+
+\section{An exact number of links}\label{cone}
+
+Write $q\prec r$ when $q,r$ are primes and $q\mid r-1$. For an integer $d\ge2$ and a specified set $\mathcal R$ of primes $r\equiv1\bmod d$, call a prime $p$ successful at depth $j\ge1$ if there are primes
+\[
+ r_1\prec r_2\prec\cdots\prec r_j=p,\qquad r_1\in\mathcal R.
+\]
+This includes the link from $d$ to $r_1$ in the depth. We will use sets $\mathcal R$ obtained by taking every $J$th prime in the increasing enumeration of $1\bmod d$ primes, starting with a specified index in $\{1,\ldots,J\}$. The discrepancy in any interval from $1/J$ times the count is at most one.
+
+\begin{lemma}\label{seed}
+Assume P. Let $m>0$ and $0<\delta<F(m)$. There is a fixed open interval $I$ around $m$ such that the following holds with probability tending to one, in either model, simultaneously for all the choices indicated. Take arbitrary positive integers $d\ge2$, $J$ with $dJ\le L^\delta$, any of the $J$ specified sets $\mathcal R$, and any integer $k$ with $k/T\in I$. There is a chain
+\[
+ r_1\prec\cdots\prec r_k,\qquad r_1\in\mathcal R,\quad r_k\mid n .
+\]
+For prime $n$ we have $r_k=n$. The interval can be chosen bounded with positive left endpoint.
+\end{lemma}
+
+We first record the estimate used in the induction. For fixed $K\ge2$, $0<\theta<1$, and $0<b<a<\theta^K$, let $S$ be any set of primes in $[P^b,P^a]$ and put
+\[
+ V=\log P,\quad s=\sum_{q\in S}\frac1q,\quad
+ G(u)=\frac{(\log(\theta^K/u))^{K-1}}{(K-1)!},\quad
+ J_S=\sum_{q\in S}\frac{G(\log q/V)}{q}.
+\]
+For any fixed $0<\xi<1/2$ and $D>1$, the number of primes in $(P,2P]$ with a path of exactly $K$ links from $S$ is at least
+\begin{equation}\label{fixed}
+ \frac P V\left[J_S-O_D\big(sV^{-1/20}+V^{1-D}\big)
+    -O\big((\xi+1/V)s+s^2/\xi\big)\right].
+\end{equation}
+This is the fixed-depth estimate of \cite[\S5]{critical}, whose proof follows the spread-chain approach of \cite{fkl,bb}. To recall the ingredients, restrict successive smaller primes to be at most the $\theta$th power of the preceding label, starting at $P^\theta$. Partial summation of P gives the integral kernel $G$. The number of paths through a specified label in this range from below is bounded in terms of $b,K$. For two paths separating at $r=upq+1$ on descent, sieve $q,upq+1$ in $q$ when $u\le 2P^\xi$, and use Brun--Titchmarsh in the class $1\bmod pq$ otherwise. The resulting ordered-pair bound is the second error term in \eqref{fixed}. Section~5 of the companion gives the detailed estimates, uniform in $S$.
+
+\begin{proof}[Proof of Lemma~\ref{seed}]
+Choose $\delta<\gamma<F(m)$, and $0<m_-<m<m_+$ sufficiently close to $m$ that $\gamma<\min(F(m_-),F(m_+))$. Fix $0<\eta<1/6$ small enough that
+\begin{equation}\label{margin}
+ \delta<(1-3\eta)\gamma,\qquad
+ \frac{m}{1-3\eta}<m_+ .
+\end{equation}
+Write
+\[
+ Y_0=\exp(L^\eta),\quad
+ \tau_t=\log\left(\frac{\log t}{L^\eta}\right),\qquad
+ D(t)=\min(1,L^{-\delta} e^{\gamma\tau_t}).
+\]
+For each $d,J,\mathcal R$ as in the lemma we claim, uniformly for $2Y_0\le t\le 2x$, at least
+\begin{equation}\label{induction}
+ d_*D(t)\frac{t}{\log t}
+\end{equation}
+primes in $(t/2,t]$ are successful at depth $j$ for each integer $j\ge1$ in
+$[m_-\tau_t,m_+\tau_t]$. Here $d_*>0$ is a sufficiently small constant. The successful prime sets at different depths need not be the same.
+
+\paragraph{Two choices of spread.}
+Take fixed $\theta$ sufficiently close to one. Make two choices of the other parameters of \eqref{fixed}, one for $r=m_-$ and one for $r=m_+$, with the properties
+\begin{align}
+ &\int_b^a u^{\gamma-1}G(u)\dd u>10,\label{gain}\\
+ &a<e^{-K/r}\quad(r=m_-),\qquad
+ b>e^{-K/r}\quad(r=m_+).\label{positions}
+\end{align}
+Indeed, with $w=K^{-1}\log(1/u)$ the integrand including the Jacobian has logarithm
+\[
+ K\big(1+\log(w+\log\theta)-\gamma w\big)+O(\log K)
+\]
+uniformly near $w=1/r$, by Stirling's formula. At $\theta=1$ and $w=1/r$ the coefficient of $K$ is $(F(r)-\gamma)/r>0$. Take a short fixed closed interval of $w$ strictly to the required side, then take $K$ large. The two choices remain fixed.
+
+\paragraph{Base range.}
+For every fixed $B>1$ and every bounded positive depth $j$, there are
+$\gg_{B,j} L^{-\delta} t/\log t$ successes in $(t/2,t]$ when $2Y_0\le t\le Y_0^B$. At depth one, use the prime number theorem in progressions with modulus $d\le L^\delta$ and then take every $J$th prime. The estimate is uniform by Siegel--Walfisz, or by Bombieri--Vinogradov with a sufficiently large precision, because $\log t\ge L^\eta$. The main term is $\gg t/(dJ\log t)$.
+
+For clarity, a bounded number of further links follows by a separate induction. For a top scale $t$, take successful primes $q$ at the previous depth in $[t^{1/10},t^{1/5}]$. Full dyads there provide reciprocal mass $\gg L^{-\delta}$. Apply Bombieri--Vinogradov to the sum of counts of primes in $(t/2,t]$ congruent to $1\bmod q$. Each top can be counted at most $11$ times. This proves the lower bound at the next depth. In this finite induction the bottom scale may be as low as $\exp(c_j L^\eta)$ for fixed $c_j>0$, where the depth-one argument is unchanged. This gives the base estimate. Since $\tau_t\le\log B$, only bounded depths occur, and $D(t)\ll_B L^{-\delta}$.
+
+\paragraph{Induction step.}
+Choose $B$ large in terms of both fixed spreads and $m_\pm$. Let $t>Y_0^B$, $P=t/2$. Use the lower spread if $j\le(m_-+m_+)\tau_t/2$ and the upper one otherwise. For $t_i=2^iP^b\le P^a$, $i\ge1$, put $u_i=\log t_i/\log P$. Then
+\[
+ \tau_{t_i}=\tau_t+\log u_i+O(1/\log P),\quad
+ D(t_i)\ge D(P)u_i^\gamma.
+\]
+We have $j-K\ge1$ and
+\[
+ m_-\tau_{t_i}\le j-K\le m_+\tau_{t_i}.
+\]
+For the lower spread the first inequality uses $K+m_-\log a<0$ and the second uses the slack of at least $(m_+-m_-)\tau_t/2$ at the upper edge. For the upper spread use $K+m_+\log b>0$ at the upper edge and the analogous slack at the lower edge. The choice of $B$ ensures $t_i\ge2Y_0$ and that all fixed errors are absorbed. The argument can now proceed by induction on the dyadic ranges of $t$, since $t_i\le t/2$.
+
+Take as $S_0$ the successful primes at depth $j-K$ in $[P^b,P^a]$. By \eqref{induction} on those dyads and monotonicity of $G$,
+\[
+ J_{S_0}\ \ge\ \frac{d_*D(P)}{\log P}
+       \sum_{i\ge1,\ t_i\le P^a} u_i^{\gamma-1}G(u_i)
+ \ \ge\ 7d_*D(P)
+\]
+for large $x$, using the mesh $(\log 2)/\log P$ and \eqref{gain}. Each summand contributed by a prime is $O(P^{-b})$. Choose $S\subset S_0$ with $4d_*D(P)\le J_S\le5d_*D(P)$. Thus $s\le 5d_*D(P)/G(a)$. In \eqref{fixed} take $D$ sufficiently large since $D(P)\ge L^{-\delta}$ and $\log P\ge L^\eta$. Choose $\xi$ sufficiently small, then $d_*$ sufficiently small, allowing both choices of spread. The bound is at least $(5/2)d_*D(P)P/\log P$. Each such top has depth $j$, so this gives \eqref{induction} since $D(2P)/D(P)=1+O(1/\log P)$.
+
+\paragraph{From a positive proportion to a small failure probability.}
+Choose $I$ sufficiently small around $m$ that for $k/T\in I$, $a'\in\{0,1,2\}$ and $(1-3\eta)T\le\tau\le T$ we have
+\[
+ m_-\tau< k-a'<m_+\tau
+\]
+for every sufficiently large $x$. This is possible by \eqref{margin} and $m_->0$, $m_-<m$. On this range the cap in $D(t)$ is active.
+
+Fix $\zeta=1/10$ and let a prime $p$ range in $(P,2P]$ where
+$\tfrac12\exp(L^{1-\eta})\le P\le x^\zeta$. At each of depths $k,k-1$ we assert that at most $O(P/(T\log P))$ primes in the dyad are unsuccessful. To see this, take successful primes $q$ at the preceding depth, from full dyads in
+\[
+ [\exp(L^{1-2\eta}), P^\zeta].
+\]
+Their reciprocal sum is $\gg T$ by \eqref{induction}, since the difference of the two log-log endpoints is at least $\eta T+O(1)$. A prime $p$ with $q\mid p-1$ for any such $q$ is successful at the required depth. For uniform primes in $(P,2P]$ the number of these $q\mid p-1$ has mean $\sum_q 1/(q-1)+o(1)$ and variance $O(T)$. Indeed apply Bombieri--Vinogradov to $q$ and the distinct products $q q'$ of unordered pairs, all below $P^{1/4}$. The errors after division by the number of primes are smaller than any fixed negative power of $\log P$ by taking an appropriate precision. The main terms factor for distinct primes. Chebyshev's inequality proves the assertion uniformly in the choices.
+
+\paragraph{Simultaneous amplification.}
+Use the interval of primes
+\[
+ \mathcal P=[\exp(L^{1-\eta}),x^\zeta]\cap\{\text{primes}\}.
+\]
+Almost every integer $n$ has at least $\ell=\lfloor\eta T/3\rfloor$ distinct prime factors there. Almost every prime $n$ has at least $\ell$ such factors of $n-1$. Indeed the mean is $\eta T+O(1)$ by Mertens' theorem and the variance is $O(T)$, by elementary divisibility counts in the integer case and the preceding Bombieri--Vinogradov calculation in the prime case. This exception does not depend on any of $d,J,\mathcal R,k$.
+
+For any one choice, the primes in $\mathcal P$ unsuccessful at depth $k$ have reciprocal sum $O(1)$ by the preceding dyadic failure bound. The same holds at depth $k-1$. If the requested conclusion fails outside the common exception, the relevant integer $n$ or $n-1$ must have at least $\ell$ distinct factors from the unsuccessful set, using depth $k$ for integers and $k-1$ for primes. For any set of primes of reciprocal sum at most $C$, the count of such integers up to $2x$ is at most
+\[
+ \frac{2x}{\ell!} C^\ell \le x\exp\big(-\Omega_\eta(T\log T)\big).
+\]
+This follows by summing over products of $\ell$ distinct primes. It applies to $n-1$ even if we ignore the primality of $n$. The number of choices of $d,J$, index and $k$ is bounded by a fixed power of $L$, so their union is $o(x/L)$. This proves the lemma.
+\end{proof}
+
+\section{Counting labels at early times}\label{early}
+
+The upper bound needs an estimate on paths of length \emph{at most} a specified depth. We give it here because an upper bound for the typical maximum depth would not by itself count the labels.
+
+For $0<z<1$ put
+\[
+ f_z(p)=1+z\sum_{q\prec p} f_z(q).
+\]
+This is the sum of $z^j$ over all chains of $j$ links ending at $p$, including $j=0$. Write $f=f_1$. By \cite[(1.5)]{fkl},
+\begin{equation}\label{deterministic}
+ f_z(p)\le f(p)\le 2\log p/\log 2-1.
+\end{equation}
+One can also see this by induction, using $\prod_{q\prec p}q\le p-1$ and treating the case of one distinct predecessor separately. If there is just one for an odd prime $p$, that predecessor is $2$.
+
+\begin{lemma}\label{negative}
+Assume P. For $0<z<1$ and every $\sigma>z$,
+\begin{equation}\label{series}
+ \sum_p\frac{f_z(p)}{p(\log p)^\sigma}<\infty.
+\end{equation}
+In either probability model,
+\begin{equation}\label{typical}
+ \sum_{p\mid n}f_z(p)\le L^{z+\epsilon}
+\end{equation}
+with probability tending to one, for every $\epsilon>0$.
+\end{lemma}
+
+\begin{proof}
+We use the following upper-sieve estimates from \cite[\S2]{critical} needed in the proof. Put $u=\log q$ and $\wt(q)=1/(q u^\sigma)$. Fix $\beta=3/4$. A link $q\prec r$ with $r=mq+1$ is long if $\log m\ge u^\beta$, and short otherwise. A sparse exception set $\bad$ has $O(Q\exp(-c(\log Q)^{1/2}))$ primes on each dyad. A short run is retained if its short-link sources avoid $\bad$. The following hold for some $\rho>0$, with $d_0=1/4$.
+\begin{enumerate}
+\item Outside another set $\bad'$ of size $O_D(Q(\log Q)^{-D})$ per dyad, the long links out of a prime $q$ satisfy
+\[
+ \sum_{\text{long }q\prec r}\frac{\wt(r)}{\wt(q)}
+        \le 1/\sigma+\epsilon_0
+\]
+for an arbitrarily small fixed $\epsilon_0>0$, once $q$ is sufficiently large. For every prime the left side is $O_\sigma(1+\log(2+u))$.
+\item For $w=\log Q$ and $1\le j\le w^{d_0}$, retained short runs of $j$ links starting at all $q\in(Q,2Q]$ have sum of terminal weights $\wt(p)$ at most $O(w^{-1-\sigma-\rho j})$.
+\item Fix only the prime $q$, take $w=\log M$ with $u\le 3w^{1/\beta}$, and consider the step $r=mq+1$, $M<m\le2M$, followed by a retained short run of $1\le j\le w^{d_0}$ links. The sum of $q/p$ over such paths with terminal $p$ is $O(w^{-1-\rho j})$.
+\end{enumerate}
+The companion proves these with $\sigma>1$ and a reward greater than one in the run bounds. The same estimates above use only $\sigma>0$: the long-link integral is $\int_1^\infty t^{-1-\sigma}\dd t=1/\sigma$, with tail $O_\sigma(R^{-\sigma})$ by Brun--Titchmarsh. The unrestricted bound follows by summing over multiplier dyads with harmonic cost $O(1/v)$ at $v=\log M\ge1$, using $(u/(u+v))^\sigma$ for $v>u$. In the run bounds omit the reward. In the second bound the tilt is at most its value $w^{-\sigma}$ at the start of the run. The third does not involve $\sigma$. These are the only changes in the argument of \cite[\S2]{critical}. We choose $\bad'$ to include $\bad$ and take $D>5$.
+
+Truncate the sum in \eqref{series} at $p\le X$, writing its value as $Z_X$. For every path isolate the last long link followed by its terminal run of $j\ge0$ short links. A path with no long link is simply a short run. Along any short run from $r$ to $p$ we have
+\begin{equation}\label{runlength}
+ (\log p)^{1-\beta}\le (\log r)^{1-\beta}+O(j)
+\end{equation}
+since $r'$ advances to at most $1+r'\exp((\log r')^\beta)$ in a step, with a constant also covering the finitely many small labels.
+
+We may discard paths with a source $s\in\bad$ in the terminal short run at total cost $O(1)$. To see this fix such a source and count the remaining $a\ge1$ short links. If $a>(\log s)^{1/4}$, then $\log p\ll(1+a)^4$ by \eqref{runlength}. Without marking any source, all paths for which such a choice exists are bounded at their terminal by $O(f(p)\exp(-c_z(\log p)^{1/4}))$ for large $p$, which is summable against $\wt(p)$. If $a\le(\log s)^{1/4}$, every subsequent logarithm is bounded by a fixed power of $\log s$. The total reciprocal ratio per step is $O(1+\log(2+\log s))$ by the ordinary Brun--Titchmarsh estimate on multiplier dyads. Using \eqref{deterministic} for the paths up to $s$, all such costs sum to
+\[
+ \ll\sum_{s\in\bad} \wt(s) f(s)
+  \exp\big(O((\log s)^{1/4}\log(2+\log s))\big)<\infty.
+\]
+
+For a path with no long link take $w=\log Q$ on the starting dyad. For a path with a last long link take $w=\log M$ on that multiplier dyad. Bounded $w$ can be handled separately since the logarithm of the prime starting the final short run is then bounded. Otherwise it is $O(w^{1/\beta})$. Thus if $j>w^{1/4}$, \eqref{runlength} implies $\log p\ll(1+j)^6$, and as before the total weighted contribution is finite by the factor $z^j$. For bounded $w$ the same argument covers unbounded $j$ and leaves only finitely many paths.
+
+For the remaining paths with no long link, estimate 2 summed over $j$ and starting dyads, plus the prime number theorem for $j=0$, gives $O(1)$. For the last long link from $q$ with $j\ge1$, estimate 3 gives a total relative weight $o(1)$ as $q\to\infty$, by summing first over $j\ge1$ and then over $w\gg u^\beta$, since
+$\wt(p)/\wt(q)\le q/p$. The part with $j=0$ costs at most $z(1/\sigma+\epsilon_0)$ outside $\bad'$. On $\bad'$ use the unrestricted bound from estimate 1 and \eqref{deterministic}, which give a finite contribution summed over all such $q$. Choose $\epsilon_0$ small so that $z(1/\sigma+\epsilon_0)<1$. Counting the lower paths up to $q$ by $f_z(q)$ now gives
+$Z_X\le O(1)+(1-\delta_0)Z_X$ for some $\delta_0>0$ independent of $X$. This proves \eqref{series}.
+
+For integers, the mean in \eqref{typical} is $O(\sum_{p\le2x} f_z(p)/p)=O_\sigma(L^\sigma)$ by \eqref{series}, so Markov's inequality suffices. For primes choose $0<\alpha<1$ close to one. Except for $o(x/L)$ primes $p\in(x,2x]$, no divisor $q\prec p$ has multiplier $m=(p-1)/q\le\exp(L^\alpha)$. Indeed for fixed even $m$ the two-class upper sieve on $q,mq+1$ gives $O(x/(\varphi(m)L^2))$ cases, because the $q$-interval has logarithmic size comparable with $L$. Odd $m$ is impossible for large $x$ in this range. Sum using $\sum_{m\le y}1/\varphi(m)\ll\log(2y)$. For the remaining primes sum the recurrence for $f_z(p)$. Brun--Titchmarsh gives $O(x/(qL^\alpha))$ final steps per $q$, so the mean, counting omitted terms as zero, is
+\[
+ O\left(1+ L^{1-\alpha}\sum_{q\le 2x}\frac{f_z(q)}q\right)
+      \ll_\sigma 1+L^{1-\alpha+\sigma}.
+\]
+Take $\sigma>z$ sufficiently close to $z$ and $\alpha$ close to one, then apply Markov's inequality.
+\end{proof}
+
+Any prime divisor of $\varphi_k(n)$ is the lower label of a chain of length at most $k$ ending at a prime divisor of $n$. Indeed in passing to a totient it is either retained from a prime power or is a proper predecessor. The same statement holds for the Carmichael function, whose prime divisors are among those of the totient. Hence for either iterate $g_k$,
+\begin{equation}\label{uppercount}
+ \omega(g_k(n))\le z^{-k}\sum_{p\mid n}f_z(p).
+\end{equation}
+For $0\le c\le1$ one has $\inf_{0<z<1}(z-c\log z)=F(c)$. The infimum can be approximated uniformly to within any fixed error by the minimum over finitely many $z$ in this interval, by continuity and compactness including the endpoints. Apply Lemma~\ref{negative} for each of these finitely many choices to obtain, with probability tending to one,
+\begin{equation}\label{earlyupper}
+ \log(1+\omega(g_k(n)))\le T(F(k/T)+\epsilon)
+           \qquad(1\le k\le T).
+\end{equation}
+
+\section{A deterministic bound for the late stages}\label{late}
+
+Write $H(p)$ for the largest number of links in a chain ending at $p$. For $n\ge2$ set $h(n)=1+\max_{p\mid n}H(p)$. Then $h(n)$ bounds the number of vertices on a chain ending at a prime divisor of $n$.
+
+\begin{lemma}\label{queue}
+For every integer $n\ge2$ and $k\ge1$,
+\[
+ \omega(\varphi_k(n))\ll
+ \log n\,\min\left(1,\frac{h(n)^2}{k}\right).
+\]
+\end{lemma}
+\begin{proof}
+The first bound is immediate. To prove the second, keep a separate occurrence for every prime factor with multiplicity. At a time $i$ each prime $p$ present in $\varphi_i(n)$ loses exactly one occurrence, which produces the occurrences in the prime factorization of $p-1$ at time $i+1$. The other occurrences of $p$ remain. This gives the exact multiset at time $i+1$ by the formula for the totient, even when a larger prime produces new occurrences of $p$ at that time.
+
+Every occurrence can be followed back to a unique initial occurrence by recording the parent that produced it. Each resulting tree has at most $h(n)$ generations including its root, since every child is a proper prime predecessor of its parent. In each generation the combined sum of logarithms of the labels of all occurrences is at most $\log n$, because the children of $p$ contribute $\log(p-1)\le\log p$. All occurrences are eventually consumed. Consequently, with
+\[
+ a_p=\#\{i\ge0:p\mid\varphi_i(n)\},
+ \qquad
+ \sum_p a_p\log p\le h(n)\log n,
+\]
+the inequality holds because exactly one occurrence of $p$ is consumed at each time counted by $a_p$.
+
+For any prime $q$ present at time $k$, take one of its occurrences and trace its ancestors. The time intervals during which these successive occurrences exist, through time $k$, cover the $k+1$ times $0,\ldots,k$. Some ancestor, allowing the occurrence itself, has label $p$ with $a_p\ge(k+1)/h(n)$. All possible labels $q$ below such a $p$ number at most $f(p)\ll\log p$, counting the empty chain as well. Thus
+\[
+ \omega(\varphi_k(n))\ll
+ \sum_{p:\ a_p\ge(k+1)/h(n)}\log p
+ \le \frac{h(n)^2\log n}{k+1}.
+\]
+\end{proof}
+
+The unconditional candidate bound \cite[Theorem 1]{short} gives $h(n)=O(T\log T)$ with probability tending to one in either model. For integers, use the trivial height estimate by doubling for primes $\le\exp(T)$ and partial summation of the exceptional-prime count in that theorem above $\exp(T)$. The reciprocal sum of those exceptions is $O_D(T^{1-D})$ for $D>2$. For primes apply the theorem directly. In particular Lemma~\ref{queue} yields uniformly with probability tending to one,
+\begin{equation}\label{lateupper}
+ \log(1+\omega(\varphi_k(n)))\le T A_x(k)+O(\log(2T))
+ \qquad(k>T).
+\end{equation}
+
+\section{Assembling all times}\label{assemble}
+
+For an integer $d\ge2$, a prime $r_1\equiv1\bmod d$ contributes $d\mid\varphi(r_1)$ and $d\mid\lambda(r_1)$. Each of the two functions preserves divisibility under divisibility of its inputs. For $\varphi$ this follows from its prime-power formula, and for $\lambda$ it follows from the least common multiple formula. A chain in Lemma~\ref{seed} therefore gives
+\[
+ d\mid\varphi_k(n),\qquad d\mid\lambda_k(n).
+\]
+With $J=1$, that lemma gives the desired lower bound at early times. More precisely, for any fixed sufficiently small $\epsilon>0$, restrict first to the compact set of $0\le m\le1$ with $F(m)\ge\epsilon$. Use $\delta=F(m)-\epsilon/2$ in the lemma and shrink its interval so that $|F(c)-F(m)|<\epsilon/4$ there. Take a finite subcover. With probability tending to one, for all $1\le k\le T$ in this range and either iterate $g_k$,
+\[
+ \log b(g_k(n))\ge T(F(k/T)-\epsilon).
+\]
+For $F(k/T)<\epsilon$ this is trivial. The lemma at $m=1$ covers also an open interval around $k/T=1$ for both functions.
+
+For later times we use that several different first primes can supply several copies of a small prime. Fix $k_0=\lfloor T\rfloor$, and use Lemma~\ref{seed} at $m=1$ and $\delta=1-\epsilon/4$. Simultaneously for every prime $q\le L^\delta$ take $d=q$ and $J=\lfloor L^\delta/q\rfloor$. Each of the $J$ disjoint sets gives a different prime $r_1\equiv1\bmod q$ dividing $\varphi_{k_0-1}(n)$. Therefore
+\begin{equation}\label{multiplicity}
+ v_q(\varphi_{k_0}(n))\ge \lfloor L^\delta/q\rfloor
+      \qquad(q\le L^\delta).
+\end{equation}
+This conclusion uses distinct prime parents, never the multiplicity of different paths starting at the same prime.
+
+Each further totient can decrease a fixed $q$-adic valuation by at most one. If $k>T$, $A_x(k)\ge\epsilon$ and $q\le L^{A_x(k)-\epsilon/2}$, then
+\[
+ L^\delta/q\ \ge\ L^{\epsilon/4} k/T.
+\]
+Uniformly on this range, the last expression exceeds $k+2T/\log 2$ for all sufficiently large $x$. By \eqref{multiplicity}, $\varphi_k(n)$ is therefore divisible by every prime power $\le L^{A_x(k)-\epsilon/2}$, all of whose exponents are at most $T/\log2$. This yields the late lower bound for \eqref{lcm}, with the range $A_x(k)<\epsilon$ again trivial.
+
+To finish, if $\log b(M)\ge aT$ for fixed $0<a\le1$, then $M$ is divisible by every prime up to $L^a$, so
+\[
+ \log(1+\omega(M))\ge aT-O(\log(2T)),\qquad
+ \frac{M}{\varphi(M)}\ge (1+o(1))e^{\gamma_{\rm E}}aT.
+\]
+The estimates are uniform when $a$ stays in any fixed compact subinterval of $(0,1]$. Conversely if $1+\omega(M)\le L^a$ with $a$ bounded above and bounded away from zero, then the first $\omega(M)+1$ primes all lie below $L^{a+\epsilon}$ for large $x$. At least one of these is missing from $M$. Moreover $M/\varphi(M)$ is maximized for a given number of distinct prime divisors by taking the first primes. Thus
+\[
+ \log b(M)\le(a+\epsilon)T,\qquad
+ \frac{M}{\varphi(M)}\le (1+o(1))e^{\gamma_{\rm E}}(a+\epsilon)T
+\]
+by Mertens' theorem. Use the lower bounds just proved and the upper bounds \eqref{earlyupper}, \eqref{lateupper}, allowing an additive error of $2\epsilon$ in the exponents to handle the ends of the range. Letting $\epsilon$ tend to zero proves Theorem~\ref{profile}.
+
+\section{When a typical prime first appears and last disappears}
+
+The argument gives more than the total number of prime labels at a given time. Fix $0<a<1$, take the primes $q$ in $\mathcal Q=(L^a,2L^a]$, and let $c_a$ be the unique root of $F(c)=a$ in $(0,1)$. Define $t_-(q,n)$ and $t_+(q,n)$ as the first and last times $k\ge0$ with $q\mid\varphi_k(n)$, whenever such times exist. Write $\Phi(n)=\prod_{k\ge0}\varphi_k(n)$ as before.
+
+\begin{corollary}\label{times}
+Under P, in either model, fix $0<\epsilon<\min(c_a,1-c_a,1-a)$. With probability tending to one, every $q\in\mathcal Q$ divides $\varphi_k(n)$ throughout the integer interval
+\[
+ (c_a+\epsilon)T\ \le\ k\ \le\ L^{1-a-\epsilon}.
+\]
+Moreover the fraction of the primes in $\mathcal Q$ for which any of the following four estimates fails tends to zero in probability:
+\begin{align*}
+ |t_-(q,n)/T-c_a|&\le\epsilon,\\
+ |\log(1+t_+(q,n))/T-(1-a)|&\le\epsilon,\\
+ |\log(1+v_q(\varphi_{\lfloor T\rfloor}(n)))/T-(1-a)|&\le\epsilon,\\
+ |\log(1+v_q(\Phi(n)))/T-2(1-a)|&\le\epsilon .
+\end{align*}
+\end{corollary}
+
+\begin{proof}
+For all integer times in the displayed interval $A_x(k)$ exceeds $a$ by a positive fixed amount for sufficiently large $x$, since $F$ is strictly increasing on $(0,1)$. The divisibility assertion follows from \eqref{lcm}. In applying it to the first and last times we may use an arbitrarily smaller positive margin. For the early bound, the union of the prime sets at $1\le k\le (c_a-\epsilon)T$ has size at most $L^{a-\eta_1}$ for some $\eta_1>0$ with probability tending to one, by \eqref{earlyupper}. At time zero the expected number of primes from $\mathcal Q$ dividing $n$ is $O(1)$ in either model. Since $\#\mathcal Q\asymp_a L^a/T$, these exceptions are negligible.
+
+For the late bound, the proof of Lemma~\ref{queue} in fact bounds the \emph{union} of the sets of prime factors over all times $\ge k$, by the very same sum over ancestors with $a_p\ge(k+1)/h(n)$. Taking $k=\lfloor L^{1-a+\epsilon/2}\rfloor$ gives $o(\#\mathcal Q)$ by the bound for $h(n)$.
+
+For the two valuation estimates use \eqref{multiplicity} with a sufficiently small error parameter, so at time $\lfloor T\rfloor$ every $q\in\mathcal Q$ has valuation at least $L^{1-a-\epsilon/4}$. This gives a lower bound for $v_q(\Phi(n))$ by summing a decreasing sequence of positive integers from that valuation to one. For the upper bounds, the recorded occurrences of $q$ in Lemma~\ref{queue} number $a_q$ throughout the process. Hence
+\[
+ v_q(\varphi_k(n))\le a_q\quad\text{for all }k,\qquad
+ v_q(\Phi(n))\le a_q^2 .
+\]
+The same lemma gives $\sum_q a_q\log q\le h(n)\log n$. Thus the number of $q\in\mathcal Q$ with $a_q>L^{1-a+\epsilon/4}$ is $o(\#\mathcal Q)$ with probability tending to one. These upper and lower bounds imply the asserted estimates.
+\end{proof}
+
+\paragraph{Scope.}
+The proof gives a uniform logarithmic profile. It does not locate the critical window when $q$ is close to $\log x$, determine the fluctuations of the threshold, or prove the uniform large-prime assertion of \cite{egps}. For the Carmichael function, the distinct parents in \eqref{multiplicity} need not supply additive valuations. We make no corresponding assertion for its late profile. The lower bounds and the early upper bounds here require P. Only the deterministic late-stage estimate and its consequence from the companion upper sieve are independent of P.
+
+\begin{thebibliography}{9}
+\bibitem{egps}
+P. Erd\H os, A. Granville, C. Pomerance and C. Spiro,
+\href{https://math.dartmouth.edu/~carlp/iterate.pdf}{On the normal behavior of the iterates of some arithmetic functions},
+in \emph{Analytic Number Theory}, Progr. Math. \textbf{85}, Birkh\"auser (1990), 165--204.
+\bibitem{fkl}
+K. Ford, S. V. Konyagin and F. Luca,
+\href{https://arxiv.org/abs/0904.0473}{Prime chains and Pratt trees},
+\emph{Geom. Funct. Anal.} \textbf{20} (2010), 1231--1258.
+\bibitem{bb}
+J. Bansemer and D. Breyer,
+\href{https://doi.org/10.5281/zenodo.24986379}{Shifted primes: further consequences of a bilinear hypothesis},
+preprint, 8 December 2026, Section 8.
+\bibitem{hughes}
+S. D. Hughes,
+\href{https://arxiv.org/abs/2612.15815v1}{Two-point Chowla and multiplicative functions at shifted primes}, preprint, 9 December 2026.
+\bibitem{critical}
+\emph{A critical exponent for Pratt-tree height and the propagation of rare starting labels}, companion research draft, 13 December 2026, Sections 2 and 5.
+\bibitem{short}
+\emph{Short branches in prime chains and a bound for the typical height of Pratt trees}, companion research draft, 13 December 2026, Theorem 1 and Lemmas 2 and 4.
+\end{thebibliography}
+\end{document}

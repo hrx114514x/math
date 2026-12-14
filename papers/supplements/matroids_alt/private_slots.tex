@@ -1,0 +1,208 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amsfonts,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{17,54,89}
+\usepackage[unicode,colorlinks,linkcolor=ink,urlcolor=ink]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Weighted intersections of matroids}
+\fancyhead[R]{\small Research manuscript}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\title{\textbf{Simultaneous nonlinear rounding across matroid colors}}
+\author{}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\textbf{Abstract.} Given disjoint groups of square-free monomials and fractional matroid constraints on their variables, we provide a simultaneous rounding theorem controlled by the squared overlaps of each variable with the others. We apply this result to large intersecting families of parallel classes in arbitrary matroids. Each family can retain many alternatives simultaneously, with every choice of one per family common independent. The resulting sufficient condition for the exact weighted $k-1$ bound is given in Section 5. Section 6 supplements a companion manuscript.
+
+\section{A simultaneous rounding lemma}
+
+There are finitely many variables $y_v$, divided into colors. In each color the vector is in the independent-set polytope of a matroid. There are disjoint groups of variables, each variable having one owner $g$. Within each group there is a weighted family of monomials $a$ of nonnegative masses $w_a$. A monomial uses only variables owned by its group and at most one variable of each color. Define
+\begin{equation*}
+F_g(y)=\sum_{a\in g} w_a\prod_{v\in a}y_v,\quad
+ m_v=\sum_{a\ni v} w_a,\quad m_{vu}=\sum_{a\supseteq\{v,u\}} w_a\quad(u\ne v).
+\end{equation*}
+Assume $m_v\le1$ and $\sum_{u\ne v}m_{vu}^2\le C$ for all $v$.
+
+\textbf{Lemma.} For any $0<\varepsilon\le1$ there is an integral feasible vector $Y$ satisfying simultaneously for all groups
+\begin{equation*}
+F_g(Y)\ge F_g(y)
+    -2\varepsilon\sum_{v\in g}(1-y_v^2)-R,
+ \qquad R=\left\lceil 12(1+2C/\varepsilon^2)\right\rceil .          \tag{1}
+\end{equation*}
+
+\emph{Proof of (1).} Impose the requirement that
+\begin{equation*}
+\Psi_g(y)=F_g(y)+2\varepsilon\sum_{v\in g}y_v^2
+\end{equation*}
+does not decrease as long as $g$ still has more than $R$ fractional variables. Drop this requirement permanently once at most $R$ remain. The integral variables will be fixed throughout.
+
+Suppose there are $n>0$ fractional variables. In each color take a maximal chain of tight rank inequalities. Every tight set is a union of successive blocks by submodularity and maximality of the chain. Each block containing any fractional variables has at least two, since the sum in a block is integral. Pair up as many fractional variables as possible within each tight block. Use as directions the vector $+1,-1$ on each disjoint pair, and the singleton directions for every fractional variable outside all tight rows. There are at least $n/3$ disjointly supported directions tangent to all tight equalities.
+
+Join two directions by a graph edge when some pair $v,u$ on their respective supports has $m_{vu}>\varepsilon$. The maximum degree is at most $2C/\varepsilon^2$. Hence there is an independent subfamily of at least $n/[3(1+2C/\varepsilon^2)]$ directions. There are fewer active group requirements than directions in this subfamily. Form the matrix of directional derivatives of the active $\Psi_g$ on those directions. Each column has support of size at most two. A zero column itself gives the desired direction and affects at most two variables per group.
+
+Otherwise take a minimally dependent column set. With $q$ columns its rank is $q-1$. Every row touched has at least two nonzeros since all dependency coefficients are nonzero. The total number of nonzero entries is at most $2q$, so at most two entries in excess of two per touched row are possible. In particular each row has at most four nonzeros. Every partial derivative of $\Psi_g$ at its fractional variables is strictly positive. Thus a nonzero column affecting an active group has a nonzero there, since a cancelling pair in the same group would give a zero column. In the resulting dependence direction every active group therefore varies on at most four variables, except that a direction supported within a single group may contain two variables. In fact such a column is a singleton column in the derivative matrix and uses one of the two possible missing incidences in the bound $2q$. More explicitly, writing $r$ for the number of touched rows, the total number of moving variables in active groups is at most $2q\le2r+2$. Every touched row has at least two moving variables. Thus the bound four holds also counting the variables in same-group pairs.
+
+Within a moving group the second derivative of $F_g$ in each individual variable is zero. For any two moving variables its mixed derivative is at most $\varepsilon$ everywhere on the feasible segment, since distinct directions were nonadjacent and the members of a pair are in the same color. The second derivative of $F_g$ along the direction $z$ is therefore at least $-3\varepsilon\sum_{v\in g}z_v^2$. The convex addition contributes $4\varepsilon\sum_{v\in g}z_v^2$. Each active $\Psi_g$ is convex along this segment with derivative zero at its starting point. Moving to a boundary therefore decreases none of them.
+
+At each move, at least one further independent equality becomes tight, and all old equalities are preserved. Thus the procedure terminates with an integral point. Once a group requirement is dropped, $F_g$ can lose at most $R$ because each still moving coordinate affects mass at most one. Bounding the gain in its convex correction by $2\varepsilon\sum_{v\in g}(1-y_v^2)$ proves (1). $\square$
+
+\section{Heavy private parallel classes}
+
+Let $M_1,\dots,M_k$ be arbitrary matroids. Let $A_g$ be disjoint sets of labels and $x$ be a fractional common independent set of positive coordinates on these labels. Suppose that for every $a\in A_g$ the total mass of labels of $A_g$ meeting $a$ in a common parallel class in at least one color is at least $k-C$, counting $a$ itself just once. Put $p_{gv}=x(A_g\cap v)$ for each parallel class $v$ in a color. Let $A'_g$ comprise the labels of $A_g$ all of whose slots satisfy $p_{gv}>1/2$. Assume $k/2\le x(A'_g)\le x(A_g)\le k$ for each $g$. For each fixed $C$, and $k$ sufficiently large as a function of $C$, one can simultaneously retain subfamilies $A''_g\subseteq A'_g$ each of mass at least $e^{-2C} k/4$, such that \textbf{every} choice of at most one label from each $A''_g$ is common independent.
+
+Indeed, retain only the slots with $p_{gv}>1/2$ for some $g$, unique by feasibility. Call $g$ their owner and put $y_v=p_{gv}$. In a color the resulting vector is feasible in the simplified matroid on classes by the original rank inequalities. Use the slot tuples of $a\in A'_g$ as the monomials of group $g$ with weights $x_a$.
+
+For each $a\in A_g$,
+\begin{equation*}
+\sum_{v\in a}(1-p_{gv})\le C,\qquad
+ \sum_{b\in A_g} x_b (|a\cap b|-1)_+\le C,
+\end{equation*}
+where intersections count common slots, and the second sum includes the diagonal. Indeed, the sum of the $p_{gv}$ counts all covered mass with multiplicity and is at most $k$. The first bound and $\log z\ge-2(1-z)$ for $1/2\le z\le1$ give $F_g(y)\ge e^{-2C}k/2$. The second bound gives
+\begin{equation*}
+\sum_{u\ne v}m_{vu}^2
+ =\sum_{a,b\in A'_g:\,v\in a\cap b} x_a x_b (|a\cap b|-1)
+ \le C m_v\le C .
+\end{equation*}
+Moreover
+\begin{equation*}
+\sum_{v\in g}(1-y_v^2)\le4\sum_{v\in g}p_{gv}(1-p_{gv})
+ \le4C x(A_g).
+\end{equation*}
+Taking $\varepsilon=e^{-2C}/[64(C+1)]$ in (1) now yields the asserted lower bound for sufficiently large $k$.
+
+Each surviving monomial uses only slots chosen in the integral independent set of each color. Slots of distinct owners are distinct, so arbitrary representatives are simultaneously independent. This is stronger than finding one transversal. The hypothesis on private classes remains a genuine restriction and prevents an immediate application to all weighted matroid intersections.
+
+\section{Arbitrary matroids and near-saturated genuine cliques}
+
+\textbf{Theorem.} Let $M_1,\ldots,M_k$ be completely arbitrary matroids with a common positive fractional independent vector $x$. Take any disjoint label sets $A_g$ such that every two distinct labels within a set are parallel in at least one matroid. Let $d=k-1$ and $W_g=x(A_g)=d-\eta_g$ with $0\le\eta_g\le1/100$. For sufficiently large $k$ one can simultaneously retain in each set a subfamily of mass
+\begin{equation*}
+W_g-O(1+k\eta_g)
+\end{equation*}
+so that every choice of one label per retained family is common independent. The constants are absolute and the error is local to each group. The same conclusion holds for an arbitrary common contraction of the matroids provided the weights are feasible there.
+
+\emph{Proof.} Fix a group $A$ and suppress the index. Its labels are edges in the $k$-partite representation by parallel classes. Let $p_v$ be the $x$-load from $A$ on slot $v$ and let
+\begin{equation*}
+M=\sum_{a,b\in A:\,a\ne b} x_a x_b(|a\cap b|-1).
+\end{equation*}
+Intersections count common slots. The identity
+\begin{equation*}
+\sum_v p_v^2=W^2+d\sum_{a\in A}x_a^2+M
+\end{equation*}
+follows by counting ordered pairs and including the diagonal. Choose one edge $f\in A$. At a slot $v$ outside $f$, partition the labels through $v$ by one place where they meet $f$. There are at most $d$ choices. Thus $p_v^2/d-\sum_{a\ni v}x_a^2$ is at most the sum of ordered products of distinct labels in the same bucket. A pair so counted has a common slot on $f$, hence its total number of such counts over slots outside $f$ is at most $|a\cap b|-1$. Bound each bracket at the $k$ slots on $f$ by $1/d$. This proves
+\begin{equation*}
+W^2/d-d\sum_a x_a^2+M/d\le M+k/d .
+\end{equation*}
+Consequently the total load-weighted slack satisfies
+\begin{equation*}
+\Lambda:=\sum_a x_a\sum_{v\in a}(1-p_v)
+ =kW-W^2-d\sum_a x_a^2-M
+ \le (k/d)(W\eta+1).                                               \tag{2}
+\end{equation*}
+In particular removing every label using any slot of own-group load at most $1/2$ costs at most $2\Lambda$.
+
+Apply the simultaneous rounding lemma to the remaining monomials, using their full own-group loads $p_v$ as starting variables. There are no ownership ambiguities. Here $C=2$ suffices for the squared-coincidence bound proved in Section 2, since each label meets mass $W\ge k-2$. The starting value in group $g$ is at least $W_g-3\Lambda_g$ by the union bound on the product, and the penalty sum $\sum_{v\in g}(1-p_v^2)$ is at most $4\Lambda_g$. Choose $\varepsilon=1/16$. The retained monomials have mass at least $W_g-4\Lambda_g-R$ with $R=\lceil12(1+4\cdot16^2)\rceil$. This is positive for large $k$. By independence of the selected slots in their respective simplifications and disjoint ownership, any rainbow choice is common independent. $\square$
+
+\section{Accommodating an extra prescribed label}
+
+Keep the hypotheses of Section 3. We give two simultaneous insertion statements. For each color use the simplification on the heavy private classes, with starting vector $p$ from Section 3. Additional prescribed labels are handled by contracting them before applying the rounding lemma. Contraction by one label costs at most one unit of fractional mass in each color. Indeed, take any coordinatewise maximal vector below the old vector feasible on the new residual matroid. The unsaturated coordinates lie on a tight union, and the rank has dropped by at most one on that union. Slots corresponding to contracted labels or their parallels become loops and receive zero weight. This uses the matroid on the original labels before restriction to the class representatives, so it also permits the prescribed label to be outside the candidate support.
+
+More generally, starting the rounding with any feasible vector $p'\le p$ in the contracted simplification, write $D_g=\sum_{v\in g}(p_v-p'_v)$. The product loss in a group is at most $D_g$ by unit coordinate loads. The additional convex penalty is at most $4\varepsilon D_g$. Thus a group retains at least
+\begin{equation*}
+W_g-4\Lambda_g-(1+4\varepsilon)D_g-R
+\end{equation*}
+mass with the constants of Section 3. This is positive for sufficiently large $k$ whenever $D_g\le 3k/5$. The term simplification after contraction here means the matroid induced on the fixed representatives, allowing them to become parallel or loops.
+
+\textbf{Lemma.} If a prescribed nonloop label $e$ has at least one distinct label compatible with it in each $A_g$, then it can be inserted with one representative from every group. Compatibility means independence of the pair in every matroid.
+
+\emph{Proof.} Clip the heavy slot weights after contraction by $e$ as just described. The total deficit is at most $k$. If all groups have deficit at most $3k/5$, apply the rounding lemma. Otherwise let $g$ be the unique group above this threshold.
+
+We find a compatible label $a\in A_g$ whose own heavy slots lose at most $k/20$ from this clipping. Let $r$ be the weight of compatible labels in $A_g$. If $r\ge100$, the weighted sum of their losses is at most $D_g\le k$ since each slot has original load at most one, giving the assertion. If $r<100$, the labels in $A_g$ meeting $e$ have mass $W_g-r$, counting $e$ itself if present. By (2), at most $2\Lambda_g$ mass has a light slot. Thus at least $W_g-r-2\Lambda_g$ of the clipping loss is forced on the heavy slots parallel to $e$. No such slot belongs to a compatible label, and the remaining total loss is at most $k-W_g+r+2\Lambda_g<k/20$ for sufficiently large $k$.
+
+Contract this chosen $a$ in addition to $e$, and omit group $g$ from the remaining choice. In any color, if $a$ has a heavy slot $v$ in $g$, its contraction costs the other groups at most $1-p'_v$ because the deleted slot itself already supplies $p'_v$ of the rank loss, by first clipping on all slots including $v$. If the slot is light use cost one. The sum of the original slot deficiencies of $a$ is at most $k-W_g\le1.01$, and $a$ has at most two light slots. Hence the extra cost to all other groups combined is at most $1.01+2+k/20$. They previously had total deficit less than $2k/5$, so each still passes the $3k/5$ test. Rounding on these groups completes the insertion. $\square$
+
+\textbf{Lemma.} If two distinct compatible labels $e,e'$ each meet every member of one group $A_g$, they can jointly be inserted with one representative from every \emph{other} group. Here meeting includes equality of labels. The same holds for either one alone.
+
+\emph{Proof.} Contract the prescribed labels in the original matroids. In each color their slots are different, whenever both labels are prescribed, since they are compatible. For each prescribed label at least $W_g-2\Lambda_g$ of the clipping loss is forced on its heavy slots in group $g$, by its contacts with that group. The two collections of slots are disjoint. The total cost in all other groups is at most $2(k-W_g+2\Lambda_g)$, less than $3k/5$ for sufficiently large $k$. Omit group $g$ and round in the remaining groups. $\square$
+
+\section{A sufficient condition for the exact weighted bound without a restriction on the matroid ranks}
+
+\textbf{Theorem.} Let $x$ be a positive fractional common independent vector for $k$ arbitrary matroids, with $k$ sufficiently large. Suppose there is a maximum-price common independent set $S$ for positive prices $q$ and disjoint families $A_f$ indexed by $f\in S$ with the following properties.
+
+\par\hangindent=1.5em\noindent 1. Each label in $A_f$ has price $q_f$.
+\par\hangindent=1.5em\noindent 2. Every two distinct labels in one $A_f$ are parallel in some color.
+\par\hangindent=1.5em\noindent 3. $x(A_f)\ge k-1-1/100$.
+
+Then $q\cdot x\le(k-1)q(S)$.
+
+\emph{Proof.} The upper bound $x(A_f)\le d$ follows by taking $Q=A_f$ and $B$ empty in the reciprocal proof below. By the first insertion lemma, every label must meet every member of at least one group, since otherwise one could add its positive price to the sum of representative prices. It cannot meet all members of two groups as the sum of its parallel-class capacities is at most $k$. Assign it to its unique group. Each $A_f$ is assigned to itself. By the second insertion lemma, within the group assigned to $f$ the prices $u_e=q_e/q_f$ satisfy $u_e\le1$ and $u_e+u_{e'}\le1$ for every compatible pair. Also $u_e=1$ on $A_f$.
+
+Maximize $\sum x_e u_e$ in this group under these displayed constraints, nonnegativity and the indicated unit coordinates. There is a half-integral optimum. Indeed in any extreme solution, the graph of tight pair constraints among strictly fractional variables cannot have a bipartite component, since the two sides could be perturbed in opposite directions. Each component therefore contains an odd cycle, forcing all its variables to be $1/2$.
+
+Let $Q$ be the labels of unit value and $B$ the labels of value $1/2$ in this optimum. Write $Y=x(Q)\ge x(A_f)>2$ and $Z=x(B)$. Every member of $Q$ meets all other members of $Q\cup B$. For a slot $v$ in color $j$ of positive $Q$-load, the family $Q_v$ through $v$ meets every member of $(Q\cup B)\setminus(Q_v\cup B_v)$ outside color $j$. Here is the short reciprocal proof of $Y+Z\le d+x(B_v)$. Write $A=Q_v$ and $F=(Q\cup B)\setminus(Q_v\cup B_v)$ with $M=x(F)>0$. Outside color $j$ let $t_b=1-x(F_b)\ge x(A_b)$. On any $a\in A$ the sum of these $d$ values over its slots is at most $d-M$ because it meets every member of $F$. Thus
+\begin{equation*}
+dM\ge\sum_{a\in A}x_a\sum_{b\in a,\ b\text{ outside }j}(1-t_b)/t_b
+ \ge x(A)dM/(d-M)
+\end{equation*}
+by the slot capacities and convexity. Hence $x(A)+M\le d$, as required. Averaging with probabilities $x(Q_v)/(kY)$ bounds the average deletion by $Z/Y$ since each label of $B$ sees total $Q$-load at most $k$. Hence $Y+Z/2\le d$. Summing this bound with coefficients $q_f$ proves the theorem. $\square$
+
+The hypothesis of large genuine intersecting families in this last theorem is substantial. Temporary parallel classes that appear only after contraction by the whole selected set do not automatically satisfy it.
+
+\section{A localization lemma for unrestricted exceptional labels}
+
+This observation returns to the notation of Sections 2--4 of the companion manuscript \emph{The exact weighted fractional Ryser bound with a linear number of exceptional matroid colors}. It isolates the part of that proof where the restriction on the number of exceptional incidences is necessary. In this section \emph{no} restriction is imposed on the number of higher-rank summands containing a general label. Keep $h=k/1000$, a maximum-price common independent set $S$, a subset $P$ of $S$, $G=S\setminus P$, the residual weights $z$, and pairwise disjoint families $A_g$ with $g\in A_g$, price $q_g$, outside $U=\bigcup_i\operatorname{cl}_i(P)$, satisfying
+\begin{equation*}
+z(A_g)\ge k-8h,\qquad z(N(a)\cap A_g)\ge k-9h\quad(a\in A_g).
+\end{equation*}
+Here $N(a)$ uses the ordinary rank-one direct summands only. Assume each candidate in each $A_g$ has at most $h$ exceptional colors. Other labels, including those in $P$, may have as many as $k$.
+
+\textbf{Lemma.} Every $e\notin U$ meets all of a unique $A_g$ via parallel classes in the matroids contracted by $P$, allowing equality as a meeting. It has $q_e\le q_g$. If two distinct such labels assigned to one $g$ are independent together modulo $P$, their combined price is at most $q_g$. In particular
+\begin{equation*}
+\sum_{e\notin U}q_ez_e\le (k-1) q(G).
+\end{equation*}
+This conclusion is independent of the number of exceptional colors at a prescribed outside label.
+
+\emph{Proof.} The candidate conflict graph and exceptional matroid constraints of Lemma 2 of that manuscript still allow simultaneous representatives whenever each group has remaining weight at least $2(1+10h)$. To prescribe $e$ over $P$, delete ordinary contacts and clip the candidate weights on exceptional summands after additionally contracting $e$. This costs at most one per color where $e$ is ordinary and one per color where $e$ is exceptional, a total of at most $k$. If every group loses at most $3k/5$, representatives can still be chosen in all groups, contradicting optimality.
+
+If one group loses more than $3k/5$, the total cost elsewhere is below $2k/5$. Suppose that some $a\in A_g$ in this group is distinct from $e$ and compatible with $e$ modulo $P$. Force $a$ as well and omit $g$ from the representative problem. Additional ordinary conflicts outside this group cost at most $9h$ by the internal neighborhood condition. The additional exceptional contraction costs at most $h$. All other groups retain enough mass, again contradicting optimality. Thus $e$ meets all of $A_g$ in the contracted representation. It cannot meet all of a second family since its aggregate parallel-class capacities are at most $k$.
+
+To insert $e$ alone or two compatible prescribed labels $e,e'$ assigned to $g$, contract the prescribed labels over $P$ and perform the same deletions and clipping, initially counting \emph{all} groups. For each prescribed label a loss of at least $k-8h$ is forced in $A_g$, since all of that group is parallel to it somewhere. For a pair these costs are additive when counted before taking coordinatewise minima across colors. Indeed each forced loss occurs on a class parallel to a prescribed label in that color, and two compatible labels have disjoint classes in every color. The total loss counted this way is at most $k$ or $2k$, respectively. Thus other groups lose at most $16h$ combined and can still be represented. The asserted price inequalities follow. The half-integral argument of Section 5, now for weights $z$ on the projected parallel classes, gives the final bound. $\square$
+
+The lemma permits arbitrary labels outside the large families. Forming the families themselves while controlling the cost of $P$ remains the obstacle in the fully unrestricted problem.
+
+\section{Exact marginal transfer through two matroid intersections}
+
+Here is an independent route to the target bound under a condition on slot loads. It requires no assumption about prices, optimal selected sets, or pairwise intersections.
+
+\textbf{Theorem.} Let $x$ be a positive common fractional independent vector of $k$ arbitrary matroids. Partition the ground set into groups $A_g$ and let $r\ge1$ be an upper bound on each $x(A_g)$. For every $a\in A_g$ and each color $i$ let $p_{ig}(a)$ be the $x$-mass in $A_g$ of the parallel class of $a$ in that color, including $a$. Suppose
+\begin{equation*}
+\sum_{i=1}^k (1-p_{ig}(a))\le c,\qquad 2c+1/r\le1 .
+\end{equation*}
+Then the vector $x/r$ is in the convex hull of common independent sets.
+
+\emph{Proof.} Each occupied class is private to one group since $p_{ig}(a)\ge1-c>1/2$ for each of its users. Write $p_v$ for the mass of an occupied slot $v$, where a slot is a parallel class tagged with its color. Let $M$ be the direct sum of the simplifications of the input matroids on these slots. The vector $p$ lies in the independent-set polytope of $M$ by the original rank inequalities. Extend it coordinatewise to a fractional basis $p'$. Thus $q=1-p'$ is a fractional basis of the dual $M^*$.
+
+Order all slots in each group by nonincreasing $p_v$. On each prefix $F$ in this ordering impose the bound $|D\cap F|\le\lceil q(F)\rceil$ on a deletion set $D$. These nested quotas across disjoint groups define a laminar matroid. The vector $q$ is feasible for its independence polytope. By the integral two-matroid intersection theorem applied to this matroid and $M^*$, sample a deletion set $D$ with marginals $q$, independent in both. Every realized deletion set is a basis of $M^*$ since its expected size is the rank. Hence its complement is a basis of $M$.
+
+Summation by parts in the prefix bounds gives, in each group,
+\begin{equation*}
+\sum_{v\in D\cap g} p_v\le 1+\sum_{v\in g}p_v q_v
+ \le1+\sum_{v\in g}p_v(1-p_v)\le1+c\,x(A_g).
+\end{equation*}
+The last inequality follows by summing the pointwise hypothesis with weights $x_a$. A label is available if all its slots survived. In every outcome the mass of unavailable labels per group is at most $1+cr$, whereas any fixed label is available with probability at least $1-c$ by the union bound.
+
+In each group demand probability $x_a/r$ for each label $a$, choosing at most one available label in any outcome. The fractional Hall conditions hold. Indeed a subset of mass above $1+cr$ always has an available member and its demand is at most one. Every smaller nonempty subset has an available member with probability at least $1-c$, which dominates its demand by $c+1/r\le1-c$. A transportation plan therefore realizes the desired choices conditional on the deletion set. Combine these plans across groups. Since the selected labels have different slots in every color and all their slots lie in the retained basis, they are common independent. $\square$
+
+\textbf{Corollary.} Let $d=k-1\ge3$. If the support splits into genuine pairwise-intersecting groups of masses $W_g>d-1/(2k)$, then $x/r$ is attainable with $r=\max_g W_g\le d$, without any equal-price hypothesis.
+
+\emph{Proof.} The stability lemma in Section 9 of the companion manuscript on the exact sparse bound shows that each group is a truncated plane after duplicate lines are merged. Write $\eta=d-W_g<1/(2k)$ in a group. Every slot in it has load at least $1-\eta$ in its color. The sum of the deficiencies on one line is $1+\eta-dw_L$, where $w_L$ is the merged line mass. In particular $w_L\ge (1-d\eta)/d>1/(2d)$, so different groups cannot share slots, also by their loads above $1/2$.
+
+Use the preceding proof with the simpler quota of at most one deletion per group. This is feasible since the sum of all slot deficits in a group is $k\eta<1/2$. An unavailable subset has mass at most one and any fixed line is available with probability above $1/2$. Since $r>2$, the same Hall proof applies. $\square$
+\end{document}

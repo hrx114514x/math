@@ -1,0 +1,119 @@
+\section{A double-logarithmic lower bound}\label{quantitative}
+
+The previous proof works with the fixed Tiles input and a direct covering argument. If the initial space may grow with the intended length, one can instead start with a redundant list and keep the number of tensor factors per step constant. We give the details because the dimension cost of the selection step matters here.
+
+\begin{thm}\label{loglog}
+For all sufficiently large $d$, the supremum of the EB indices of bistochastic PPT channels on $M_d(\C)$ is at least $c\log\log d$ for an absolute $c>0$. One may require rational Choi matrices invariant under both partial transposes.
+\end{thm}
+
+\subsection{Redundant initial data}
+
+In this section a test is a list of pairs $(u,V)$ with $u$ a real vector on the first side and $V$ a nonzero real-defined subspace on the second side. Different occurrences may be treated as distinct. A test is active on $y$ when $P_V y\ne0$ for every occurrence. The family of tests has multiplicity parameter $q$ if for every list of at most $q$ nonzero vectors on the second side, a single test is active on them all. At a step with exponent $a\ge1$, we have a real Choi matrix $R(t)$ of a chain, a real anchor $x$, and fixed tests independent of $t$. Write $W=\tr_B R$ and $\|v\|_W^2=v^*Wv$. Require
+\begin{align}
+ &u\otimes V\subseteq\ker R \text{ for every occurrence},\qquad
+ \tr R=O(t^{-6a}),\qquad \|x\|_W^2=1, \label{qs}\\
+ &h_J=x-\sum_{(u,V)\in J}u,\qquad
+ \|h_J\|_W^2=O(t^a)\quad\text{for every test }J. \label{qe}
+\end{align}
+Here $u\otimes V$ means $(\C u)\otimes V$. This time the zero conditions are exact and the sums of the vectors are approximate in the marginal seminorm.
+
+As long as $q\ge1$, these conditions imply entanglement for small $t$. In a separable decomposition $R=\sum_\nu \proj{z_\nu}\otimes\proj{y_\nu}$ with nonzero factors, choose a test $J(\nu)$ active on $y_\nu$. Each $u$ in it is orthogonal to $z_\nu$ by \eqref{qs}. Therefore
+\[
+ 1=\sum_\nu |\langle x,z_\nu\rangle|^2\|y_\nu\|^2
+ \le \sum_J\|h_J\|_W^2=O(t^a).
+\]
+This contradiction is independent of the number of summands.
+
+We record the geometric input and its proof. For any $b\ge3$ there is a real PPT operator on $\C^3\otimes\C^b$ with $M=b(b+1)/2$ product zeros $x_i\otimes y_i$ such that any three $x_i$ span and any $b$ of the $y_i$ span. To construct it, put $d_i=2^i$, $D=\operatorname{diag}(d_i)$, start with $s_i=d_i$, and let
+\[
+ B_{ii}=d_i^2,\qquad B_{ij}=h(s_j-s_i)/(d_i-d_j)\ (i\ne j),\qquad
+ C=\begin{pmatrix}I&D&B\\0&\sqrt h\,\one^{\mathsf T}&-\sqrt h\,s^{\mathsf T}\end{pmatrix}.
+\]
+The operator $C^{\mathsf T}C$ is invariant under both partial transposes since $DB-BD=h(\one s^{\mathsf T}-s\one^{\mathsf T})$. We vary $s$ and $h$ and take a real choice with $h>0$. In the chart $x=(z,t',1)$ the product zeros solve
+\[
+ (zI+t'D+B)y=0,\qquad (t'\one-s)^{\mathsf T}y=0.
+\]
+At $h=0$ these continued equations have $b$ simple singleton solutions with $t'=s_i$, $y=e_i$, and one simple solution per unordered pair $i,j$ at $t'=-(d_i+d_j)$ with $y$ supported on those two indices. In each case $z=-t'd_i-d_i^2$. For simplicity use the chart $y_i=1$. At a singleton the first rows solve for $z$ and all other coordinates of $y$, then the final row solves for $t'$. At a pair the first rows solve for $z,t'$ and the coordinates outside $i,j$, then the last row fixes $y_j$.
+
+For completeness, the continuations permute these labels as the full symmetric group. Move $s_i$ at $h=0$ in the complex plane towards $t_0=-(d_i+d_j)$, avoiding the other exceptional values. Only $i$ and $ij$ coalesce. Put $v=t'-t_0$, $w=t_0-s_j$, $\Delta=d_j-d_i$. At $s_i=t_0$ eliminate $z$ and the remaining $y$ coordinates by the equations except row $j$. At the collision the pivots are $1$, the nonzero diagonal entries outside $i,j$ and $w$. Thus $y_j=-v/w+O(v^2,h)$, $y_l=O(h)$ outside $i,j$, and $z=-t'd_i-d_i^2+O(hv,h^2)$. The remaining equation is
+\[
+ -(\Delta/w)v^2+(w/\Delta)h+O(v^3,hv,h^2)=0.
+\]
+Consequently $h=v^2u(v)$ with $u(0)\ne0$ and a small loop in $h$ interchanges these two roots. The loop is reachable from the original path. Indeed with $s_i$ varying, Weierstrass preparation gives a quadratic in $v$ whose discriminant has nonzero $h$ derivative, so its complement in a small coordinate polydisc is connected. All other branches remain simple there. The same argument interchanges $j$ and $ij$. These transpositions generate the symmetric group.
+
+At the base point the singleton $y_i$ are a basis, while the singleton $x_i=(-2d_i^2,d_i,1)$ include three independent vectors. Thus no determinant of the specified sizes vanishes identically as a holomorphic germ, by permutation of the labels. The product of the finitely many determinants is a nonzero germ and cannot vanish on an open real box near the base point with $h>0$. This proves the geometric assertion.
+
+Choose $b=2q+3$. For any $q$ nonzero second vectors at most $q(b-1)$ of the $y_i$ are orthogonal to at least one of them. At least three remain. Take a rational anchor of positive marginal expectation, for instance $e_0$, and normalize the operator. Use all triples of the zeros as tests, rescaling the first vectors separately within each test to sum to the anchor. This gives \eqref{qs}--\eqref{qe} at length one with $a=1$, test length three, and at most $M^3$ tests. The data in this argument need only be real.
+
+\subsection{A constant number of slots}
+
+Set $k=32$ and $N=4k$ throughout this section. Suppose there are $P$ old tests of length at most $s$. To have multiplicity parameter $q'$ at the next step it suffices that
+\begin{equation}\label{costq}
+ q\ge (1+Ns)q'.
+\end{equation}
+Indeed, for at most $q'$ nonzero Bob tensors on $N$ slots, choose an old test at each slot successively. At a new slot take a nonzero slice of each tensor. Also take, for each previously chosen occurrence, a nonzero slice at the new slot of the tensor projected at that earlier occurrence. The latter projection is nonzero by construction. There are at most $(1+Ns)q'$ slices, so one test works for all of them. This gives \eqref{slotpair} simultaneously for all the tensors and every pair of distinct slots, with their respective chosen subspaces. The new tests will be indexed by all $P^N$ possible assignments of old tests to the $N$ slots.
+
+Partition the slots into four fixed groups of size $k$. Fix an assignment $x_0$ of old tests and suppress it in the notation for the next display. In a group $P_0$, using the old test $J_r$ in slot $r$, telescope
+\begin{equation}\label{qtele}
+ x^{\otimes P_0}-\bigotimes_{r\in P_0} h_{J_r}
+   =\sum_{r\in P_0,\,(u,V)\in J_r} v_{r,u}.
+\end{equation}
+Here $v_{r,u}$ has $h_{J_j}$ before slot $r$, the specified $u$ in that slot and $x$ thereafter, in the fixed order within the group. Call an individual summand a choice $c$, retaining its group, slot, occurrence and test assignment in its name. Write $v_c$ for the corresponding vector. Let $H_{x_0,P_0}$ denote the full defect tensor in \eqref{qtele}. A hat on a vector fills unused slots by $x$.
+
+A label of the new test $x_0$ is an ordered pair $(c,d)$ of choices on different groups. Thus its length is at most $12k^2s^2$. Give all labels of all tests a common coordinate space with basis $e_l$, and let $c_{x_0}$ denote the sum of the basis vectors of that test. To avoid ambiguity, a label carries a choice if it uses that choice in one of its two positions. Its new pair is $e_l$ together with the subspace on Bob using the two chosen $V$ factors at the two designated slots and unrestricted vectors elsewhere. The simultaneous selection just proved gives the required active test for any $q'$ tensors.
+
+\subsection{A completion with exact zeros}
+
+We detail a modification of Lemma~\ref{completion}. It is needed because \eqref{qtele} has a small remainder. As before all arrays are real and symmetric with symmetric blocks. Within each test put diagonal blocks $[\widehat v_c,\widehat v_d]$ for the labels $(c,d)$ on groups $1,2$ in that order, and zero otherwise. For each pair of distinct tests use groups $1,2$ on the first and $3,4$ on the second, taking either fixed ordering of the tests. For such labels $(c,d)$ and $(c',d')$ put
+\[
+ [\widehat{v_c\otimes v_{c'}},\,\widehat{v_d\otimes v_{d'}}]
+\]
+in their block and in the reverse block. Call the resulting array $L$. Denote by $\mathcal V$ the list of filled single choices and filled double choices on distinct groups, allowing choices from different tests. A label carries such a vector if it carries one of its constituent choices. Keep occurrences separate. Define three positive arrays by the following finite sums:
+\begin{align*}
+ U&=\sum_{w\in\mathcal V}\ \sum_{l\text{ carrying }w}
+             \proj{e_l\otimes w},\\
+ D_0&=\sum_{w\in\mathcal V}
+ \ \sum_{\substack{l,l'\text{ in one test}\\l,l'\text{ carrying }w}}
+             \proj{(e_l-e_{l'})\otimes w},\\
+ E&=\sum_{c,\ l\text{ carrying }c}\ 
+       \sum_{y_0,Q_0}\proj{e_l\otimes\widehat{v_c\otimes H_{y_0,Q_0}}}.
+\end{align*}
+In the last sum $y_0$ runs over all assignments and $Q_0$ over groups other than the group of $c$. For any label $l$, every vector used in its diagonal block on the old input space has at least one of that label's two prescribed first vectors in the prescribed slot. More precisely, the range is contained in the sum of the two corresponding tensor subspaces. This support statement holds for each of $L,U,D_0,E$.
+
+For a block vector $z=(z_l)_l$ set $A_z=(z^*Uz)^{1/2}$ and $B_z=(z^*(D_0+E)z)^{1/2}$. We claim for a fixed constant $C$ that
+\begin{equation}\label{sos-bound}
+ z^*Lz\ge -C A_z B_z.
+\end{equation}
+Every evaluation $z_l^*w$ with $l$ carrying $w$ is bounded by $A_z$. Within the same test switching it to any other label carrying $w$ costs at most $B_z$. For each choice $c$ fix one carrying label $l(c)$ and set $r_c=z_{l(c)}^*\widehat v_c$. In test $x_0$ let $s_{x_0,P_0}$ be the sum of these values over group $P_0$. For two distinct groups of this test sum
+\[
+ \sum_{c,d} z_{(c,d)}^*\widehat{v_c\otimes v_d}
+\]
+over their respective choices. Switching all labels to $l(c)$ and summing out $d$ gives $s_{x_0,P_0}+O(B_z)$ by \eqref{qtele} and the corresponding terms of $E$. Switching instead to $l(d)$ gives the same estimate for the other group. Hence all group sums in a given test equal a common representative $s_{x_0}$ up to $O(B_z)$.
+
+For a diagonal contribution switch each single evaluation to its chosen label. For a cross contribution, one orientation has the form
+\[
+ \sum_{c,d,c',d'}
+ \big(z_{(c,d)}^*\widehat{v_c\otimes v_{c'}}\big)
+ \overline{\big(z_{(c',d')}^*\widehat{v_d\otimes v_{d'}}\big)} .
+\]
+Switch to $l(c)$ and $l(d')$, respectively. The two factors now depend on disjoint sets of choices. They sum separately to $s_{x_0}+O(B_z)$ and $s_{y_0}+O(B_z)$ by \eqref{qtele}. The reversed dyad works with $l(d)$ and $l(c')$. At each replacement the old and new sums are $O(A_z)$, and their difference is $O(B_z)$, so the product errors are $O(A_zB_z)$ without any need to bound $B_z^2$. We obtain $z^*Lz=|\sum_{x_0}s_{x_0}|^2+O(A_zB_z)$, proving \eqref{sos-bound}.
+
+Choose a fixed integer $M>C^2$ and form
+\[
+ J(F)=L+t^{18a} U+ M t^{-18a}(D_0+E).
+\]
+This matrix is positive by \eqref{sos-bound} and the arithmetic-geometric mean inequality. It defines a PPT map. On applying $F^\dagger$ to the first side of $R^{\otimes N}$, the new pairs are exact product zeros by the support statement. The enlarged factorization again has one additional PPT map.
+
+In the tensor seminorm for $W^{\otimes N}$, the squared cost of any $w\in\mathcal V$ is $O(t^{-12a})$ since at most two slots have arbitrary first vectors. The vectors used in $E$ cost $O(t^{(k-6)a})$. The block sums of $D_0$ between test vectors vanish. In $L$ the sums evaluate to $1+O(t^{ka/2})$ in the marginal form by \eqref{qtele}, since every full defect tensor has seminorm $O(t^{ka/2})$. Consequently, for the new marginal $W'$,
+\[
+ c_{x_0}^* W' c_{y_0}=1+O(t^{6a}),\qquad
+ \tr W'=O(t^{-30a}).
+\]
+Indeed $U$ contributes $O(t^{6a})$ and the error from $E$ is $O(t^{(k-24)a})$. Take any one $c_{x_0}$ as the new anchor and normalize its squared mass to one. Differences between this anchor and every test sum have squared mass $O(t^{6a})$. Thus \eqref{qs}--\eqref{qe} hold with new exponent $6a$, since $30a\le36a$.
+
+\subsection{Size of the construction}
+
+For length $m$ take $s_1=3$ and $s_{j+1}=12k^2s_j^2$. Choose $q_m=1$ and $q_j=(1+Ns_j)q_{j+1}$ backwards. Then $\log s_j=O(2^j)$ and $\log q_1=O(2^m)$. The initial $b=2q_1+3$ has $\log b=O(2^m)$ and the initial number of tests $P_1$ is at most $b^6$. The number of tests satisfies $P_{j+1}\le P_j^N$. Each step raises the old dimensions to the $N$th power and introduces a space of dimension at most $P_{j+1}s_{j+1}$. Hence the final dimension after directed completion has logarithm $O(m(2N)^m)$. This bound uses \emph{subspaces} on Bob's side, so that no list of basis completions on the other slots is needed.
+
+If rational data are desired, first fix a small parameter giving a nonseparable composition. Perturb its individual real Choi matrices slightly into the positive definite cone by adding a small multiple of the identity, and approximate within the real rational linear space fixed by both partial transposes. Nonseparability persists by closedness of the separable cone. The directed completion and padding now give the claimed bound in every sufficiently large dimension. This proves Theorem~\ref{loglog}. \hfill$\square$
+

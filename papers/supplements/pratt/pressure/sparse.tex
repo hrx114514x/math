@@ -1,0 +1,305 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{18344A}\definecolor{sea}{HTML}{006B71}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Sparse labels in prime chains}}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace December 2026}
+\fancyfoot[C]{\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\wt}{\mathfrak w}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\bad}{\mathcal E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\phiit}{\varphi}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\title{\vspace{-1.4cm}\color{ink}\bfseries Large prime labels and the late stages of Carmichael iteration under a growing-tuple bound}
+\author{\small AI-generated research draft for independent mathematical review}
+\date{\small 13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a conditional argument for uniform exclusion of a prescribed large prime from all iterated totients, the first assertion of a conjecture of Erd\H os, Granville, Pomerance and Spiro. Under the same hypotheses, the logarithm of the number of distinct prime divisors at every Carmichael iterate has a profile that vanishes at $e\log\log x$ on the scale of $\log\log x$. This is a statement about breadth. It leaves open the possible occurrence of a small number of labels at greater depths. A separate upper bound for growing tuples of nested linear forms is required in addition to the progression hypothesis of the companion paper. The growing-tuple bound is unproved. We also give an equivalent local criterion for uniform exclusion under the progression hypothesis alone. This draft has not been peer reviewed.
+\end{abstract}
+
+\section{The additional hypothesis}
+
+Use the notation of \cite{time}: $L=\log x$, $T=\log L$, $\varphi_k$ and $\lambda_k$ are the $k$th Euler and Carmichael iterates, and $b(M)$ is the largest $d$ such that every integer in $[1,d]$ divides $M$. Write $\Phi(n)=\prod_{k\ge0}\varphi_k(n)$. The two models for $n$ are the uniform integer and the uniform prime in $(x,2x]$. Write $q\prec r$ for primes with $q\mid r-1$.
+
+\paragraph{P.}
+For fixed $0<\eta<1$, $R>1+\eta$ and $D>0$, outside $O_{\eta,R,D}(Q(\log Q)^{-D})$ prime moduli $q$ per dyad $(Q,2Q]$, assume
+\[
+ \pi(y;q,1)=\frac{y}{q\log y}
+   \left(1+O_{\eta,R,D}\big((\log q)^{-1/20}\big)\right)
+ \qquad (q^{1+\eta}\le y\le q^R).
+\]
+See \cite[\S2]{critical} for the deduction from the prime part of Hughes \cite[Theorem 12]{hughes}.
+
+\paragraph{U.}
+For each fixed $0<\eta<1$, all sufficiently large $Q$, all
+$1\le j\le(1-\eta)\log Q/\log\log Q$, and all integer lists $m_1,\ldots,m_j\ge2$ of product at most $Q^2$, put
+$R_0(v)=v$, $R_i(v)=m_i R_{i-1}(v)+1$. Assume
+\[
+ \#\{Q<v\le2Q:R_0(v),\ldots,R_j(v)\ \text{all prime}\}
+     \le Q(\log Q)^{-(1-\eta)j}.
+\]
+This is $U_1$ of \cite[\S7]{critical}. It does not follow here from P, from the cited preprint on shifted primes, or from a fixed-length tuple estimate.
+
+\begin{theorem}\label{main}
+Assume P and U, and use the companion upper-sieve estimates \cite{short,critical}. For every $\epsilon>0$ we have in either model
+\begin{equation}\label{uniform}
+ \sup_{q>L^{1+\epsilon},\ q\ {\rm prime}}
+       \Pr(q\mid\Phi(n))=o(1).
+\end{equation}
+For $c>0$ put $B(c)=\max(0,c(1-\log c))$. In either model, in probability,
+\begin{align}
+ \sup_{k\ge1}\left|\frac{\log(1+\omega(\lambda_k(n)))}{T}
+                              -B(k/T)\right|&\longrightarrow0,\label{height}\\
+ \sup_{k\ge1}\left|\frac{\log b(\lambda_k(n))}{T}
+                              -B(k/T)\right|&\longrightarrow0.\label{bw}
+\end{align}
+Consequently $\lambda_k(n)/\varphi(\lambda_k(n))$, divided by $e^{\gamma_{\rm E}}T$, has the same profile. For prime $n$, the number of distinct labels of its Pratt tree at depth $k$, with the root at zero, obeys \eqref{height} in place of $\omega(\lambda_k(n))$.
+\end{theorem}
+
+The supremum in \eqref{uniform} is outside the probability. It does not assert simultaneous absence of all primes above the cutoff. Dyadic summation gives the first assertion of \cite[p.~168, Conjecture~1]{egps} for the integers up to $x$. Together with \cite[Corollary 2]{time}, this gives both assertions conditional on P and U. For \eqref{height} the upper bound at $k\ge eT$ allows $\exp(o(T))$ distinct labels. In particular the theorem does not assert that the Pratt height has normal order $eT$.
+
+\section{Separating small labels}
+
+Let $a>0$ and $0<\tau<1$ be fixed. The following elementary use of U distinguishes harmonic mass from the number of possible ancestors. Here and below an ancestor of $r$ is any smaller prime on a path ending at $r$, allowing $r$ itself.
+\begin{lemma}\label{compressed}
+Assume U. For every sufficiently small fixed $\nu>0$ there is $0<\delta<1/2$ such that the following holds. Put $Y=\exp(T^{1+\delta})$. For paths of at least $\lfloor\tau T\rfloor$ links lying between $e^{aT}$ and $Y$, the set of terminal primes $r$ has reciprocal sum at most
+\begin{equation}\label{mass}
+ \exp((-a+C\tau+\nu)T)
+\end{equation}
+with an absolute $C$. Also, for any fixed $D>0$, by choosing $\delta$ sufficiently small, there is a set of at most $e^{\nu T}$ primes containing the starting label of each such path except for paths whose terminal primes have reciprocal sum $\le e^{-DT}$.
+\end{lemma}
+\begin{proof}
+Write $u=\log Q$ for the starting logarithmic scale of a segment, with $q\in(Q,2Q]$ its first prime. Fix small $0<\xi<1/2$, $0<\kappa<1/10$, and let
+\[
+ j(u)=\left\lfloor(1-2\kappa)\frac u{\log u}\right\rfloor .
+\]
+Split the last $\lfloor\tau T\rfloor$ links of the path into two halves of lengths differing by at most one. Fix $M>10(D+a+C_0+1)$ where $C_0$ is an absolute constant from the variation estimate below. If the logarithm of the prime at the midpoint exceeds $MT$, work in the second half. Use the \emph{fixed} length
+\[
+ j_0=\left\lfloor (1-2\kappa)MT/\log T\right\rfloor
+\]
+there. Every starting dyad satisfies $u\ge MT-O(1)$, so this length is at most $(1-\kappa)u/\log u$ for large $T$. There are at least $\tau \log T/(4M)$ complete disjoint segments. The total log-log increase of the primes is at most $\delta\log T+O(1)$. Take $\delta$ small enough that one of these segments has log-log increase less than $\log(3/2)$. Its multiplier product is then at most $Q^2$. By U and harmonic summation over multiplier lists the reciprocal mass of such segment endpoints per dyad is at most
+\[
+ u^{-(1-\kappa)j_0}
+       \left(\frac{C_1u}{j_0}\right)^{j_0}
+ \le \exp\big(-(1-4\kappa-o(1))MT\big).
+\]
+For the harmonic sum use Rankin's bound at exponent $j_0/u$ with product at most $Q^2$. Explicitly, $\sum_{m\ge2}m^{-1-j_0/u}\le u/j_0$ and $(Q^2)^{j_0/u}=e^{2j_0}$. The remaining at most $\tau T$ links up to $r$ cost in reciprocal weight ratio at most
+$T^{O(1)}\exp(C_0\tau T)$,
+by the deterministic variation estimate in \cite[\S2]{critical}, since every log multiplier is at most $T^2$. There are only $O(T^2)$ dyads and lengths. With $\kappa<1/10$ this whole case contributes at most $e^{-(D+a+1)T}$.
+
+Otherwise use the first half of the suffix. Throughout it, $aT-O(1)\le u\le MT$. Now use the variable lengths $j=j(u)$ in the first display, always taking a whole segment when possible. There are $\gg_{M,\tau}\log T$ complete segments and the total log-log increase is $O_{a,M}(1)$. Hence some complete segment has log-log increase less than $\log(1+\xi/2)$, which gives product at most $Q^\xi$. Use $0<\xi<1/2$. The same harmonic sum as above, replacing $j_0$ by $j$, gives mass at most $\exp(-(1-4\kappa-o(1))u)$ per dyad. The remaining links cost $T^{O(1)}\exp(C_0\tau T)$. This proves \eqref{mass} after making $\kappa$ sufficiently small.
+
+For the number of different starting labels, count the segment \emph{starts} $q$ without the reciprocal weight. There are at most
+\[
+ Q^\xi\left(\frac{C_1u}{j}\right)^j
+       =\exp((\xi+o(1))u)
+\]
+multiplier lists, by the same harmonic bound. For each list U gives at most $\exp((4\kappa+o(1))u)$ possible $q$. Each such $q$ has only $O(\log q)$ possible ancestors by \cite[(1.5)]{fkl}. The original starting label is among them. Choose $\xi,\kappa$ sufficiently small in terms of $a,M,\nu$ and then $\delta$ as above. Summing over the dyads gives at most $e^{\nu T}$ labels in this case. The other case has already been charged to the exceptional mass.
+\end{proof}
+
+\section{Transferring the upper section}\label{upper}
+
+We give the details of the upper estimate used below to clarify the uniformity for a starting label that may depend on $x$. All labels in a high path are at least $Y=\exp(T^{1+\delta})$, and we need only paths of length at most $h=\lceil T(\log T)^2\rceil$. With probability tending to one \emph{every} path ending at a prime divisor of $n$ has this length bound, by \cite[Theorem 1]{short} and reciprocal summation as in \cite[\S4]{time}.
+
+For any fixed $z\ge1$ and $\nu>0$, there are exclusions of probability $o(1)$, independent of any particular prescribed starting prime, with the following consequences.
+\begin{enumerate}
+\item The expected sum of $z^j$ over all high paths of $j\le h$ links ending at a prime divisor of $n$, on the unexcluded outcomes, is $O(L^{z+\nu})$.
+\item For any specified set $S$ of primes below $Y$, the probability on the unexcluded outcomes of a path starting in $S$, with all other labels at least $Y$, ending at a prime divisor of $n$, is at most
+\begin{equation}\label{seedupper}
+ O(L^{1+\nu})\sum_{q\in S}1/q .
+\end{equation}
+Also a specified single starting prime $q\ge Y$ with $\log q\le T^4$ can be used in the same probability bound $O(L^{1+\nu}/q)$. For $\log q>T^4$ the probability is uniformly $o(1)$.
+\end{enumerate}
+Here we may enlarge the exclusions finitely many times depending on the fixed parameters.
+
+\begin{proof}[Proof of the transfer estimates]
+We recall the weighted argument of \cite[\S\S2--3]{critical}. Choose $1/(1+\delta)<d<\beta<1$. At a source $q$, a link $r=mq+1$ is long for $\log m\ge(\log q)^\beta$. Choose $d_0<1$ with $(1+\delta)\beta d_0>1$. Thus the short-run bounds in that paper, which are valid for lengths at most $w^{d_0}$, apply for all lengths through $h$ when $w\gg(\log Y)^\beta$. They apply with reward $z$ also at $z=1$ by dropping a larger reward. Write $\wt_\sigma(q)=1/(q(\log q)^\sigma)$ and choose
+\[
+ z<\sigma<z+\nu/10,\qquad
+ \Sigma>\sigma\ \text{sufficiently large},\qquad
+ U=L^\alpha,\quad W=e^U
+\]
+where $\alpha>0$ is sufficiently small.
+
+First exclude any path to a prime divisor of $n$ passing through a sparse exceptional prime $q\ge Y$ of \cite[\S2]{critical}. On dyads the exceptional count is $O(Qe^{-c(\log Q)^d})$. Up to $2x$ the unrestricted sum of $q/r$ per step is $O(1+T)$ by Brun--Titchmarsh. Thus the harmonic mass of all possible terminal primes of these suffixes is
+\[
+ \ll\exp\big(O(h\log(2T))-c' T^{(1+\delta)d}\big).
+\]
+In the integer model a sum of terminal reciprocals costs at most a constant factor in probability and in the prime model at most $O(L)$. Both costs are negligible here.
+
+At and above $W$ also discard the log-power exceptional primes of the sharp long-link estimate, and those at which the total of the initial short runs in the weighted norm exceeds $O(\log q)$. As in \cite[\S3]{critical}, the latter exceptions have size $O_A(Q(\log Q)^{-A})$ on each dyad for any prescribed $A$. Indeed, the average bound for runs of length $j$ saves a fixed power $(\log Q)^{-\rho j}$, so use Markov for $j$ above a large fixed threshold and the elementary multiplier bound for shorter runs. Take the same precision $A$ for the long-link exceptions.
+
+On retained paths, a block consisting of a long link and any subsequent short run of length through $h$ has sum of weight ratios with reward $z$ strictly below one at exponent $\Sigma$, uniformly in the high starting prime. This follows from the long-link estimate $zC/\Sigma$ and the $o(1)$ sum for nonempty following runs, by the second short-run estimate of \cite[\S2]{critical} summed over $\log M\gg(\log q)^\beta$. Above $W$ the same is true at $\sigma$, since there we have $z(1/\sigma+\epsilon_0)<1$ by P for small $\epsilon_0$. Below $W$ the block sum at $\sigma$ is bounded. Thus all continuations by whole blocks have weighted ratio
+\begin{equation}\label{multiscale}
+ O(U^{\Sigma-\sigma})
+\end{equation}
+at exponent $\sigma$. Indeed first sum at $\Sigma$ through the last block ending below $W$ and change exponents at cost at most $U^{\Sigma-\sigma}$, then take an optional crossing block and use the geometric series at $\sigma$. Above $W$ this bound is $O(1)$.
+
+For the probability of meeting the log-power exceptions above $W$, start at the last such exception and allow an unrestricted first link, an initial retained short run at the next prime, then whole retained blocks. For this first link use
+\[
+ \sum_{r\succ q}\wt_\sigma(r)\log r\ll_\sigma 1/q,
+\]
+by summing Brun--Titchmarsh over multiplier dyads and using $\sigma>1$. The logarithm pays for the initial short run after the link. The zero-link case is cheaper. Thus the terminal reciprocal mass for all discarded suffixes is $O(L^\sigma U^{1-A})$ after removing the terminal tilt, which remains negligible after multiplying by $L$ for prime outcomes. Here $A$ may be taken sufficiently large after $\alpha$. The exponents $\Sigma,\alpha$ can be fixed independently of $A$.
+
+Now sum high paths with free starting prime, allowing any retained initial short run before the blocks. The first short-run estimate of \cite[\S2]{critical}, summed over starting dyads and lengths, bounds the sum of initial weights by $O(1)$ including the empty run. By \eqref{multiscale} the sum of terminal reciprocals with path rewards is $O(L^\sigma U^{\Sigma-\sigma})$.
+
+For prescribed starts take $z=1$ in this argument. If $q<Y$ and the path has a first crossing with $\log m\ge(\log Y)^\beta$, count that link followed by a short run as the initial block. The empty-run case of the block has sum of ratios $O(1+\log(2+\log q))$ by Brun--Titchmarsh. The nonempty runs cost $O(1)$ by the second short-run estimate, since $\log q\le\log Y$. Subsequent blocks are covered by \eqref{multiscale}. The case of a path with no link has terminal reciprocal $1/q$.
+
+If the crossing is smaller, the prime just reached is at least $Y$ with logarithm at most $2\log Y$. Start the first high short run there. For a prescribed $q\ge Y$ start that run at $q$ itself. In either case runs of length $\ge\tau' T$ for any fixed $\tau'>0$ may be excluded at probability $o(1)$, independently of the prescribed prime. Indeed, forget everything below the start of the run and use the first short-run estimate summed on $w=\log Q\gg\log Y$. The factor $w^{-\rho \tau'T}$ absorbs every fixed power of $L$, including the losses in \eqref{multiscale} and the extra $L$ for prime outcomes.
+
+For the shorter runs beginning at a prime with logarithm at most $T^4$, the variation estimate of \cite[\S2]{critical}, including the possible small crossing, gives a reciprocal ratio at most $T^{O(1)}\exp(O(\tau' T))$. Indeed all logarithms in such a run are bounded by a fixed power of $T$. Subsequent blocks cost \eqref{multiscale}. For a specified high prime with $\log q>T^4$, use the unrestricted Brun--Titchmarsh bound for every link, giving
+\[
+ \sum_{\substack{q=p_0\prec\cdots\prec p_j\le2x\\ j\le h}}\frac1{p_j}
+ \le q^{-1}\exp(O(h\log(2T)))=o(L^{-A_0})
+\]
+for every fixed $A_0$, uniformly in such $q$. This covers even the factor $O(L)$ for passing to prime outcomes.
+
+In the integer model these reciprocal estimates give both conclusions upon taking $\alpha(\Sigma-\sigma)<\nu/10$ and $\tau'$ sufficiently small. For primes discard all $p\sim x$ admitting a link $p=mq+1$ with $\log m<L^{1-\nu'}$, where $\nu'>0$ is small. This costs probability $o(1)$ by the two-class sieve calculation in \cite[\S3]{time}. For the remaining prime terminals of nonempty paths, remove the final link and apply the preceding harmonic estimates at its source $s$. The number of choices of terminal per $s$ is $O(x/(sL^{1-\nu'}))$ by Brun--Titchmarsh. After normalization this costs $O(L^{\nu'})$ and at most one extra reward $z$. The prefix after removal is still a retained path, also when it consists only of its starting point. For item 1 the zero-link case costs one. For item 2 with $\log q\le T^4$ there is no zero-link prime terminal at this scale. Taking $\nu'<\nu/10$ completes the proof.
+\end{proof}
+
+\section{A uniform exclusion criterion without U}\label{criterion}
+
+There is a sharp formulation of the remaining obstacle to \eqref{uniform} that does not assume U. Write $q\preceq r$ if a prime chain starts at $q$ and ends at $r$, allowing the empty chain. For fixed $A>1$ put
+\[
+ C_A(q)=\sum_{\substack{q\preceq r\\r\le\exp((\log q)^A)}}\frac1r,\qquad
+ \kappa_A=\liminf_{q\to\infty,\ q\ \mathrm{prime}}
+               \frac{-\log C_A(q)}{\log q}.
+\]
+Each terminal is counted once, irrespective of how many paths lead to it. Mertens' estimate and the empty chain give $0\le\kappa_A\le1$.
+
+\begin{theorem}\label{local}
+Without P or U, $\kappa_A$ is independent of $A>1$. Write its value as $\kappa$. Under P alone, in either model, for every fixed $a>0$,
+\[
+ \limsup_{x\to\infty}\ \sup_{q>L^a,\ q\ \mathrm{prime}}\Pr(q\mid\Phi(n))
+ =
+ \begin{cases}
+ 1,& a\kappa<1,\\
+ 0,& a\kappa>1.
+ \end{cases}
+\]
+There is no assertion at equality. In particular the first assertion of \cite[Conjecture 1]{egps} is equivalent under P to the local estimate
+\begin{equation}\label{localcriterion}
+ C_A(q)\le q^{-1+o(1)}
+\end{equation}
+for any one fixed $A>1$. Without P, the condition $\kappa_A>0$ is still equivalent to the existence of some finite $a$ for which the limsup is zero, and $\kappa_A=0$ forces limsup one for every finite $a>0$.
+\end{theorem}
+
+\begin{proof}
+Fix $A>1$. If $a\kappa_A>1$, choose $\delta<\min(A-1,1/2)$ in Section~\ref{upper}. For $q>L^a$ with $q<Y$, take $S$ to consist of every prime $r<Y$ reached from $q$. Then
+\[
+ \sum_{r\in S}1/r\le C_A(q)\le q^{-\kappa_A+\xi}
+\]
+for any sufficiently small fixed $\xi>0$ and all large $x$, since
+$T^{1+\delta}<(aT)^A$ eventually. On any path witnessing $q\mid\Phi(n)$, its last prime below $Y$ is in $S$. Apply \eqref{seedupper} with $\nu>0$ so small that
+$1+\nu<a(\kappa_A-\xi)$. For $q\ge Y$ use the prescribed high-prime bound. Both estimates are uniform and the exclusions cost $o(1)$. The upper transfer in Section~\ref{upper} did not use U.
+
+If $a\kappa_A<1$, take $a'>a$ and $\xi>0$ with $d=a'(\kappa_A+\xi)<1$. Along a sequence of primes $q$ attaining the liminf to within $\xi$, take
+$L=q^{1/a'}$. Then $q>L^a$ and all the primes in the definition of $C_A(q)$ form a set of starting primes of reciprocal mass at least $L^{-d}$ and logarithms $\le (a'T)^A$. Apply the seed propagation of \cite[\S5.2]{critical} with $m=1$, $\gamma<1$ sufficiently close to one and $\eta>0$ sufficiently small that $(1-\eta)\gamma>d$. In that proof use as success the existence of a path from the given starting set. More explicitly, the base dyads use only primes congruent to one modulo some member of the set. Every higher success extends a path from a preceding success by the fixed number of links. The cap in that induction is reached throughout $[\exp(L^{1-\eta'}),x^\zeta]$ for small fixed $\eta',\zeta>0$. Thus in this interval the successful primes have reciprocal sum $\gg T$. Every such prime has $q$ as an ancestor. Almost every integer $n$ has one of these primes dividing $n$, by the elementary second moment. Almost every prime $n$ has one dividing $n-1$, by the corresponding second moment from Bombieri--Vinogradov with $\zeta<1/4$. This proves limsup one.
+
+The equivalence with \eqref{localcriterion} follows. The same criterion characterizes the original up-to-$x$ integer assertion. Indeed the upper bound passes by dyadic summation. A positive limsup on $(x,2x]$ contradicts the up-to-$2x$ conclusion by slightly decreasing the exponent $a>1$.
+
+For unconditional independence fix $1<A<B$, put $v=\log q$, $X=\exp(v^B)$, $Y'=\exp(v^{1+\delta})$ with $0<\delta<\min(A-1,1/2)$, and $h'=\lceil v(\log v)^2\rceil$. We compare $C_B(q)$ directly with $C_A(q)$ in reciprocal weight, rather than probability. Use the high-path argument of Section~\ref{upper} with cutoff $Y'$, path bound $h'$, reward $z=2$, and $\sigma=\Sigma$ so large that the absolute upper-sieve block bound contracts. No sharp progression estimate or log-power exceptions are needed. All short-run conditions hold since $h'\ll ((\log Y')^\beta)^{d_0}$ with the parameters chosen there. For the transfer below the loss on removing the tilt at a terminal up to $X$ is merely $v^{B\Sigma}$.
+
+The mass of terminals having a suffix of exactly $h'$ high links is bounded by
+\[
+ O\left(v^{B\Sigma}2^{-h'}\right)
+   +\exp\left(O_B(h'\log\log(3v))-c v^{(1+\delta)d}\right).
+\]
+Indeed on retained paths sum over free starts as in item 1. Otherwise take the last sparse exception on this suffix and use the unrestricted per-step ratio $O_B(\log(3v))$ up to $X$. The same exception estimate covers every shorter high suffix as well. Both terms are $o(e^{-2v})$.
+
+For the remaining terminals above $Y'$, their last prime below $Y'$ belongs to the set counted in $C_A(q)$. Use the proof of item 2 with this set. The large crossing and subsequent retained blocks cost a fixed power of $v$ after removal of the tilt. After a smaller crossing, initial high short runs of length at least $\tau'v$ cost $o(e^{-2v})$ in total by free-start averaging, since the factor $(\log Y')^{-\rho\tau'v}$ suffices. Shorter initial runs, including the crossing, cost at most $v^{O_B(1)}\exp(C\tau'v)$ by the variation bound, for a fixed $C$ and any small fixed $\tau'>0$. These estimates include all suffix lengths through $h'$. Terminals below $Y'$ are already counted in $C_A(q)$. We conclude
+\[
+ C_A(q)\le C_B(q)
+ \le v^{O_B(1)}\exp(C\tau'v) C_A(q)+o(e^{-2v}).
+\]
+Since $C_A(q)\ge e^{-v}$, letting $\tau'$ decrease to zero proves the independence.
+
+The remaining unconditional assertions need only two weaker versions of the probability arguments. First, in the upper transfer take $\sigma=\Sigma$ large, omit the sharp log-power exceptions and use the absolute upper-sieve block contraction at $\Sigma$ everywhere above $Y$. The same proof gives $O(L^{\Sigma+1})\sum_{r\in S}1/r$ in \eqref{seedupper}, and $O(L^{\Sigma+1}/q)$ for the indicated high starting primes. Thus if $\kappa_A>0$ it suffices to take $a$ sufficiently large. Second, if $\kappa_A=0$, then $d$ above may be taken arbitrarily small for any fixed $a'>a$. Use the single-link induction in \cite[Theorem 7]{critical}, based solely on Bombieri--Vinogradov, with the same success condition of reaching a member of the starting set on descent. This gives the required positive density on the final interval and hence limsup one as before.
+\end{proof}
+
+The chain-count conjecture of Ford, Konyagin and Luca \cite[Conjecture 1]{fkl} would imply \eqref{localcriterion} by partial summation. The criterion only counts distinct terminals and only to a specified upper scale. It does not supply the full conjectural bound on the number of paths.
+
+\section{Exclusion and the Carmichael profile}
+
+Every prime divisor of $\Phi(n)$ is the start of a chain ending at a prime factor of $n$, and conversely. To prove \eqref{uniform}, fix $q>L^{1+\epsilon}$. For $q\ge Y$ the prescribed high-prime estimate above applies, using the unrestricted bound when $\log q>T^4$. For $q<Y$ split the path at its last prime $r<Y$. If its initial part through $r$ has fewer than $\lfloor\tau T\rfloor$ links, its possible terminal reciprocal sum is
+$O(q^{-1}T^{O(1)}\exp(C_0\tau T))$
+by the variation estimate. Otherwise apply \eqref{mass} to this part with $a=1+\epsilon$. The union of both resulting sets $S$ of possible $r$ has reciprocal sum at most
+$\exp((-1-\epsilon+C_3\tau+2\nu)T)$ for a fixed absolute $C_3$. Apply \eqref{seedupper} and choose $\tau,\nu$ sufficiently small relative to $\epsilon$. This proves \eqref{uniform} with errors uniform in $q$.
+
+For the profile take $a>0$ arbitrarily small, $0<\tau<1$ small, and the same threshold $Y$ with $\delta$ chosen by Lemma~\ref{compressed} for this $a,\tau$, small $\nu$ and $D=4$. By that lemma and \eqref{seedupper}, with probability tending to one the following is true. Apart from a fixed set of at most $e^{\nu T}$ possible starting labels, every path from a prime $\ge e^{aT}$ to a prime divisor of $n$ spends fewer than $\lfloor\tau T\rfloor$ links entirely below $Y$. Indeed, take the whole part below $Y$ whenever such a part is present and use the exceptional terminal set in the lemma. Its total mass at most $e^{-4T}$ suffices after the transfer. The initial labels below $e^{aT}$ themselves number at most $e^{aT}$.
+
+\paragraph{Extra time from prime powers.}
+In the descent through Carmichael iterates, a prime may remain through several steps because a higher power is present. A label $q\mid\lambda_k(n)$ gives a path
+\[
+ q=p_0\prec p_1\prec\cdots\prec p_j,\quad p_j\mid n
+\]
+with
+\begin{equation}\label{elapsed}
+ k\le \sum_{i=0}^{j-1}v_{p_i}(p_{i+1}-1)+v_{p_j}(n)-1 .
+\end{equation}
+Indeed, for any prime $p$ the exponent in $\lambda(N)$ is at most
+\[
+ \max\left(0,v_p(N)-1,\max_{\substack{r\mid N\\r\ {\rm prime},\,r\ne p}} v_p(r-1)\right).
+\]
+This follows from the least common multiple formula, also for $p=2$. Starting with a required exponent one at time $k$, trace backwards. A stay increases the required exponent by one at the preceding time. A jump to a larger prime supplies the current required exponent and resets the requirement to one. At time zero the remaining exponent is supplied by $n$. This proves \eqref{elapsed}.
+
+With probability tending to one, no label $r$ on such paths has $s^2\mid r-1$ for a prime $s\ge Y$, nor does $n$ have a square divisor of that form. Indeed the possible $r\le2x$ have reciprocal sum at most
+\[
+ \sum_{s\ge Y}\sum_{\substack{r\le2x\\s^2\mid r-1\\r\ {\rm prime}}}\frac1r
+ \ll L/Y
+\]
+by summing reciprocals of multiples. Unrestricted continuation through at most $h$ links costs $\exp(O(h\log(2T)))$ and passing to prime outcomes costs at most another factor $O(L)$. These losses are absorbed by $Y$. The initial condition on $n$ follows directly by divisibility. Similarly exclude $s^{\lceil\tau T\rceil}\mid r-1$ anywhere and $s^{\lceil\tau T\rceil}\mid n$ for $s\ge e^{aT}$, since
+$\sum_{s\ge e^{aT}}s^{-\lceil\tau T\rceil}\ll\exp(-a\tau T^2/2)$ for large $x$.
+
+For $q\ge e^{aT}$, the total excess over one from valuations on links wholly below $Y$ is at most $T^{\delta}/a$. In fact $p_i^{v_{p_i}(p_{i+1}-1)-1}$ divides the multiplier on that link, and the product of those multipliers is at most $Y$. On the at most one crossing link the excess is at most $\tau T+1$, and the final valuation of $n$ costs at most $\tau T+1$ as well. All other high-link excesses are zero. By \eqref{elapsed}, outside the already noted $e^{aT}+e^{\nu T}$ possible labels, a label at time $k$ thus requires a high section with at least $k-4\tau T-3$ links. For $k> T$ and $\tau$ sufficiently small this section is nonempty.
+
+\paragraph{Counting starting labels.}
+A single high section, viewed as a path, accounts for at most $T^{O(1)}$ different lower labels when its first prime has logarithm at most $T^4$, by \cite[(1.5)]{fkl}. If that logarithm is larger, its last low predecessor may have many different choices. But such a predecessor divides the first high prime minus one, and their number could a priori be of order $L$. For this reason we count the last low predecessor \emph{as part of the path} in the upper transfer. The resulting expected total over all high paths with an optional single low predecessor, with weight $z^j$ where $j$ counts high links, is still
+\begin{equation}\label{aug}
+ O(L^{z+\nu})
+\end{equation}
+on unexcluded outcomes. To verify this, use the proof of item 2 of Section~\ref{upper} with the given fixed $z$ in place of one. In that proof every estimate, including the long-crossing estimate and \eqref{multiscale}, is valid with the reward. Take $\tau'$ sufficiently small also in terms of $z$. For the short crossing and short run of length at most $\tau'T$, this costs at most another factor $z^{1+\tau'T}$. The exclusions for longer initial short runs were independent of the low label. Sum the weighted reciprocal estimate for \emph{paths} over all low starting primes, counting multiplicities of different continuations throughout. The extra factor $\sum_{q<Y}1/q=O(\log T)$ by Mertens is absorbed by first using a smaller $\nu$. The prime-terminal argument is unchanged. This proves \eqref{aug}. With a low predecessor now specified, its possible ancestors number $O(\log Y)=T^{O(1)}$.
+
+Apply Markov's inequality to \eqref{aug} for finitely many fixed $z\ge1$. With probability tending to one, simultaneously at all $k>T$,
+\[
+ 1+\omega(\lambda_k(n))
+ \le 1+e^{aT}+e^{\nu T}
+   +T^{O(1)}\min_z L^{z+2\nu}z^{-k+4\tau T+3}.
+\]
+For $1\le c\le e$, $\min_{1\le z\le e}(z-c\log z)=c(1-\log c)$. A finite grid, including $e$, approximates the minimum uniformly to arbitrary precision. For $c\ge e$ take $z=e$. Choose the precision, $a,\nu,\tau$ arbitrarily small. This gives the upper bound of \eqref{height} for every $k>T$ simultaneously. For earlier times use \cite[Theorem 1]{time}.
+
+For the lower bound apply \cite[Lemma 3]{time} at any $0<m<e$, with any $0<\delta'<m(1-\log m)$ and group count one. As there, a finite cover of the compact region on which $B(c)\ge\epsilon$ gives simultaneous divisibility by all integers up to $L^{B(k/T)-\epsilon}$ when the exponent is positive, with probability tending to one. Section~5 of \cite{time} converts this and the upper bound on $\omega$ to all the conclusions for $\lambda_k$. For a prime root, the chain constructed for each prime $d$ in that lemma gives $d$ at exact depth $k$. Conversely every prime at that depth divides $\lambda_k(n)$. This proves the assertion for distinct labels and finishes the proof of Theorem~\ref{main}.
+
+\begin{thebibliography}{9}
+\bibitem{egps}
+P. Erd\H os, A. Granville, C. Pomerance and C. Spiro,
+\href{https://math.dartmouth.edu/~carlp/iterate.pdf}{On the normal behavior of the iterates of some arithmetic functions},
+in \emph{Analytic Number Theory}, Progr. Math. \textbf{85}, Birkh\"auser (1990), 165--204.
+\bibitem{fkl}
+K. Ford, S. V. Konyagin and F. Luca,
+\href{https://arxiv.org/abs/0904.0473}{Prime chains and Pratt trees},
+\emph{Geom. Funct. Anal.} \textbf{20} (2010), 1231--1258.
+\bibitem{hughes}
+S. D. Hughes,
+\href{https://arxiv.org/abs/2612.15815v1}{Two-point Chowla and multiplicative functions at shifted primes}, preprint, 9 December 2026.
+\bibitem{critical}
+\emph{A critical exponent for Pratt-tree height and the propagation of rare starting labels}, companion research draft, 13 December 2026.
+\bibitem{short}
+\emph{Short branches in prime chains and a bound for the typical height of Pratt trees}, companion research draft, 13 December 2026.
+\bibitem{time}
+\emph{Simultaneous prime divisors and the full time profile of iterated totients}, companion research draft, 13 December 2026.
+\end{thebibliography}
+\end{document}

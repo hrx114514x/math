@@ -1,0 +1,387 @@
+\documentclass[11pt]{article}
+\newcommand{\shorttitle}{Commuting completions for complex PPT matrices}
+\input{notes-style}
+\hypersetup{pdftitle={Commuting completions and a codimension criterion for complex PPT matrices}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\La}{\Lambda}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\adj}{^{*}}
+\newcommand{\vp}{\varphi}
+\newcommand{\fF}{\mathcal F}
+\begin{document}
+\opening{QUANTUM INFORMATION AND ALGEBRAIC GEOMETRY}{Commuting completions and a\\codimension criterion for complex PPT matrices}
+\noindent\textbf{Abstract.}
+Let $C:A\times B\to E$ be a complex bilinear map with spanning image. Assume the Gram matrix of $C$ has positive partial transpose (PPT). Suppose some injective slice $C(e,\cdot)$ has the property that $C(e,B)+C(A,y)=E$ off a set of complex codimension at least three in $\PP B$. We prove that the Gram matrix is a sum of exactly $\dim E$ rank-one product projectors. The rank of the partial transpose is unrestricted at the outset. On a general fiber of the bilinear map the vector-valued differential $C(dx,y)$ extends with logarithmic poles and is closed. An exterior-power argument then produces commuting operators. A second use of the logarithmic differential controls their nilpotent parts. Finally, a partition of coordinate functionals separates pairs of joint characters on both Gram spaces. This yields an obstruction to low-rank entangled PPT states, leaving cases with an exceptional locus of codimension at most two.
+
+\section{The criterion}
+
+Let $A,B,E$ be finite-dimensional complex Hilbert spaces of dimensions $a,b,r$. Take inner products conjugate linear in the first slot. For a bilinear map $C:A\times B\to E$ use the same letter for its linearization on $A\otimes B$, assumed onto. For subspaces $S,T$ write $C(S,T)$ for the linear span of their products. We assume $\rho=C^*C$ is PPT with full local ranks. The latter condition says $C(x,B)=0$ implies $x=0$ and $C(A,y)=0$ implies $y=0$.
+
+Using a Gram factorization of the partial transpose on the first party, write $C':\bar A\times B\to E'$ for a bilinear map with
+\begin{equation}\label{ppt}
+ \ip{C'(\bar x,y)}{C'(\bar u,v)}
+   =\ip{C(u,y)}{C(x,v)} .
+\end{equation}
+Here $\bar A$ is the conjugate space. In particular the squared norms $\|C(x,y)\|^2$ and $\|C'(\bar x,y)\|^2$ agree. We never identify the two output spaces. A product zero is a pair of nonzero $x,y$ with $C(x,y)=0$. For such a pair,
+\begin{equation}\label{orth}
+ C(x,B)\perp C(A,y),\qquad
+ C'(\bar x,B)\perp C'(\bar A,y).
+\end{equation}
+
+\begin{thm}\label{main}
+Let $a,b\ge3$. Suppose there is $e\in A$ such that $C_e=C(e,\cdot)$ is injective and
+\begin{equation}\label{bad}
+ Z_e=\{[y]\in\PP B:C(e,B)+C(A,y)\ne E\},
+ \qquad \codim_{\PP B} Z_e\ge3 .
+\end{equation}
+An empty set has infinite codimension. Then $\rho$ is a sum of exactly $r$ rank-one product projectors, with unnormalized vectors allowed. Its partial transpose also has rank $r$.
+\end{thm}
+
+The hypothesis is natural in the range $r\le a+b-3$, where the expected codimension of the determinantal locus in \eqref{bad} is at least three. Expected codimension alone does not imply the actual bound. The minimum-rank conjecture of Leinaas, Myrheim and Sollid, as stated in \cite[Conjecture 2(ii)]{CD}, would rule out extreme entangled PPT states of these ranks. Our assertion is stronger than non-extremality when \eqref{bad} holds, but leaves the deficient cases unresolved.
+
+\paragraph{Preliminaries.}
+At a point $x$ where $C_x$ has maximal rank, a vector $y$ in its kernel admits a local holomorphic continuation in the kernels, by solving a nonvanishing minor. Differentiation gives $C(A,y)\subseteq C(x,B)$. By \eqref{orth} this forces $C(A,y)=0$. Thus a general slice $C_x$ is injective. The analogous assertion holds for $C(\cdot,y)$ and for any PPT matrix after unused local spaces are removed.
+
+The set of product zeros is a finite union of rectangles $S\times T$ including the trivial axes. Here and below we use this statement for the affine zero locus. To prove it, take a holomorphic chart $z\mapsto(x(z),y(z))$ on the smooth locus of an irreducible component. The identity $C'(\overline{x(z)},y(z))=0$ polarizes to
+$C'(\overline{x(z)},y(w))=0$ for independent nearby $z,w$, by independence of the powers of $z$ and $\bar z$ in convergent series. An analytic open subset of that smooth locus is Zariski dense in the component. Thus $C$ vanishes on the product of the two local linear spans of the component. Maximality implies that the component is the whole rectangle. This argument is related to the rank-loss loci discussed in \cite{Tomar}.
+
+\section{A closed differential on a general fiber}\label{differential}
+
+Consider the polynomial map $(x,y)\mapsto C(x,y)$ on $A\times B$. Its differential is onto at $(e,y)$ for $[y]\notin Z_e$, so the map is dominant. By generic smoothness, a general fiber
+\[
+ \fF_c=\{(x,y):C(x,y)=c\}
+\]
+is smooth. We work on each of its irreducible components separately.
+
+\begin{lem}\label{log}
+On a smooth general fiber the $E$-valued one-form
+\[
+ \omega=C(dx,y)=-C(x,dy)
+\]
+has at most logarithmic poles on a smooth projective compactification with simple normal crossing boundary. Consequently it is closed. If a rational function on the fiber has logarithmic differential in the sense that its ordinary differential is a logarithmic one-form, the function is constant on each component.
+\end{lem}
+\begin{proof}
+Choose the compactification by resolution of singularities \cite{Hir}. It suffices to test the logarithmic condition at a general point of each boundary divisor. Indeed the logarithmic cotangent sheaf is locally free and coefficients of a rational section on a smooth variety with no divisorial poles are regular.
+
+In local coordinates $(t,z)$ with divisor $t=0$, expand the rational coordinate functions in Laurent series
+\[
+ x=\sum_i t^i x_i(z),\qquad y=\sum_j t^j y_j(z).
+\]
+Each series has a finite principal part. For fixed $z$ the norm of $C'(\bar x,y)$ is the constant $\|c\|$. At each negative total degree $i+j$, the terms $\bar t^i t^j$ have distinct angular frequencies. Starting with the lowest total degree, boundedness implies
+\[
+ C'(\overline{x_i(z)},y_j(z))=0\qquad (i+j<0).
+\]
+This also follows by extracting Fourier coefficients on $|t|=\varepsilon$ and sending $\varepsilon$ to zero. Polarization in $z$ gives $C(x_i(z),y_j(w))=0$ for independent nearby $z,w$. In particular
+\[
+ C(x_i,y_j)=0,\qquad C(d_z x_i,y_j)=0
+ \qquad(i+j<0).
+\]
+The $dt/t$ coefficient of $\omega$ is $\sum i\,t^{i+j}C(x_i,y_j)$ and its remaining coefficients are those of $\sum t^{i+j}C(d_zx_i,y_j)$. All are regular at the general point, proving the claim on poles.
+
+Global logarithmic one-forms on a smooth projective variety with simple normal crossing boundary are closed by the logarithmic Hodge-to-de Rham degeneration of Deligne \cite{Del}. One may also use the following direct argument. Each residue is a global holomorphic function on a compact irreducible divisor and hence constant. Subtracting the corresponding constant multiples of $dt_i/t_i$ locally leaves a holomorphic form. Thus $\partial\omega$ is a global holomorphic two-form and is also the distributional $\partial$ of the locally integrable one-form $\omega$, since $\partial(dt_i/t_i)=0$. In complex dimension $n\ge2$ pair $\partial\omega$ against $\overline{\partial\omega}\wedge\kappa^{n-2}$, where $\kappa$ is a Kähler form. This test form is $\partial$-closed, so integration by parts gives zero. Positivity of the resulting squared norm forces $\partial\omega=0$ componentwise. In dimension one closedness is immediate.
+
+Finally a pole of order $m>0$ of a rational function would produce a pole of order $m+1$ in the normal component of its differential. It therefore has no poles on the compactification and is constant.
+\end{proof}
+
+Closedness gives the following pointwise identity on the locus where the differential of $C$ is onto:
+\begin{equation}\label{frob}
+ \left.
+ \begin{aligned}
+ C(u,y)&=C(x,v),\\
+ C(u',y)&=C(x,v')
+ \end{aligned}
+ \right\}
+ \quad\Longrightarrow\quad C(u,v')=C(u',v).
+\end{equation}
+Indeed evaluate $d\omega$ on $(u,-v)$ and $(u',-v')$. This first gives \eqref{frob} on general fibers. On the full-rank locus the kernel of the differential is an algebraic vector bundle, and the vanishing of the alternating expression on that bundle extends from a dense open subset. This justifies use at a fixed pivot $x=e$ as well.
+
+\section{Three lifting identities}\label{lifting}
+
+Let $P$ be a complex vector space and $n^1(y),\ldots,n^s(y)\in P^*$ depend linearly on $y\in B$. Suppose the locus of dependence has codimension at least three in $\PP B$, with $b\ge3$. The following statements concern identities on the full-rank open set.
+
+\begin{lem}\label{lifts}
+The following three conclusions hold.
+\begin{enumerate}
+\item A constant covector in the span of the $n^\alpha(y)$ for general $y$ is zero. A linear covector in that span is a constant linear combination of them.
+\item If a linear two-form $\beta(y)\in\bigwedge^2 P^*$ vanishes on all pairs from $\bigcap_\alpha\ker n^\alpha(y)$, there are constant covectors $D_\alpha\in P^*$ with
+\[
+ \beta(y)=\sum_\alpha n^\alpha(y)\wedge D_\alpha .
+\]
+\item If constant two-forms $Z_\alpha$ satisfy $\sum_\alpha n^\alpha(y)\wedge Z_\alpha=0$, they vanish. The same assertion holds for constant one-forms.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+For the first assertion the coefficients are unique wherever the covectors are independent. On each chart of a nonzero minor they are regular sections of $\OO(-1)$ or $\OO(0)$, respectively. They extend across codimension at least two, giving the conclusion.
+
+For the second assertion, solve the equation in an adapted basis on each nonzero-minor chart. The hypothesis is precisely the condition for a solution at a point of independence. Two local solutions differ by $D_\alpha=\sum_\beta h_{\alpha\beta}n^\beta$ with $h$ symmetric, uniquely specified. Indeed components on complementary covectors must vanish and the coefficients on the chosen covectors must be symmetric.
+
+For the third assertion on two-forms the local equation is
+\[
+ Z_\alpha=\sum_\beta n^\beta\wedge D_{\alpha\beta},\qquad
+ D_{\alpha\beta}=D_{\beta\alpha}.
+\]
+To see solvability, choose the $n^\alpha$ as initial covectors of a basis. Terms with two complementary covectors vanish. Terms with one complementary covector give exactly the symmetry in $\alpha,\beta$. In the span of the $n^\alpha$ the kernel of the displayed map is $D_{\alpha\beta}=\sum_\gamma h_{\alpha\beta\gamma}n^\gamma$ with $h$ completely symmetric. Its image fills the kernel of the wedge equation, as follows from
+\[
+ s\binom{s+1}{2}-\binom{s+2}{3}
+ =s\binom{s}{2}-\binom{s}{3}
+\]
+and surjectivity of the last wedge onto three-forms on the span. These local solutions are regular after the relevant minor is inverted. For constant one-forms the equation forces each into the span, and the first assertion applies.
+
+For the second and third assertions restrict to any projective plane avoiding the dependence locus, which exists by the codimension bound. The above $D$ have degrees $0,-1$ respectively. Differences on overlaps are uniquely encoded by symmetric arrays $h$ of degrees $-1,-2$ respectively. They form additive cocycles, hence are coboundaries by $H^1(\PP^2,\OO(-1))=H^1(\PP^2,\OO(-2))=0$ \cite[Chapter III, Theorem 5.1]{Har}. We obtain global solutions on the plane, constant for the second assertion and zero for the third.
+
+Fix a projective line in one such plane. The constants of the second assertion agree on any other good plane through that line, since differences on the line would be encoded by sections of $\OO(-1)$. The join of this line with the nonempty dependence locus has dimension at most $1+(b-4)+1=b-2$. Thus the planes in question cover a dense subset, also immediate when the dependence locus is empty. Polynomiality gives the assertions everywhere.
+\end{proof}
+
+\section{Commuting completion}
+
+Choose $e$ as in Theorem~\ref{main}, set $U=C_e$, and use a direct sum $E=U B\oplus F$, $\dim F=s=r-b$. Choose coordinates so $U y=(y,0)$. For $x\in A$ write
+\[
+ C_x=\begin{pmatrix}M_x\\N_x\end{pmatrix},\qquad M_e=I,\quad N_e=0,
+ \qquad N(y):A\longrightarrow F,\quad x\longmapsto N_x y.
+\]
+Thus $Z_e$ is the rank-drop locus of $N(y)$. We apply Lemma~\ref{lifts} with $P=A$ and $n^\alpha(y)$ the rows of $N(y)$.
+
+\begin{prop}\label{commute}
+There is a linear family of commuting operators $T_x\in\operatorname{End}(E)$ with $T_e=I$ and $T_x U=C_x$.
+\end{prop}
+\begin{proof}
+The $E$-valued alternating form
+\[
+ \beta_{xz}(y)=(C_x M_z-C_z M_x)y
+\]
+vanishes when $x,z\in\ker N(y)$, by \eqref{frob} at the pivot. Applying Lemma~\ref{lifts}(2) coordinatewise gives linear maps $D_x:F\to E$ such that
+\[
+ C_x M_z-C_z M_x=D_z N_x-D_x N_z .
+\]
+Set $T_x=[C_x\mid D_x]$. The commutator has zero first $b$ columns, so $[T_x,T_z]=Z_{xz}\pi$ for $\pi:E\to F$ the projection. In the first $b$ columns the Jacobi identity gives
+\[
+ Z_{xz}N_w+Z_{zw}N_x+Z_{wx}N_z=0 .
+\]
+Apply Lemma~\ref{lifts}(3) for each output coordinate. This gives $Z=0$. Since $T_e$ commutes with all the $T_x$ and equals the identity on $U B$, it equals the identity on the span of all $T_x U B$, which is $E$.
+\end{proof}
+
+
+\section{Removing nilpotent terms from fiber directions}\label{nil}
+
+Simultaneous primary decomposition of a finite spanning list of the commuting family gives
+\[
+ E=\bigoplus_{\lambda\in\La} E_\lambda,\qquad
+ T_x=S_x+K_x,\quad S_x=\sum_{\lambda\in\La}\lambda(x)P_\lambda,
+\]
+where $P_\lambda$ are the algebraic projections, the characters $\lambda\in A^*$ are distinct and $\lambda(e)=1$. On each block $K_x$ is nilpotent. All these operators commute. The projections are not yet known to be orthogonal.
+
+\begin{lem}\label{nil-tangent}
+For general $y$ and every $u\in\ker N(y)$ one has $K_u U y=0$.
+\end{lem}
+\begin{proof}
+On a general smooth fiber $\fF_c$ work where $S_x$ is invertible. With $R_x=S_x^{-1}K_x$, a nilpotent operator, put
+\[
+ H_x=\log(I+R_x)=\sum_{j=1}^{r-1}(-1)^{j+1}R_x^j/j.
+\]
+The entries are rational functions. Since $U y=T_x^{-1}c$ and the family commutes, the logarithmic differential of Section~\ref{differential} takes the form
+\begin{equation}\label{logdecomp}
+ \omega=(dT_x)T_x^{-1}c
+ =\sum_\lambda P_\lambda c\,\frac{d\lambda(x)}{\lambda(x)}
+       +d(H_x c).
+\end{equation}
+The formulas follow by differentiating the finite nilpotent series in the commutative matrix algebra. On a compactification one may add the zero and pole divisors of the characters to the boundary after resolution. Alternatively test at each divisor separately. The first term on the right has at most logarithmic poles, and $\omega$ is logarithmic by Lemma~\ref{log}. The exact last term must therefore vanish. Equivalently $d(H_x c)$ is zero on the tangent spaces to general fibers.
+
+As in \eqref{frob}, this identity extends on the open locus where the differential of $C$ is onto and all characters are nonzero. At $(e,y)$ we have $S_e=I$, $K_e=0$ and $(dH)_e(u)=K_u$. For $u\in\ker N(y)$ use the fiber tangent vector $(u,-M_u y)$. This proves $K_u U y=0$.
+\end{proof}
+
+\begin{lem}\label{split}
+There is a constant map $D:F\to E$ with $K_x U=D N_x$ for every $x$. Put
+\[
+ U_\lambda=P_\lambda U B,\qquad
+ L_\lambda=\spn_{x\in A} K_x E_\lambda .
+\]
+Then
+\[
+ E_\lambda=U_\lambda\oplus L_\lambda .
+\]
+Writing $Z=\bigoplus_\lambda U_\lambda$ and $L=\bigoplus_\lambda L_\lambda$, the operator $G=I-D\pi$ is the projection onto $Z$ along $L$. In particular $U B\subseteq Z$ and $\ker D=\pi Z$.
+\end{lem}
+
+\begin{proof}
+Lemma~\ref{nil-tangent} says each output coordinate of $x\mapsto K_x U y$ belongs to the span of the rows of $N(y)$. The first assertion of Lemma~\ref{lifts} gives a constant $D$.
+
+Put $G_\lambda=P_\lambda(I-D\pi)$. Then
+\[
+ G_\lambda T_x U=\lambda(x)P_\lambda U,\qquad G_\lambda U=P_\lambda U .
+\]
+Consequently $G_\lambda(T_x-\lambda(x)I)=H_{\lambda,x}\pi$ for a linear family $H_{\lambda,x}:F\to E$. Commuting $T_x-\lambda(x)I$ with $T_z-\lambda(z)I$ and evaluating on $U$ shows
+\[
+ H_{\lambda,x}N_z=H_{\lambda,z}N_x .
+\]
+The constant one-form conclusion of Lemma~\ref{lifts}(3) forces $H_{\lambda,x}=0$. Thus $G_\lambda$ annihilates all $E_\mu$ with $\mu\ne\lambda$, since $T_x-\lambda(x)I$ is invertible there for some $x$. It kills $L_\lambda$ and is the identity on $U_\lambda$. The two spaces span $E_\lambda$ since $E$ is spanned by $T_x U B$. This proves the direct sum and projection assertions. Finally $D\pi=I-G$ and $\pi$ is onto, giving $\ker D=\pi Z$.
+\end{proof}
+
+For later use the pivot can be changed. For a general $e'\in A$ the operators
+\[
+ T'_x=T_x T_{e'}^{-1},\qquad U'=T_{e'}U
+\]
+give another completion, with the \emph{same} algebraic projections $P_\lambda$ and distinct normalized characters $\lambda/\lambda(e')$. Indeed the restrictions to each primary block differ from these scalars by commuting nilpotent polynomials with zero constant term. The rank-drop condition \eqref{bad} persists on a nonempty Zariski open set of pivots by upper semicontinuity of fiber dimension in the projective incidence variety, after restricting to injective pivots. All of Lemmas~\ref{nil-tangent} and \ref{split} apply at these new pivots, since their proofs use only commutativity and the pivot condition.
+
+\section{Separating the primary blocks on both sides}\label{separating}
+
+We now use positivity of the partial transpose a second time. The aim is to prove that each Gram matrix of $P_\lambda C$ is itself PPT. It is important here that taking an arbitrary orthogonal summand in a Gram factorization need not preserve the PPT property.
+
+Fix a good pivot $e$ and general $y$. Write $h=|\La|$, $c=Uy$ and $c_\lambda=P_\lambda c$. Every $c_\lambda$ is nonzero, since otherwise $P_\lambda U$ would vanish identically and then so would $P_\lambda T_x U$. Define two subspaces of $\C^\La$:
+\begin{align}
+ \mathcal P&=\{(\lambda(x))_\lambda:x\in A,\ K_x c=0\},\label{p}\\
+ \mathcal Q&=\{q:\ \textstyle\sum_\lambda q_\lambda c_\lambda\in U B\}.\label{q}
+\end{align}
+Each contains the all-ones vector. For $p\in\mathcal P$ take a linear choice $x_p$ lifting it, and for $q\in\mathcal Q$ set $U y_q=\sum q_\lambda c_\lambda$. In particular $x_{\one}=e$, $y_{\one}=y$. The first choice may be made with that normalization. Since $K_{x_p}$ commutes with each $P_\lambda$,
+\begin{equation}\label{prod}
+ C(x_p,y_q)=\sum_\lambda p_\lambda q_\lambda c_\lambda .
+\end{equation}
+
+\begin{lem}\label{matroid}
+For general $y$, $\mathcal P+\mathcal Q=\C^\La$, and $\mathcal P\cap\mathcal Q$ separates every two distinct labels. For each pair $\lambda\ne\mu$ there is a partition
+\[
+ \La=S\sqcup T\sqcup\{\lambda,\mu\}
+\]
+such that restriction of $\mathcal P$ onto the coordinates $S\cup\{\lambda,\mu\}$ and restriction of $\mathcal Q$ onto $T\cup\{\lambda,\mu\}$ are both surjective.
+\end{lem}
+\begin{proof}
+The map
+\[
+ q\longmapsto \pi\Big(\sum_\lambda q_\lambda c_\lambda\Big)
+\]
+has kernel $\mathcal Q$ and image in $\pi Z=\ker D$. Given $w\in\ker D$, use surjectivity of $N(y)$ to choose $x$ with $N_x y=w$. Then $K_x c=Dw=0$ and the image of $(\lambda(x))_\lambda\in\mathcal P$ is $w$. This proves the sum assertion.
+
+If $x\in\ker N(y)$ its character vector belongs to both spaces. For distinct labels the constant covector $\lambda-\mu$ cannot annihilate $\ker N(y)$ for general $y$ by Lemma~\ref{lifts}(1). Thus for general $y$ the intersection separates all pairs simultaneously. The all-ones vector and this separation show that for every $I\subseteq\La$,
+\begin{equation}\label{ranks}
+ \rank \mathcal P|_I+\rank\mathcal Q|_I
+ \ \ge\ |I|+\min\{2,|I|\},
+\end{equation}
+where ranks mean dimensions of coordinate projections. Indeed the sum projects onto the whole coordinate space and the projected intersection has dimension at least the last term.
+
+For completeness here is the linear partition argument. In $\mathcal P^*$ and $\mathcal Q^*$ quotient out the two respective coordinate functionals of $\lambda,\mu$. Each pair is independent. In the direct sum of the quotients, for every other label choose between its projected $\mathcal P$-functional in the first summand and its projected $\mathcal Q$-functional in the second. For every set $J$ of these labels the span of its available vectors has dimension at least $|J|$, by applying \eqref{ranks} to $J\cup\{\lambda,\mu\}$ and subtracting four. This ensures an independent choice, one vector per label. To prove it, induct on the number of labels. If a proper nonempty subset is tight, solve on it first and then in the quotient by its span, where the inequalities persist. If there is no such subset, choose any one available nonzero vector, quotient by it and apply induction, using the strict inequalities on the other nonempty proper subsets. The one-label case is immediate. Restoring the two original coordinate functionals on each side gives the partition.
+\end{proof}
+
+\begin{prop}\label{ortho}
+The primary spaces $E_\lambda$ are pairwise orthogonal in the original Gram metric.
+\end{prop}
+\begin{proof}
+For $\lambda\ne\mu$ choose $S,T$ from Lemma~\ref{matroid}. In $\mathcal P$ choose $p,\hat p$ vanishing on $S$, with coordinates $(1,0)$ and $(0,1)$ respectively on $(\lambda,\mu)$. In $\mathcal Q$ choose $q,\hat q$ vanishing on $T$, with coordinates $(0,1)$ and $(1,0)$ respectively. Then
+\begin{equation}\label{three}
+ C(x_p,y_q)=0,\qquad C(x_p,y_{\hat q})=c_\lambda,\qquad
+ C(x_{\hat p},y_q)=c_\mu .
+\end{equation}
+By \eqref{orth}, $c_\lambda\perp c_\mu$. This holds at $c=C(e,y)$ for general $y$ and every good pivot $e$ with all characters nonzero, using the change of pivot above. Thus $\ip{P_\lambda C(x,y)}{P_\mu C(x,y)}=0$ on a dense set and then identically by continuity. Dominance gives the same identity for every $c\in E$ in place of $C(x,y)$. Polarization yields $P_\lambda^*P_\mu=0$.
+\end{proof}
+
+\begin{prop}\label{pptblocks}
+Each $C_\lambda=P_\lambda C$ has a PPT Gram matrix.
+\end{prop}
+\begin{proof}
+At a fixed good pair $e,y$ as above, the Gram matrices of the two indexed families
+\[
+ C'(\bar x_p,y_q)
+ \quad\text{and}\quad
+ \sum_\lambda \overline{p_\lambda} q_\lambda c_\lambda
+ \qquad (p\in\mathcal P,\ q\in\mathcal Q)
+\]
+coincide by \eqref{ppt}, \eqref{prod} and Proposition~\ref{ortho}. Hence a linear isometry $J$ from the span of the right family sends each member to the corresponding member on the left. The individual $c_\lambda$ belong to this span by the choices in \eqref{three}; if there is only one label, use $p=q=\one$. In particular
+\[
+ C'(\bar e,y)=\sum_\lambda Jc_\lambda.
+\]
+
+For each ordered pair $\lambda\ne\mu$ the zero in \eqref{three} is contained in one of finitely many product-zero rectangles $S_0\times T_0$. The same choices give
+\[
+ Jc_\lambda\in C'(\overline{S_0},B),\qquad
+ Jc_\mu\in C'(\bar A,T_0).
+\]
+These two subspaces are orthogonal. For fixed $\lambda$ intersect the first subspaces over all other $\mu$. The intersection contains $Jc_\lambda$ and is orthogonal to all $Jc_\mu$ for $\mu\ne\lambda$. No commutativity of projections is required. Consequently some orthogonal projection $P'$ from a \emph{finite list fixed by $C$} satisfies
+\[
+ \|P' C'(\bar e,y)\|^2=\|P_\lambda C(e,y)\|^2 .
+\]
+The list consists of projections onto intersections of the indicated subspaces, including the identity for the empty intersection.
+
+Again vary the pivot and then the general vector $y$. The product over the finite list of the differences of the two squared norms vanishes on a dense set. It is a real polynomial in the real and imaginary coordinates of $e,y$. The polynomial ring is an integral domain, so one fixed projection gives the identity for all pairs. Polarizing in both variables now gives the PPT Gram factorization of $C_\lambda$ with partner $P'C'$ on the partially conjugated inputs.
+\end{proof}
+
+
+\section{Eliminating the primary defects}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{main}, separability assertion]
+Fix the original pivot and a primary block. For $x\in A$ put
+\[
+ C_\lambda(x,y)=\lambda(x)P_\lambda U y+K_xP_\lambda U y
+ \ \in U_\lambda\oplus L_\lambda .
+\]
+The projection to $L_\lambda$ along the other summands annihilates $U B$, hence factors through $F=E/U B$. It gives a surjection $R_\lambda:F\to L_\lambda$. We have
+\[
+ K_xP_\lambda U y=R_\lambda N_x y .
+\]
+Thus for $[y]\notin Z_e$ the image of $x\mapsto K_xP_\lambda U y$ is all of $L_\lambda$.
+
+Write $t=\dim L_\lambda$. For general $y$ the image $C_\lambda(A,y)$ has dimension $t+1$: one direction comes from $e$, and restricting $x$ to $\ker\lambda$ does not change the image of $K_xP_\lambda U y$ because $K_e=0$. By Proposition~\ref{pptblocks} and the general slice injectivity in Section 1, $t+1$ is the actual first local dimension of this block. In other words, for
+\[
+ A_0=\{x:C_\lambda(x,B)=0\}\subseteq\ker\lambda
+\]
+we have $\dim(\ker\lambda/A_0)=t$. If $t>0$ the square linear pencil
+\[
+ \ker\lambda/A_0\to L_\lambda,\qquad [x]\mapsto K_xP_\lambda U y
+\]
+has a nonzero homogeneous determinant of degree $t$ in $y$. Its zero locus is a hypersurface in $\PP B$, yet it is contained in $Z_e$. This contradicts \eqref{bad}.
+
+Hence every $L_\lambda$ vanishes. The blocks are orthogonal and $C_\lambda(x,y)=\lambda(x) P_\lambda U y$. Taking an orthonormal basis in each gives $r$ product rows of $C$, proving separability with length exactly $r$. The row spaces of the individual blocks need not be disjoint. Independence after partial conjugation is verified below.
+\end{proof}
+
+\subsection{Rank of the partial transpose}
+
+Choose a general $y$ at the original pivot. For any nontrivial relation among the partially conjugated product rows, group the terms by labels and obtain
+\begin{equation}\label{ptrelation}
+ \sum_{\lambda\in\La}\bar\lambda\otimes b_\lambda=0,\qquad
+ b_\lambda=\ell_\lambda P_\lambda U,\quad \ell_\lambda\in E_\lambda^* .
+\end{equation}
+The linear form $\eta=\sum_\lambda\ell_\lambda P_\lambda$ then vanishes on $U B$ by evaluation at $\bar e$. For $q\in\mathcal Q$ use $y_q$ from Section~\ref{separating}, and for $p\in\mathcal P$ use $x_p$. Evaluating \eqref{ptrelation} gives
+\[
+ \sum_\lambda\overline{p_\lambda}\,q_\lambda\,b_\lambda(y)=0.
+\]
+The choices from \eqref{three} and the following paragraph isolate each individual coordinate; for a single label use the all-ones vectors. Thus all $b_\lambda(y)$ vanish for general $y$, whence all $b_\lambda=0$. The rows in one block are independent because $P_\lambda U$ maps onto $E_\lambda$. This proves $\rank\rho^{\Gamma_A}=r$.
+
+\section{A consequence for rank strata}
+
+A vector in the range of $\rho$ is identified, up to the natural complex conjugation of coefficients, with a bilinear form $C_\ell(x,y)=\ell(C(x,y))$ for $\ell\in E^*$. Its Schmidt rank is the matrix rank of this form.
+
+\begin{cor}\label{low}
+If $\rho$ is entangled, then for some $h$ its projective range contains an irreducible locally closed family of Schmidt-rank-$h$ vectors of dimension at least $\max\{h,2h-2\}$ whose left kernels sweep a dense subset of $\PP A$. If $r\le a+b-3$, then $h\le\lfloor(a+b-2)/2\rfloor$. The analogous assertion holds on the other side.
+\end{cor}
+
+\begin{proof}
+For general $x$ the slice is injective, so by Theorem~\ref{main} the set $Z_x$ has dimension at least $b-3$. Consider triples $([\ell],[x],[y])$ with $\ell C(x,B)=0$ and $\ell C(A,y)=0$. There is an irreducible component dominating $\PP A$ of dimension at least $(a-1)+(b-3)$. Over a form of rank $h$ the two kernel fibers have dimensions $a-h-1$ and $b-h-1$. Taking the dense rank stratum gives the lower bound $2h-2$ for the family of forms. Dominance over $\PP A$ gives the lower bound $h$. Finally $2h-2\le r-1$, which implies the stated upper bound.
+\end{proof}
+
+\paragraph{Dependencies and scope.}
+The compactification and closedness arguments use classical results of algebraic geometry. The projective-plane calculation and the exterior-power commutator step adapt the real flat-bilinear argument developed in the same research project. The complex argument uses a second Gram space of arbitrary dimension. No conjectural analytic input or numerical rank computation enters the proof. In particular, the criterion does not by itself bound the dimension of the low-rank strata of Corollary~\ref{low}, which is the obstruction to dropping the codimension hypothesis.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{CD} L. Chen and D. Ž. Đoković.
+Properties and construction of extreme bipartite states having positive partial transpose.
+\emph{Comm. Math. Phys.} (2013).
+\href{https://doi.org/10.1007/s00220-013-1770-6}{doi:10.1007/s00220-013-1770-6}. \arxiv{1203.1364}.
+\bibitem{Del} P. Deligne. Théorie de Hodge II.
+\emph{Publ. Math. IHÉS} 40 (1971), 5--57, Corollary 3.2.14.
+\href{https://www.numdam.org/articles/10.1007/BF02684692/}{doi:10.1007/BF02684692}.
+\bibitem{Har} R. Hartshorne. \emph{Algebraic Geometry}.
+Graduate Texts in Mathematics 52, Springer, 1977.
+\bibitem{Hir} H. Hironaka. Resolution of singularities of an algebraic variety over a field of characteristic zero, I and II. \emph{Ann. of Math.} 79 (1964), 109--326.
+\href{https://doi.org/10.2307/1970486}{Part I}, \href{https://doi.org/10.2307/1970547}{Part II}.
+\bibitem{Tomar} T. S. Tomar. On the minimal dimension of range-criterion counterexamples to the PPT squared conjecture. \href{https://hexagonmath.org/2611.00387v1}{Hexagon 2611.00387v1}, 2026.
+\end{thebibliography}
+\end{document}
+

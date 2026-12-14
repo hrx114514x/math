@@ -1,0 +1,341 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amsfonts,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{17,54,89}
+\usepackage[unicode,colorlinks,linkcolor=ink,urlcolor=ink]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Weighted intersections of matroids}
+\fancyhead[R]{\small Research manuscript}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\title{\textbf{The exact weighted fractional Ryser bound with a linear number of exceptional matroid colors}}
+\author{}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\noindent\emph{Candidate proof.}
+
+\textbf{Abstract.} For sufficiently large $k$, we prove the conjectured $k-1$ bound for weighted intersections of $k$ matroids when up to $\lfloor k/1000\rfloor$ are arbitrary and the others are transversal. We characterize equality by disjoint unions of truncated projective planes on the active support. With no plane of order $k-1$, the bound drops by at least $1/(1000k)$. The proof first permits the exceptional colors to vary with the element in a more structured direct-sum model, where we also obtain quantitative stability.
+
+The proof uses the common marginal reduction of \href{https://arxiv.org/abs/2609.21477}{Cong and Zhao, Section 3} and the topological tools in \href{https://arxiv.org/pdf/2407.08789}{Aharoni, Berger, Guo and Kotlar, Theorems 3.13 and 7.7}.
+
+\section{The result}
+
+\textbf{Theorem.} Let $k$ be sufficiently large. Let $M_1,\ldots,M_k$ be matroids on a common finite ground set $E$, each given with a direct-sum decomposition. Suppose every element belongs to a summand of rank at most one in all but at most $k/1000$ of the matroids. The exceptional colors may depend on the element, and all the remaining summands are arbitrary matroids. Write $P_i$ for the independent-set polytope of $M_i$ and $Q$ for the convex hull of common independent sets. Then
+\begin{equation*}
+\bigcap_i P_i\subseteq(k-1)Q.
+\end{equation*}
+In particular, for all sufficiently large $k$, the exact factor $k-1$ holds for $\lfloor k/1000\rfloor$ arbitrary matroids together with $k-\lfloor k/1000\rfloor$ unit-capacity partition matroids. The proof gives the safe threshold $k\ge10^{10}$, which is not optimized. This is a restricted case of the general weighted matroid-intersection conjecture.
+
+\textbf{Outline.} Relative to an optimal common independent set $S$, put as many selected labels as possible into groups admitting large equal-price families of replacements. A weighted topological Hall argument permits simultaneous replacement across groups. This gives nearly full intersecting families after contracting the selected labels $P$ still outside the groups. Labels blocked by $P$ that also meet much of one family can be charged partly to that family. The resulting gain pays for every selected label in $P$ except those with many strictly cheaper parallel neighbors. To treat the last exception we show that these cheaper incidences would mostly have both ends in the exception itself. Reversing their direction in expectation then gives a contradiction.
+
+\section{Marginals and a representative lemma}
+
+Suppose the asserted inclusion fails. By separation and downward closure take a fractional vector $x$ in the intersection whose minimum fractional covering weight by common independent sets is $\tau> d=k-1$. Equivalently $\tau$ is the maximum of $q\cdot x$ over nonnegative prices $q$ with $q(I)\le1$ for every common independent set $I$. Delete zero coordinates of $x$ and of a maximizing $q$. The restriction preserves both the value $\tau$ and the hypotheses on the matroids. Thus $x_e,q_e>0$ throughout. Covering LP duality and complementary slackness give a random maximum-price common independent set $S$ with
+\begin{equation*}
+\Pr(e\in S)=x_e/\tau.
+\end{equation*}
+Write $X=x(E)$. We have $\tau\le k$, since every element belongs to the closure of $S$ in at least one matroid and each such closure has $x$-mass at most $|S|$. In particular $\tau\mathbb E|S|=X$. No extremality of the point $x$ will be needed.
+
+Write $h=k/1000$. There are no loops. A color is ordinary for a label when that label lies in a rank-one direct summand in that color, and exceptional otherwise. Let $N(e)$ be the union of the ordinary summands through $e$, including $e$ itself. For distinct labels $e,a$, let $c_{ea}$ be the number of ordinary summands they share. Write
+\begin{equation*}
+\ell_e=\sum_{a:q_a<q_e} c_{ea}x_a,\qquad
+ u_e=\sum_{a:q_a>q_e} c_{ea}x_a .
+\end{equation*}
+These quantities count multiplicities. Each is at most $k$ by the rank-one constraints.
+
+We use the following sufficient condition for representatives.
+
+\textbf{Lemma 1.} Let disjoint sets $V_j$ of candidates carry a conflict graph and a collection of matroids on possibly different subsets. Let $w\in[0,1]^V$ be feasible in each matroid on its corresponding subset. Suppose each candidate belongs to at most $c$ of the matroids and the graph neighbors of each have total weight at most $D$. If every $w(V_j)\ge2(1+D+c)$, there is a graph-independent choice of one representative per set that is independent in all these matroids.
+
+\emph{Proof.} Discard vertices of weight zero. Take the hypergraph of graph conflicts and all matroid circuits. On any set $V'$ which is a union of groups, consider a frugal dominating sequence of edges in the induced hypergraph, in the sense of Theorem 7.7 cited above. If $T$ is the union of the sequence, each edge contributes at least two new vertices. Every vertex outside $T$ either has a graph neighbor in $T$ or lies in the span of the part of $T$ in one of the matroids. Thus
+\begin{equation*}
+w(V')\le(1+D+c)|T|,
+\end{equation*}
+using the sum of the matroid ranks of the spanned sets, at most the number of matroid incidences of $T$. The difference of $|T|$ and the sequence length is at least $|T|/2$. By the cited hypergraph domination bound the connectivity parameter of the independence complex on $V'$ is at least $w(V')/[2(1+D+c)]$, also when no frugal dominating sequence exists. This suffices by topological Hall, Theorem 3.13 cited above. $\square$
+
+\section{Residual capacities and large families of replacements}
+
+Fix $S$ for the time being. For $P\subseteq S$ let
+\begin{equation*}
+C_i(P)=\operatorname{cl}_{M_i} P,\quad U(P)=\bigcup_i C_i(P),\quad
+ s(P)=\sum_i(|P|-x(C_i(P))).
+\end{equation*}
+A label is blocked in a color by $P$ when it is in the corresponding closure. Let $s_0(P)$ be the part of $s(P)$ from ordinary summands, namely the sum over these summands hit by $P$ of one minus their total $x$-mass.
+
+We choose residual weights as follows. For each color $i$ on labels outside $C_i(P)$ choose a coordinatewise maximal vector $z^{(i)}\le x$ feasible for $M_i/P$ there. On ordinary summands use the full coordinate values. Define $z_e$ as the minimum of $x_e$ and all $z^{(i)}_e$ where $e$ is unblocked. Then
+\begin{equation*}
+\sum_e(x_e-z_e)\le s(P)-s_0(P).                                    \tag{1}
+\end{equation*}
+Indeed in each exceptional summand the unsaturated coordinates are contained in the union of tight sets of the contracted matroid. This union is tight by submodularity. On a set $A$ outside the closure in the summand, the violation $x(A)-r_{M_i/P}(A)$ is at most the rank of the selected part of that summand minus the mass of its closure. This follows by applying the original rank inequality to $A$ together with the closure. This bounds the loss for a coordinatewise maximal vector, and summing proves (1).
+
+When $P$ shrinks, each of the vectors can be preserved or increased on all previously unblocked coordinates. Extend by zeros on newly unblocked labels and increase to a coordinatewise maximal vector. Feasibility of the extension follows because contraction by fewer independent elements only raises residual ranks on the old domain.
+
+Call a choice of $P$, the residual weights and the following families admissible. Put $G=S\setminus P$. For each $g\in G$ require a set $A_g$ containing $g$ of labels outside $U(P)$, all of price $q_g$. These sets must be disjoint and satisfy
+\begin{equation*}
+z(A_g)\ge k-8h,\qquad z(N(a)\cap A_g)\ge k-9h\quad(a\in A_g).       \tag{2}
+\end{equation*}
+There is a choice with $P=S$. Take an admissible choice minimizing $|P|$. Write $U=U(P)$ and
+\begin{equation*}
+p_g(e)=z(N(e)\cap A_g).
+\end{equation*}
+Always $\sum_{g\in G}p_g(e)\le k$ by the ordinary capacities.
+
+\textbf{Lemma 2.} Suppose $J\subseteq P$, $G'\subseteq G$, and a prescribed set $L$ of at most two labels is disjoint from $J$ and $J\cup L$ is common independent. If
+\begin{equation*}
+\sum_{e\in L}p_g(e)\le 4k/5\qquad (g\in G'),
+\end{equation*}
+then one representative from each $A_g$, $g\in G'$, can be inserted together with $J\cup L$.
+
+\emph{Proof.} Remove from the candidate sets the ordinary neighbors of all prescribed labels. This also removes any occurrence of the labels themselves. On the remaining candidates put graph edges for ordinary contacts between different groups. The total neighbor weight is at most $9h$ by (2), since all ordinary summands through a candidate have aggregate capacity at most $k$. There are no ordinary conflicts with $J$.
+
+In each exceptional summand impose its matroid contracted by the part of $J\cup L$ there. Before adding $L$ the candidate weights are feasible, by feasibility on contraction by $P$. Each further contraction reduces ranks by at most two, and the sum of rank reductions required across summands is at most $2h$, by counting exceptional incidences in $L$. As in (1), further clipping to feasibility costs at most $2h$ in total. The mass left in each group is at least $k-8h-4k/5-2h$, greater than $2(1+9h+h)$ for large $k$. Lemma 1 applies with $D=9h$ and $c=h$ and proves the assertion. $\square$
+
+\section{Assignments outside the residual closure}
+
+Every $e\notin U$ has exactly one $g$ with $p_g(e)>3k/5$. Otherwise one could keep $P$, insert $e$ and take all the representatives by Lemma 2, improving the objective. Uniqueness uses $\sum_g p_g(e)\le k$. Assign $e$ to this $g$. In particular all members of $A_g$ are assigned there by (2).
+
+Omitting this one group from the simultaneous insertion gives $q_e\le q_g$. Two distinct labels $e,e'$ assigned to the same $g$ and independent together modulo $P$ in all colors satisfy
+\begin{equation*}
+q_e+q_{e'}\le q_g .                                                \tag{3}
+\end{equation*}
+Indeed for every other group their combined contact is at most $4k/5$, so Lemma 2 applies. Let $Q_g$ be the equal-price labels assigned to $g$, $B_g$ those of strictly lower price. Thus $A_g\subseteq Q_g$ and $Q_g$ contains $g$. In the representation by parallel classes of the matroids $M_i/P$, every member of $Q_g$ meets every other member of $Q_g\cup B_g$ by (3). Here and below two represented labels meet when they share a class in at least one color. All these labels are nonloops in all the contracted matroids. The residual vector on them has load at most one on every such class.
+
+Write
+\begin{equation*}
+Y_g=z(Q_g),\qquad B_g^*=z(B_g),\qquad \Delta_g=d-Y_g .
+\end{equation*}
+We will show $\Delta_g\ge0$ by a reciprocal bound in Section 6. Note already that for $e\in Q_g$,
+\begin{equation*}
+Y_g\le k-\ell_e.                                                   \tag{4}
+\end{equation*}
+Indeed all of $Q_g$, including $e$, is covered by its $k$ parallel classes. In every ordinary color its summand is unchanged by contraction and the strictly cheaper labels take away their full original $x$-mass from the possible load of $Q_g$. Count this separately in every color to get (4). Also every $e\in B_g$ has $u_e>3k/5$ by its contact with $A_g$.
+
+\section{What prevents adding another group}
+
+Put
+\begin{equation*}
+\rho=k|P|-s(P)-x(U),\qquad L_U=\sum_{e\in U}(x_e-z_e).
+\end{equation*}
+The number $\rho$ counts the $x$-weighted number of blocking colors beyond the first in $U$, so $\rho\ge d x(P)$. For $f\in P$, call $e\notin P$ a private ordinary client of $f$ if it is blocked by $P$ in just one color, an ordinary summand containing $f$. These clients are disjoint across $f$. Among them call $e$ transferable when $p_g(e)\ge k/5$ for some $g\in G$. Assign each such label to one such $g$, obtaining disjoint sets $T_g$. They continue to count in $U$. Write
+\begin{equation*}
+T_g^*=z(T_g),\quad
+ R_0=\rho+s_0(P)+L_U+\sum_g T_g^* .
+\end{equation*}
+
+If a private ordinary client is not transferable, it has price at most $q_f$. Indeed it can be inserted over $P\setminus\{f\}$ along with all the representatives by Lemma 2. Two nontransferable private clients of $f$ of price exactly $q_f$ must be parallel in some matroid contracted by $P\setminus\{f\}$, by the same argument with both inserted. Let $H_f$ be their family, meaning all the equal-price nontransferable private ordinary clients of $f$. Then
+\begin{equation*}
+z(H_f)< k-8h.                                                      \tag{5}
+\end{equation*}
+Otherwise shrink $P$ by removing $f$ and form $A_f=H_f\cup\{f\}$. These labels were in $U$ and become unblocked in all colors. Old candidate weights can be preserved as noted after (1), including the weights on $H_f$ except for the previously blocked color of each such client, where a newly unblocked ordinary summand uses full weights. Every client in $H_f$ meets all the others in the contracted representation. In the exceptional colors of such a client, it remains unblocked even by $P$. Its parallel class modulo $P\setminus\{f\}$ is therefore unblocked by $P$ as well and is contained in a parallel class modulo $P$. Its $z$-load is at most one. In total these exceptional classes account for at most $h$ weight. All other meetings are in ordinary summands, so each member of $H_f$ has at least $k-9h$ ordinary contact inside the new family. The label $f$ itself is an ordinary neighbor of all of $H_f$. Thus (2) holds and the smaller $P$ contradicts minimality, proving (5).
+
+Define the fixed subset
+\begin{equation*}
+K=\{e:\ell_e\ge 3h\}.
+\end{equation*}
+Two consequences of the preceding argument are
+\begin{equation*}
+\sum_{f\in P}u_f\le 2R_0,\qquad |P\setminus K|\le R_0/h.           \tag{6}
+\end{equation*}
+For the first, multiple-blocked labels account for at most $2\rho$ by counting all their blocking incidences. All strictly more expensive private clients are transferable, and the difference of their original and retained masses is at most $L_U$.
+
+For the second, sum ordinary capacities only at $f\in P\setminus K$. At each such $f$ there are at least $k-h$ ordinary colors, and the cheaper neighbors and the retained mass in $H_f$ together account for at most $3h+k-8h=k-5h$. This leaves at least $4h$ per pivot. Over these pivots, the unfilled ordinary capacity costs at most $s_0(P)$, the pivots themselves at most $kx(P)\le2\rho$, other multiple-blocked labels at most $2\rho$, the transferable mass at most $\sum_g T_g^*$ and the reductions of the private client masses at most $L_U$. Their sum is at most $4R_0$, giving (6).
+
+\section{The reciprocal bound and the transfer}
+
+Here all loads are the retained weights $z$. For each $g$, suppress the subscript and denote the three families by $Q,B,T$ with masses $Y,B^*,T^*$. Represent $Q,B$ by all their slots, the parallel classes modulo $P$. A label in $T$ uses all slots except the one where it is blocked by $P$. All represented loads are at most one by (1) and the defining feasibility of the residual vectors. Each label in $T$ has contacts of mass at least $k/5$ in $A_g\subseteq Q$ through retained ordinary slots. Indeed its omitted ordinary summand contains a member of $P$ and therefore no member of $A_g$.
+
+Choose a slot $v$ of positive $Q$-load $l=z(Q_v)$ in color $j$. Take $A=Q_v$, and let $F$ consist of $Q\setminus A$, $B\setminus B_v$, and all of $T$, of total mass $M$. Ignore color $j$ throughout. Every label of $A$ meets all the members of $F$ except possibly some of $T$. For $a\in A$, let $r_a$ be the total mass of the members of $T$ which $a$ misses outside color $j$, and put $\bar r=\sum_{a\in A}z_a r_a/l$.
+
+For every remaining slot $b$ write $t_b=1-z(F_b)\ge z(A_b)$. For each $a\in A$ of positive mass, $\sum_{b\in a,\ b\text{ outside }j} t_b\le d-M+r_a$. Summing the reciprocal convexity bound on the $d$ slots of each such label, then applying convexity to the weighted average over $a$, yields
+\begin{equation*}
+d M\ge\sum_{a\in A:z_a>0}z_a\sum_{b\in a,\ b\text{ outside }j}
+       \frac{1-t_b}{t_b}
+ \ge l d\left(\frac{d}{d-M+\bar r}-1\right).
+\end{equation*}
+The first inequality uses that every member of $F$ has at most $d$ retained slots outside $j$. Here $M\ge Y-l\ge k-8h-1>0$. Rearranging gives
+\begin{equation*}
+Y+B^*+T^*\le d+z(B_v)+(1+l/M)\bar r.                             \tag{7}
+\end{equation*}
+With both $B,T$ removed the same proof gives $Y\le d$, as claimed.
+
+Choose $v$ randomly with probabilities $z(Q_v)/(kY)$ over all slots of $Q$. Then
+\begin{equation*}
+\mathbb E_v z(B_v)\le B^*/Y,\qquad
+ \mathbb E_v\bar r\le \left(1-\frac{(k-1)k}{5kY}\right)T^*.
+\end{equation*}
+For the first inequality each member of $B$ sees at most $k$ total $Q$-load over its slots. For the second, this sampling followed by a weighted choice from $Q_v$ is equivalent to a weighted draw from $Q$ followed by a uniform color. For each member of $T$, its contacts in $Q$ of mass at least $k/5$ survive omission of a uniform color with probability at least $(k-1)/k$. Thus (7), $Y\le d$, $Y\ge k-8h$ and $l/M\le1/(k-8h-1)$ imply for large $k$
+\begin{equation*}
+Y+B^*\le d-T^*/10+2B^*/k.
+\end{equation*}
+Average this with the identity $Y+B^*=d-\Delta+B^*$, giving the latter weight $1/200$. We obtain
+\begin{equation*}
+Y+B^*\le d-0.09T^*-0.005\Delta+(0.005+2/k)B^*.                     \tag{8}
+\end{equation*}
+
+\section{The pressure from cheaper neighbors}
+
+For a random quantity $Z$ write $[Z]=\tau\mathbb E Z$, and set
+\begin{equation*}
+b=[|P|],\qquad R=[R_0],\qquad D=[\sum_g\Delta_g].
+\end{equation*}
+The set $J_+=\{e:u_e>3k/5\}$ is fixed across realizations. If a member of $J_+$ is selected it must be in $P$, since otherwise (2) gives ordinary equal-price neighbors of mass at least $k-9h$, contradicting the total capacity $k$ together with its more expensive neighbors. Hence (6) gives
+\begin{equation*}
+x(J_+)=[|S\cap J_+|]\le4R/k,\qquad
+ [\sum_g x(B_g)]\le \tau x(J_+)\le4R.                             \tag{9}
+\end{equation*}
+For the second inequality recall that every label of $B_g$ belongs to $J_+$.
+
+We next prove
+\begin{equation*}
+b\le 10^6(R+D)/k .                                                 \tag{10}
+\end{equation*}
+First, by (6),
+\begin{equation*}
+x(K)\ge [|P\cap K|]\ge b-R/h.
+\end{equation*}
+Whenever $Q_g$ contains a member of $K$, inequality (4) implies $\Delta_g\ge3h-1\ge2h$. The total original $x$-mass assigned to a single $g$ is at most $2k$. Indeed $p_g(e)>3k/5$ for every such label and
+\begin{equation*}
+\sum_e x_e p_g(e)\le k z(A_g)\le k^2
+\end{equation*}
+by the ordinary capacities. Thus (9) yields
+\begin{equation*}
+[|G\cap K|]\le D/(2h),\qquad
+ [x(K\setminus U)]\le 1000D+4R.
+\end{equation*}
+Consequently
+\begin{equation*}
+[x(U\setminus K)]
+ \le kb-\tau x(K)+[x(K\setminus U)]
+ \le b+1004R+1000D,                                                \tag{11}
+\end{equation*}
+using $\tau\le k$ and $k-\tau\le1$.
+
+Now count the strictly cheaper ordinary incidences at $P\cap K$. Those going to labels outside $K$ cost at most $x(U\setminus K)+\rho$, since a single ordinary contact already puts the label in $U$, and all further incidences are charged to $\rho$. For incidences staying in $K$, replace $P\cap K$ by all selected elements of $K$ and reverse the ordered pairs using the exact marginals. Their normalized expected cost is at most
+\begin{equation*}
+\sum_{e\in K} x_e u_e
+ = [\sum_{e\in S\cap K}u_e]
+ \le 2R+kD/(2h).
+\end{equation*}
+The last step uses (6) on $P$ and $u_e\le k$ elsewhere. We have proved
+\begin{equation*}
+3h(b-R/h)\le b+1007R+1500D.
+\end{equation*}
+This implies (10) for large $k$.
+
+\section{Completion of the proof}
+
+In each realization $x(U)=k|P|-s(P)-\rho$. By (1) the clipping loss outside $U$ is at most $s(P)-s_0(P)-L_U$. Add (8) over all groups and include the preceding bound for the rest. We get
+\begin{equation*}
+X\le k|P|+d|G|-0.09R_0-0.005\sum_g\Delta_g
+                         +(0.005+2/k)\sum_g x(B_g).
+\end{equation*}
+Taking normalized expectations, using (9) and $[|S|]=X$, gives
+\begin{equation*}
+(\tau-d)X\le b-0.06R-0.005D
+ \le (10^6/k-0.005)(R+D).
+\end{equation*}
+This is nonpositive for $k\ge10^{10}$, contrary to $\tau>d$. This proves the theorem.
+
+\section{Equality and the absence of projective planes}
+
+The same argument describes equality and gives a separation from $d$ whenever a projective plane of order $d$ does not exist. We include the geometric input for completeness.
+
+\textbf{Lemma 3.} In an intersecting $k$-partite $k$-uniform hypergraph the fractional matching number is at most $d$. If it exceeds $d-1/(2d-1)$, the family, after merging duplicate edges and ignoring unused points, is the line family of a truncated projective plane of order $d$. Here truncation removes a point and all lines through it, with the remaining points of those deleted lines as the $k$ colors.
+
+\emph{Proof.} For the upper bound, take an extreme optimum, with $n$ positive coordinates. If its total is greater than $d$, summing capacities along each supported edge shows that every positive weight is below $1/d$. Every tight point then has degree at least $k$ on the support. There must be at least $n$ tight points and their rows must have column rank $n$. Counting the $kn$ incidences forces exactly $n$ tight points and no incidences elsewhere. But the row sums in different colors agree, a contradiction.
+
+Suppose the optimum is $d-\eta$ where $0<\eta<1/(2d-1)$. Every positive coordinate is at most $(1+\eta)/d$, so each tight point has degree at least $d$. The number $t$ of tight points is at most $k(d-1)$ and at least $n$. Counting the remaining incidence mass by the coordinate bound gives
+\begin{equation*}
+kn\ge dt+\frac d{1+\eta}(k(d-\eta)-t)
+    \ge dn+\frac d{1+\eta}(k(d-\eta)-n).
+\end{equation*}
+Hence $(k+\eta)n\ge kd(d-\eta)$, which with $n\le k(d-1)$ implies $\eta\ge1/(2d-1)$, a contradiction.
+
+In the remaining case the optimum is $d$ and positive weights are at most $1/d$. Thus $n\ge d^2$. If $p$ colors have $d$ tight points, the tight row count is at most $k(d-1)+p$. There are $p-1$ dependencies when $p>0$, given by comparing complete color sums on the support. Hence $n\le k(d-1)+1=d^2$. The positive weights are all $1/d$, every point on a supported edge is tight and different supported edges meet exactly once, by equality in the sum of the capacities on a supported edge. Every pair of points from different colors occurs together exactly once by counting. Adding a single new point and the color classes augmented by that point gives a projective plane of order $d$.
+
+Any further edge must meet all of the $d^2$ supported lines. Fewer than $d$ supported points do not suffice. Exactly $d$ do not suffice either, since points in distinct colors already meet on a supported line. Thus all $k$ points of the edge are supported. If $t_L$ counts the chosen points on a line, then
+\begin{equation*}
+\sum_L(t_L-1)=d,\qquad \sum_L t_L(t_L-1)=k(k-1).
+\end{equation*}
+Since $1\le t_L\le k$, equality forces each $t_L$ to be one or $k$. The edge therefore duplicates a supported line. Finally for any fractional matching of value $d$ on this family, the capacity bound on each merged line gives weight at most $1/d$. The sum forces equality throughout. $\square$
+
+\textbf{Corollary 4.} Suppose the size and structural hypotheses of the theorem hold. For a feasible vector $x$ and an objective $q$ normalized to have maximum integral value one, assume $q\cdot x=d$. Restrict to the labels with both $x_e>0$ and $q_e>0$. In that restriction each matroid is a direct sum of rank-one parallel classes, and the labels are a disjoint union of truncated projective planes of order $d$ in their parallel-class representation. Duplicate labels are permitted. Within each component the price is constant and every merged line has weight $1/d$. Conversely each such union with positive component prices realizes equality for the restricted instance after normalizing prices.
+
+\emph{Proof.} By the theorem, the fractional cover value on this restriction is exactly $d$, so all the preceding arguments apply with $\tau=d$ and the given maximizing prices. The inequalities of Section 8 force $R=D=0$ and then $b=0$. In any positive-probability realization $P$ is empty, $z=x$, and by (9) there are no strictly cheaper assigned clients. Every assigned equal-price clique has mass $d$, hence is a truncated projective plane by Lemma 3. Every parallel class used by such a plane is saturated by that plane and cannot contain other positive-mass labels. In each matroid the rank of the whole restriction is at least the sum of the unit masses of the parallel classes, by feasibility. It is at most their number. Thus a transversal of all classes is independent and the stated direct-sum structure follows. Conversely a maximum-price common independent set takes one label per component, proving the assertion. $\square$
+
+\textbf{Corollary 5.} If there is no projective plane of order $d$, then under the hypotheses of the theorem the integrality gap is at most
+\begin{equation*}
+d-\frac{1}{1000k}.
+\end{equation*}
+
+\emph{Proof.} In the marginal proof assume $d-1\le\tau\le d$, since smaller values already suffice. The only change through (11) is that $k-\tau\le2$ replaces $k-\tau\le1$. Consequently $3h(b-R/h)\le 2b+1007R+1500D$, still implying (10). We obtain $(d-\tau)X\ge0.004(R+D)$ for the specified range of $k$. Lemma 3 applies in each contracted representation, so $D\ge (X-b)/(2d-1)$. If $b\le X/2$ this proves the stated difference. If $b>X/2$, (10) gives $R+D>kX/(2\cdot10^6)$, which is more than needed. $\square$
+
+\section{Extension to transversal matroids}
+
+A transversal matroid is given by a bipartite graph whose left side is the ground set. An independent set is one that can be matched into the right side. This class includes partition matroids of arbitrary integer capacities.
+
+\textbf{Theorem 6.} For $k\ge10^{10}$, the factor $k-1$ of Section 1 holds under either of the following conditions.
+
+\par\hangindent=1.5em\noindent 1. At most $\lfloor k/1000\rfloor$ input matroids are arbitrary, and every other one is transversal.
+\par\hangindent=1.5em\noindent 2. The matroids are given as direct sums, with each element in a nontransversal summand in at most $\lfloor k/1000\rfloor-1$ colors. The exceptional colors can vary by element.
+
+Under the same conditions the improved bound of Corollary 5 holds when no projective plane of order $k-1$ exists.
+
+\emph{Proof.} Fix any feasible fractional vector $x$ and discard coordinates of weight zero. Reserve one entire color unchanged, choosing an arbitrary-matroid color if any are designated in condition 1. Call the summands of the reserved color and all nontransversal summands in other colors the retained summands. Each label is in at most $\lfloor k/1000\rfloor$ retained summands. All others will be resolved into rank-one summands.
+
+In each transversal summand to be resolved, distribute each element's mass $x_e$ to its available right-hand representatives under unit capacities. This is possible by fractional Hall, since the total demand of any subset is at most its matroid rank and hence at most the number of its right neighbors. Equivalently, average representing matchings in an independent-set decomposition of the fractional vector.
+
+For each $e$, regard these distributions as finitely many partitions of the interval $[0,x_e)$ into subintervals labelled by representatives, one partition for each resolved color at $e$. Take the common refinement. Make a copy of $e$ for every positive-length part, with mass equal to that length and the original objective coefficient. In each resolved summand put all copies assigned the same representative into a single rank-one block. In each retained summand replace each label by its parallel copies in the original matroid.
+
+This gives a feasible point on the copy ground set. In a resolved summand feasibility is exactly the unit-capacity property. In a retained summand the rank of a set of copies equals the rank of its set of underlying original labels, so feasibility follows by adding the masses. The copy instance satisfies the hypotheses of Section 1. Every common independent set of copies contains at most one copy of each original label, by the reserved color. Its projection is a common independent set of the original instance, because in each resolved summand the distinct representatives exhibit a matching. The fractional objective is unchanged. Applying Section 1 to the copy instance, or Corollary 5 when appropriate, proves the result. $\square$
+
+\textbf{Corollary 7.} Under either hypothesis of Theorem 6 the equality characterization in Corollary 4 holds on the original positive-price, positive-mass restriction.
+
+\emph{Proof.} Suppose the objective on $x$ equals $d$ times the normalized integral optimum. Every lift as in Theorem 6 then has the same integral optimum and attains equality. Apply Corollary 4 on the copies.
+
+We may use a product coupling of the representative distributions for each label instead of the interval refinement. Specifically, normalize the distributions separately by $x_e$, take their product and multiply by $x_e$. Every tuple in this product support then has positive mass. If a label has two positive representatives in one resolved color, we may fix all its other representatives and obtain two distinct copies differing in just that color. These copies meet in all $k-1$ other colors, impossible for distinct lines of a truncated projective plane. They also cannot be identical lines since one slot differs. Thus each label has just one copy.
+
+Consider now the original bipartite presentation of a resolved summand on the positive support. Suppose some label $e$ has an alternative right neighbor $w$ different from its assigned slot $v$. In the same plane choose a label $f$ on a different line through $v$, possible as $d\ge2$. The lines of $e,f$ meet only at $v$. Choose one line in each other plane, avoiding $w$ in the single other component that could use it, if any. This is possible since only $d$ of the $d^2$ lines in that component use a particular point. Use the original assigned representatives for all chosen labels except that $e$ uses $w$. The resulting set is independent in every matroid. In the resolved summands the indicated representatives are distinct and in the retained summands the original parallel-class description from the lift applies. The set gains one strictly positive component price over the lifted integral optimum, a contradiction.
+
+Thus each resolved summand on the restriction already has only its rank-one slot constraints. Together with the retained colors this gives exactly the original equality structure asserted in Corollary 4. $\square$
+
+\section{Quantitative structure close to equality}
+
+\textbf{Theorem 8.} In the setting of Section 1 let $x$ be a feasible point on its positive support, with fractional covering value $\tau=d-\delta$ for $0\le\delta\le1$. Assume there is an optimal supporting price vector positive on this support, or restrict to its positive-price part as in Section 2. Put $X=x(E)$ in the restriction. There exists a common independent set $P$ with
+\begin{equation*}
+|P|=O(\delta X/k^2)
+\end{equation*}
+such that after contracting $P$ in all colors and deleting labels of total original mass $O(k\delta X)$, the remaining matroids are direct sums of rank-one summands. The parallel-class representation on those labels is obtained from a disjoint union of truncated projective planes of order $d$ by allowing duplicate labels and omissions. For this union the total absolute error in merged line masses from $1/d$, counting omitted lines at mass zero, is $O(\delta X)$. The constants here are absolute.
+
+\emph{Proof.} The inequalities in Corollary 5 before its use of the nonexistence of a plane give
+\begin{equation*}
+R+D=O(\delta X),\qquad b=O(\delta X/k).
+\end{equation*}
+Use the same random sets, assignments, and residual weights. Retain only the $Q_g$ with $\Delta_g<1/(2d-1)$, writing $J$ for their indices in that realization. By Lemma 3 each is a whole truncated plane after merging duplicates in the contracted representation. Each of its points has $z$-load at least $1-\Delta_g$, since the $d$ points in any color have aggregate load $d-\Delta_g$. Thus different retained planes cannot share a point, by the unit capacity of each contracted parallel class.
+
+The mass removed at this stage, including the contracted labels in the count, is at most
+\begin{equation*}
+k|P|+\sum_g x(B_g)+2k(2d-1)\sum_g\Delta_g .
+\end{equation*}
+This uses the bound $2k$ on each assigned group's original mass from Section 7. By (9) its ordinary expectation is $O(k\delta X)$, whereas $\mathbb E|P|=O(\delta X/k^2)$. Moreover the expected total difference between $x$ and $z$ is at most $k\mathbb E|P|=O(\delta X/k)$.
+
+We must still rule out higher-order dependencies among the parallel classes. In a given color, choose one representative of every remaining parallel class. The rank of these representatives in the contraction is at least $d|J|-\sum_{g\in J}\Delta_g$ by feasibility of $z$, because the represented classes contain the entire retained support. There are $d|J|$ representatives. Take a basis among them and delete every label of each class not in this basis. Do this with the original retained support in every color, then discard the union of the prescribed deletions. In all colors the remaining classes now have independent representatives, as required. Each deleted class has $z$-mass at most one, so this step costs at most $k\sum_{g\in J}\Delta_g$ in retained mass, of expectation $O(\delta X)$. The discrepancy from original mass is bounded by the total difference between $x$ and $z$.
+
+Finally, in each plane before this last deletion write $w_L$ for the merged $z$-mass of line $L$, and $s_v$ for each point's slack within that plane. Counting intersections on $L$ gives
+\begin{equation*}
+1-dw_L=\sum_{v\in L}s_v-\Delta_g.
+\end{equation*}
+There are $d^2$ lines, each point is in $d$ lines, and total point slack is $k\Delta_g$. Therefore
+\begin{equation*}
+\sum_L |w_L-1/d|\le(k+d)\Delta_g.
+\end{equation*}
+The sum over retained planes has expectation $O(\delta X)$. Passing to the final original line masses increases the discrepancy by at most the retained mass discarded in the last step plus the total difference between $x$ and $z$. All three desired estimates therefore hold in expectation, and some common realization satisfies them simultaneously by applying Markov's inequality with a factor four to each nonzero bound. $\square$
+\end{document}

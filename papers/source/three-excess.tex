@@ -1,0 +1,48 @@
+\subsection{A bound on the first local dimension at excess three}\label{excess-three}
+
+We further exclude rank $n+3$ for all first local dimensions at least eight. This argument does not require the fourth exterior-power construction. We first make a useful observation about \emph{arbitrary} first compressions.
+
+\begin{lem}\label{compressed-three}
+Suppose a full-local-rank extreme PPT matrix has second local rank $n$ and rank $n+3$. For any first-side subspace $U$ of dimension at least four, put
+\[
+ V=\{v:C(U,v)=0\},\quad q=n-\dim V,\quad
+ \dim C(U,B)=q+s.
+\]
+Then $s\ge2$.
+\end{lem}
+\begin{proof}
+Suppose $s\le1$. Use a fixed complement $H$ of $U$ and the projected maps $D_h,D'_h$ of Section~\ref{manyinputs}. For general $h\in H$ the restriction $C(h,\cdot)|_V$ is injective. In fact its rank drops only in a finite union of subspaces of $H$ of codimension at least two. To see this, the sets $U_y=\ker C(\cdot,y)$ take only finitely many values for nonzero $y$, by the rectangle argument. For $y\in V$ they contain $U$, and each has codimension at least two by the rank-one obstruction. Intersecting with $H$ proves the assertion. When $V=0$ no exclusion is needed.
+
+After shifting the second representatives by $V$ for such a fixed $h$, the unprimed residual has rank at most $3-s$ rather than $2-s$. The class argument of Section~\ref{manyinputs} still gives at most three nonnormal classes for general $h$ if $s=0$, or if $s=1$ with a separable irreducible core of first rank at least three. Indeed the old input hyperplane, if present, can cost at most one negative direction. The old first functionals span a space of dimension at least four, a contradiction since a class normal for all $h$ splits off a product row. The product-free three-dimensional core at $s=1$ splits by the last paragraph of Section~\ref{manyinputs}, independently of the number of residual rows.
+
+In the remaining case $s=1$ the irreducible core has first rank two. Use Section~\ref{five-two} with a residual of rank at most two. At least two external classes occur by the dimension of $U$. For general $h$ each is nonnormal, so there are exactly two, already accounting for two negative directions. The inner difference $K$ is positive semidefinite and is zero by the same rank comparison \eqref{coreincrement}. The residual on the shifted representatives must vanish on the inner inputs. Indeed on a negative two-plane of the external difference it is injective, hence onto its two-dimensional target. If an inner input had nonzero residual we could add a vector of that negative plane to cancel it, contradicting the nonnegative corrected form.
+
+Thus \eqref{commonshift} holds for general $h$. The unique correcting vector in $V$ is again regular and homogeneous of degree zero off the rank-drop set. Its components are rational functions on $\PP H$ regular off codimension at least two, hence constant. Equivalently a reduced nonconstant homogeneous fraction of degree zero would have a pole on a hypersurface. The fixed change of representatives now works everywhere by linearity, and splits off the inner block just as in Section~\ref{five-two}. This contradiction proves the lemma.
+\end{proof}
+
+\begin{thm}\label{excess-three-main}
+For $a\ge8$ an extreme PPT state of actual local ranks $(a,n)$ cannot have rank $n+3$.
+\end{thm}
+\begin{proof}
+Assume such a state exists. Choose a largest first zero fiber $U$, of codimension $p$. As in Section~\ref{five}, put $V=\{v:C(U,v)=0\}$ and $q=n-\dim V$. By \cite[Theorem 36(i)]{CD}, $2\le p\le4$, and by the product-free kernel bound on $(A/U)\otimes V$ we have
+\[
+ \dim C(U,B)=q+s,\qquad 0\le s\le4-p.
+\]
+Since $\dim U\ge4$, Lemma~\ref{compressed-three} forces $p=s=2$. Put $m=\dim U=a-2\ge6$.
+
+The old compression $\sigma$ of actual local ranks $(m,q)$ has rank $q+2$. Decompose it into irreducible second-side direct summands, using invertible changes on the second coordinates. A summand of excess zero over its second rank splits into pure products. The remaining summands, called cores, consist either of two of excess one or one of excess two. Each core has no rank-one slice obtained by fixing a second input, since such a slice would split off a pure second-side direct summand by \cite[Proposition 38]{CD}.
+
+\paragraph{No product in any core range.}
+If a core has a product in its range, compress $U$ to the hyperplane orthogonal to its first factor. The rank of that core decreases by at least one. No core loses second local rank, since that would give a rank-one slice before the compression. Each pure summand which vanishes loses one rank and one second dimension. The new compression has first dimension $m-1\ge4$ and excess at most one, contradicting Lemma~\ref{compressed-three}.
+
+\paragraph{Two cores.}
+If there are two cores of excess one, each has first support of dimension at most three by \cite[Theorem 43]{CD} and the local-rank bounds. Their first supports must both have dimension three. Indeed a two-dimensional first support gives a product in the range by the projective dimension theorem at rank one above the second dimension. Compress $U$ by two dimensions so that the first core retains only one first direction, taking the inverse image of a line in its actual first input. That core now has rank equal to its second support. The other core has at most its old excess of one: if at least two of its first directions survive, any lost second direction would have had slice rank at most one on its three-dimensional first input. If only one direction survives, the excess is zero. Pure summands contribute no excess. This contradicts Lemma~\ref{compressed-three} on the resulting first space of dimension $m-2\ge4$.
+
+\paragraph{One core.}
+Let its actual local dimensions be $t,b$ and its rank $b+2$. We have $t\ge m-1$. To see this, use the splitting into inner and external groups of Section~\ref{twocore}, now with the core first functionals spanning a space of dimension $t$. The mixed equations that separate the external groups use only that their functionals lie outside this span. There are at least $m-t$ external groups. On the full original system, after shifting by $V$ for fixed nonzero $h\in A/U$, the residual has rank at most $3-s=1$. Thus at most one external group can be nonnormal for general $h$, and a group normal for all $h$ gives a product summand as before.
+
+In particular $t\ge5$. Choose a largest first zero fiber of the core, of codimension $p_0$. We have $2\le p_0\le3$ by irreducibility and \cite[Theorem 36(i)]{CD}. If $p_0=2$, the compression of the core to that fiber has excess at most $3-p_0=1$, by the same bound as \eqref{maxrectbound} within the core. Taking the inverse image in $U$ gives first dimension $m-2\ge4$. The pure summands contribute no excess, again impossible.
+
+It remains to treat $p_0=3$. We record why the proof of Theorem~\ref{five-main} in this particular case gives a product vector in the core range even without assuming that the core is extreme. Every largest first kernel has dimension $t-3$ and compression excess zero. A class normal for all the added directions provides a pure product Gram row by Section~\ref{manyinputs}, impossible for the core. Thus at most two classes can occur, and $t-3=2$. At every largest fiber there are exactly two classes. The spanning argument of Section~\ref{fivelast} now applies verbatim: its only use of extremality before the final step was to exclude those product rows. It yields $P_{u_1}C(z,\cdot)=\ell(z)C(u_1,\cdot)$ in the notation there. This projection itself supplies a nonzero product functional in the row span, since $C(u_1,\cdot)$ is nonzero. The resulting product in the core range is the final contradiction.
+\end{proof}
+

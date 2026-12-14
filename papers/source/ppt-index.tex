@@ -1,0 +1,438 @@
+\documentclass[11pt]{article}
+\newcommand{\shorttitle}{Unbounded entanglement-breaking index for PPT channels}
+\input{notes-style}
+\hypersetup{pdftitle={PPT channels have unbounded entanglement-breaking index across dimensions}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\M}{\mathcal L}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\EB}{\mathrm{EB}}
+\newcommand{\PPT}{\mathrm{PPT}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\pair}[1]{\left\langle#1\right\rangle}
+\newcommand{\up}{\uparrow}
+\newcommand{\dd}{\mathrm{d}}
+\begin{document}
+\opening{QUANTUM INFORMATION}{Unbounded entanglement-breaking index\\for PPT channels across dimensions}
+
+\noindent\textbf{Abstract.}
+For every integer $m\ge1$ we construct a finite-dimensional positive-partial-transpose channel whose $m$th power preserves some entanglement and whose $(m+1)$st power is entanglement breaking. The channel can be chosen bistochastic, with positive definite rational Choi matrix fixed by each partial transpose, and arbitrarily close in diamond norm to complete depolarization in its dimension. The proof starts with a five-vector unextendible product basis and iterates a one-sided construction. A positive completion of a symmetric block matrix transmits an entanglement witness through an additional PPT map. A tensor expansion restores one common test vector while a local compression bounds the loss in trace. We also obtain a lower bound of order $\log\log d$ in dimension $d$ and examples of primitive quantum Markov semigroups with unbounded ratio of entanglement-breaking time to PPT time. Even under arbitrarily fast contraction of relative entropy with a reference system, a reversible semigroup can be PPT from time one and stay nearly maximally far in diamond norm from every entanglement-breaking channel up to any specified later time.
+
+\section{The dimension question}
+
+Write $\M(A)$ for the algebra of operators on a finite-dimensional complex Hilbert space $A$ with fixed basis. We use the unnormalized input-first Choi matrix
+\[
+ J(F)=\sum_{ij}E_{ij}\otimes F(E_{ij})
+\]
+and write $T$ for ordinary matrix transposition. A linear map $F$ is PPT if both $F$ and $T\circ F$ are completely positive (CP). A channel is trace preserving and CP. A map is entanglement breaking if applying it to one part of any bipartite positive operator yields a separable operator, or equivalently if its Choi matrix is separable. For a channel $\Theta$, write $n_{\EB}(\Theta)$ for the least positive integer $j$ with $\Theta^{\circ j}$ entanglement breaking, using infinity when no such integer exists.
+
+\begin{thm}\label{main}
+For each $m\ge1$ and each $\eta>0$, in some finite dimension $d$ there is a unital trace-preserving PPT channel $\Theta$ such that
+\[
+ n_{\EB}(\Theta)=m+1,\qquad
+ \|\Theta-\Delta_d\|_{\diamond}<\eta,\qquad
+ \Delta_d(X)=\tr(X)I_d/d.
+\]
+Its Choi matrix can be taken positive definite with rational entries and invariant under both partial transposes.
+\end{thm}
+
+For comparison, one can drop unitality and take the $(m+1)$st power to be a constant channel. An alternative completion gives Hilbert--Schmidt self-adjoint examples with nonnegative spectrum and arbitrarily large index. The construction allows the dimension to grow. In particular the theorem is compatible both with eventual entanglement breaking for each individual map \cite{Park} and with the announced $2(d-1)$ upper bound at fixed dimension \cite{TB,LQ}.
+
+The PPT-square question \cite{CMW} has a two-link counterexample in \cite{OAI}. Once a dimension-dependent upper bound is available, a remaining question is whether a constant works simultaneously for all dimensions \cite{C12}. Theorem~\ref{main} gives a negative answer also for iterates of a single channel, and in particular refutes the universal PPT-cubed assertion discussed in \cite{Park}. The argument below is independent of the two-link counterexample.
+
+\paragraph{Strategy.}
+The induction proves a statement about rectangular PPT maps with no trace condition. Its data are finite subspaces and an operator depending on a small positive parameter. The combinatorial property of the subspaces is exact, while the upper bounds for certain product expectations are asymptotic. At a fixed length all vector spaces and subspaces are chosen before the parameter is sent to zero. The proof never takes a limiting map as its example.
+
+\section{A witness that can be composed}
+
+For a subspace $U$ let $P_U$ be its orthogonal projection. For a vector $a$ the notation $\proj a$ does not require normalization. For $R\succeq0$ on $A\otimes B$ put
+\[
+ [a]_R=\tr[(\proj a\otimes I)R],\qquad
+ [U,V]_R=\tr[(P_U\otimes P_V)R].
+\]
+The first expression is a squared seminorm. All subspaces used as data below admit real rational bases. Orthogonality and separability are tested over $\C$.
+
+\begin{defn}\label{lists}
+A list on $A\otimes B$ consists of a nonzero vector $\alpha\in A$ and nonzero pairs of subspaces $(U_i,V_i)_{i=1}^s$ with $U_i\subseteq A$, $V_i\subseteq B$. We require
+\begin{equation}\label{cover}
+ \alpha\in\sum_{i:P_{V_i}y\ne0} U_i \qquad (0\ne y\in B).
+\end{equation}
+We call $\alpha$ the anchor and an index with $P_{V_i}y\ne0$ active at $y$.
+\end{defn}
+
+\begin{lem}\label{witness}
+For each list satisfying \eqref{cover} there is a constant $c>0$ such that every separable positive operator satisfies
+\[
+ \sum_{i=1}^s [U_i,V_i]_R\ge c[\alpha]_R .
+\]
+\end{lem}
+\begin{proof}
+At a unit vector $y$ the norms of the active projections are bounded below by a positive constant on a neighborhood. Write $\alpha$ as a sum of vectors in the corresponding $U_i$. Cauchy--Schwarz then gives, for all $u$ and unit $v$ in that neighborhood,
+\[
+ \sum_i\|P_{U_i}u\|^2\|P_{V_i}v\|^2
+ \ge c_y|\langle\alpha,u\rangle|^2
+\]
+where $c_y>0$. Use a finite subcover of the unit sphere, then homogeneity in $v$, and sum over pure product terms.
+\end{proof}
+
+\begin{prop}\label{induction}
+For every pair of integers $m,L\ge1$, there are fixed spaces $A,B$, a fixed rational list as in Definition~\ref{lists}, and positive operators $R(t)$ for all sufficiently small $t>0$, satisfying
+\begin{equation}\label{est}
+ [\alpha]_{R(t)}=1,\qquad
+ \tr R(t)=O(t^{-1}),\qquad
+ [U_i,V_i]_{R(t)}=O(t^L)\quad(1\le i\le s).
+\end{equation}
+Each $R(t)$ is the Choi matrix of a composition of $m$ PPT maps. The individual Choi matrices are real and invariant under either partial transpose. The factors can be chosen rational along a sequence $t\downarrow0$.
+\end{prop}
+
+The constants can depend on $m,L$ and on all the list data. By Lemma~\ref{witness}, the Choi matrix in this proposition is entangled for every sufficiently small positive parameter.
+
+\subsection{The starting operator}
+
+For $m=1$ use the Tiles basis of Bennett et al.\ \cite{UPB}. Write $e_0,e_1,e_2$ for the coordinate vectors and $s_0=e_0+e_1+e_2$. Use the five product vectors
+\begin{gather*}
+ e_0\otimes(e_0-e_1),\quad (e_0-e_1)\otimes e_2,\quad
+ e_2\otimes(e_1-e_2),\\
+ (e_1-e_2)\otimes e_0,\quad s_0\otimes s_0.
+\end{gather*}
+They are pairwise orthogonal, and on each side any three local vectors are independent, by direct evaluation of the three-row determinants. Thus any nonzero $y$ activates at least three of the five corresponding pairs of lines. The projector on the common orthogonal complement is rational, positive, nonzero and invariant under either partial transpose. Take $\alpha=e_0$ and divide the projector by its positive marginal expectation at $\alpha$. Every listed product expectation is zero and \eqref{est} holds for arbitrary $L$.
+
+\section{Four slots with compatible tests}\label{slots}
+
+All tensor powers are regrouped by party. The next lemma deals with a Bob vector on many copies that need not be a simple tensor.
+
+\begin{lem}\label{compatible}
+For a list of size $s$ choose $N=64s^2$. For every $0\ne y\in B^{\otimes N}$ there are four distinct slots forming a set $S$ and sets $J_r\subseteq[s]$ for $r\in S$ such that
+\begin{align}
+ &\alpha\in\sum_{i\in J_r} U_i &&(r\in S), \label{slotspan}\\
+ &(P_{V_i}^{(r)}P_{V_j}^{(u)})y\ne0
+  &&(r\ne u\in S,\ i\in J_r,\ j\in J_u). \label{slotpair}
+\end{align}
+A projection with a slot superscript acts by identity elsewhere.
+\end{lem}
+
+\begin{proof}
+Start with $y$ and allow successive partial contractions at single slots, always keeping a nonzero residual tensor. At any residual tensor $z$, mark $i$ at slot $r$ if $P_{V_i}^{(r)}z\ne0$. The marked $U_i$ at each slot span $\alpha$ in the sense of \eqref{slotspan}. Indeed a nonzero one-slot slice of $z$ has its active indices among the marked ones.
+
+Join two remaining slots if some marked pair has zero joint projection on $z$. Four pairwise nonadjacent slots give the conclusion using all their marks. A nonzero joint projection after contractions implies a nonzero one beforehand. Suppose there are no four such slots. With $n\ge N/2$ slots still present, the maximum degree is at least $n/3-1\ge N/8$ by the greedy independent-set bound. At a vertex of maximum degree some one mark participates in conflicts with at least $N/(8s)$ neighboring slots. Contract that vertex against a vector in the corresponding $V_i$ giving nonzero residual. This removes a mark from each of those neighbors and creates no new mark, because projections at other slots commute with contraction. Initially there are at most $Ns$ marks. Hence at most $8s^2<N/2$ of these steps are possible. The process finds the required slots.
+\end{proof}
+
+\section{A positive completion on the first party}\label{construction}
+
+Fix the old list and the $N$ of Lemma~\ref{compatible}. A test $q$ consists of a four-element set $S_q$ and one set $J_{qr}$ satisfying \eqref{slotspan} at each $r\in S_q$. Use all such tests. They do not depend on $y$. For each $q,r$ fix rational vectors
+\begin{equation}\label{sumu}
+ u_{qri}\in U_i,\qquad \sum_{i\in J_{qr}}u_{qri}=\alpha .
+\end{equation}
+Rational solutions exist by elimination. Zero summands are harmless.
+
+Within test $q$ take labels $p=(r,u,i,j)$ with $r,u$ ordered distinct slots in $S_q$, $i\in J_{qr}$ and $j\in J_{qu}$. Let $D$ have orthonormal basis $e_{qp}$ for all test-label pairs and put
+\[
+ c_q=\sum_p e_{qp},\qquad V=A^{\otimes N},\qquad \xi=\alpha^{\otimes N}.
+\]
+Write $v_{qri}$ for $\xi$ with slot $r$ replaced by $u_{qri}$ and $v_{qri,q'u'j'}$ for the two indicated replacements on distinct slots.
+
+For each $q,p$ let $K_{qp}\subset V$ be the sum of the following two spans.
+\begin{itemize}
+\item Use $U_i$ at slot $r$, an arbitrary vector at at most one other slot, and $\alpha$ everywhere else.
+\item Use $U_j$ at slot $u$, an arbitrary vector at at most one other slot, and $\alpha$ everywhere else.
+\end{itemize}
+The arbitrary slot need not be in $S_q$. Define $K=\bigoplus_{q,p} e_{qp}\otimes K_{qp}$. The restriction on the number of arbitrary slots will be crucial for the trace estimate.
+
+\begin{lem}\label{completion}
+There is a PPT map $F_t:\M(D)\to\M(V)$ for all sufficiently small $t>0$ with real Choi matrix fixed by either partial transpose, of norm $O(t^{-3})$, and satisfying
+\begin{align}
+ \ran F_t(\proj{e_{qp}})&\subset K_{qp},\label{support}\\
+ F_t(\ket{c_q}\bra{c_{q'}})&=\proj{\xi}
+       +\mathbf 1_{q=q'}\, t^3\sum_p P_{K_{qp}} .\label{common}
+\end{align}
+The entries are Laurent polynomials over $\mathbb Q$.
+\end{lem}
+
+\begin{proof}
+We give two real symmetric arrays $C_0,C_1$ whose operator blocks are symmetric and equal to their reverse blocks. Both are supported in $K$. Let
+\[
+ C_0=\sum_q\sum_{p<p'}\proj{e_{qp}-e_{qp'}}\otimes
+ P_{K_{qp}\cap K_{qp'}},
+\]
+using any order of the labels. This is positive and all its sums over a pair of test blocks vanish. For real vectors $v,w$ put $[v,w]=(vw^{\mathsf T}+wv^{\mathsf T})/2$. In $C_1$ use diagonal blocks
+\[
+ (C_1)_{qp,qp}=\tfrac1{12}[v_{qri},v_{quj}]
+ \qquad (p=(r,u,i,j)).
+\]
+Within one test the off-diagonal blocks are zero. For each unordered pair of distinct tests $q,q'$ pick $r,u\in S_q$ and $r',u'\in S_{q'}$ with all four slots distinct. This is possible even if the sets are the same. For these fixed slots and all indices $i,j,i',j'$ put
+\[
+ (C_1)_{qp,q'p'}=
+ [v_{qri,q'r'i'},\,v_{quj,q'u'j'}],
+ \qquad p=(r,u,i,j),\quad p'=(r',u',i',j').
+\]
+Use the same blocks in the reverse positions, leaving all unspecified blocks zero. Each double replacement lies in both incident subspaces, as required. Summing over all the labels of any two tests gives $\proj{\xi}$ by \eqref{sumu}. On a diagonal test block there are twelve ordered slot pairs, accounting for the normalization.
+
+\paragraph{Positivity on the kernel of $C_0$.}
+Write $z=\sum e_{qp}\otimes z_{qp}\in\ker C_0$. Within each test the functionals $v\mapsto\langle v,z_{qp}\rangle$ agree on any pairwise intersection of label spaces. Thus the value $\ell_{qri}$ on $v_{qri}$ is independent of the label using $(r,i)$, in either position. The sum $L_{qr}=\sum_i\ell_{qri}$ is independent of $r$. To see this, take another slot $u$ in the same test and expand the copy of $\alpha$ in that slot by \eqref{sumu}. Each $v_{qri,quj}$ is in every label space with designated choice $(r,i)$ and also in every label space with designated choice $(u,j)$. Evaluating the double sum in the two orders gives $L_{qr}=L_{qu}$. Write the common value as $L_q$.
+
+The diagonal contribution of test $q$ to $z^*C_1z$ is now $|L_q|^2$. For clarity, one orientation of the symmetric cross term from $q,q'$ contributes, before the factor $1/2$,
+\[
+ \sum_{i,j,i',j'}
+ \left(z_{qp}^*v_{qri,q'r'i'}\right)
+ \left(v_{quj,q'u'j'}^*z_{q'p'}\right).
+\]
+The first bracket is independent of $j$, since the vector belongs to each label space through $(r,i)$. The second bracket is independent of $i'$ for the same reason through $(u',j')$. The sum factors into two sums. In the first, summing over $i'$ restores $\alpha$ in slot $r'$, and summing over $i$ gives $\overline{L_q}$. In the second, summing over $j$ and then $j'$ gives $L_{q'}$. The other orientation gives the same product by exchanging the roles of the two slots in each test. Including the reverse blocks,
+\[
+ z^* C_1 z=\left|\sum_q L_q\right|^2\qquad (z\in\ker C_0).
+\]
+
+\paragraph{Completion.}
+Set
+\begin{equation}\label{ct}
+ C(t)=C_1+t^3 P_K+M t^{-3}C_0 .
+\end{equation}
+On $K^\perp$ this is zero. On $K$ split off $K\cap\ker C_0$. The first diagonal block is at least $t^3 I$, the cross block norm at most $\|C_1\|$. The compression of $C_0$ to the remaining space has a positive least eigenvalue $\lambda$ if that space is nonzero. Choose an integer $M$ with $M\lambda>\|C_1\|^2+1$. The second block is then at least $Mt^{-3}\lambda I-\|C_1\|I$, so the Schur complement is positive for small $t$. The case of no remaining space is immediate. This proves positivity, and the block symmetries give PPT. The projections onto rational subspaces are rational by the Gram formula. The stated identities follow from the block sums.
+\end{proof}
+
+
+\section{Adding one map and controlling the error}
+
+Suppose Proposition~\ref{induction} holds at length $m$ with any requested exponent. Fix a target exponent $L$ for length $m+1$. Request the old exponent $L_0=5L+4$. Use $N$, $D$, $K_{qp}$ and $F_t$ constructed above and set
+\[
+ R'=(F_t^\dagger\otimes\id)(R(t)^{\otimes N}),
+\]
+where the dagger denotes the Hilbert--Schmidt adjoint. This is a Choi matrix with one additional PPT factor. Indeed
+\[
+ J(H\circ G)=((T\circ G^\dagger\circ T)\otimes\id)J(H)
+\]
+by expansion in matrix units. Use $G=T\circ F_t\circ T$, which equals $F_t$ here, and tensor corresponding old factors. Tensor products preserve PPT, as does pre- or post-composition by CP maps. In the last statement, simultaneous transposition conjugates Kraus entries. All regroupings use real basis permutations.
+
+\subsection{A family of almost equal vectors}
+
+For any one of the simple spanning vectors of $K_{qp}$ the squared marginal expectation for $R(t)^{\otimes N}$ is $O(t^{-2})$. Only two slots can have cost $O(t^{-1})$, and the others cost one by \eqref{est}. Every fixed linear combination has the same upper bound by Cauchy--Schwarz in the positive form. In particular we can sum over a fixed orthonormal basis of each $K_{qp}$. The diagonal Choi blocks of $F_t$ have norm $O(t^{-3})$ and support \eqref{support}. It follows from this fact and \eqref{common} that
+\begin{equation}\label{near}
+ \tr R'=O(t^{-5}),\qquad [c_q]_{R'}=1+O(t),\qquad
+ [c_q-c_{q'}]_{R'}=O(t).
+\end{equation}
+For the last two conclusions, the common rank-one operator in \eqref{common} has marginal expectation one, and the correction costs only $O(t^3t^{-2})$. Fix a reference test $q_0$ and put $\alpha'=c_{q_0}$. Normalize $R'$ by $[\alpha']_{R'}$. This preserves the estimates and makes $[\alpha']_{R'}=1$.
+
+For $h=(r,u,i,j)$ with distinct slots, let $U'_h$ be the span of all $e_{qp}$ using $p=h$ across all tests. Omit empty spans. Let $V'_h$ use $V_i$ in slot $r$, $V_j$ in slot $u$ and all of $B$ in the other slots. There are at most $N^2s^2$ such pairs. They satisfy
+\begin{equation}\label{ordinary}
+ [U'_h,V'_h]_{R'}=O(t^{L_0-4}).
+\end{equation}
+To prove this, take one basis vector $e_{qp}$ of $U'_h$ and an orthonormal product basis of $V'_h$. For each fixed simple spanning vector of $K_{qp}$ the corresponding expectation has a factor $O(t^{L_0})$ in its designated slot. It has at most one other factor of cost $O(t^{-1})$, and the remaining slots contribute bounded factors since their Alice vector is $\alpha$. Cauchy--Schwarz again gives the estimate on a fixed orthonormal basis of $K_{qp}$. Pairing with the diagonal Choi block now costs at most $O(t^{-3})$. Summing the finitely many estimates gives \eqref{ordinary}.
+
+Lemma~\ref{compatible} ensures that for every nonzero $y\in B^{\otimes N}$ there exists a test $q$ with
+\begin{equation}\label{almostcover}
+ c_q\in\sum_{h:P_{V'_h}y\ne0} U'_h .
+\end{equation}
+The test can depend on $y$. The vectors $c_q$ are close only in the marginal seminorm. A separate step is required to meet the exact common-anchor condition \eqref{cover}.
+
+\subsection{Restoring a single anchor}\label{anchor}
+
+Set $k=5L$, let $D_0=\spn\{\alpha'-c_q:q\text{ a test}\}$, and write $B'=B^{\otimes N}$. In $D^{\otimes k}\otimes (B')^{\otimes k}$ take the following pairs of subspaces for $1\le j\le k$ and every ordinary type $h$:
+\begin{align*}
+ U_{j,h}'' &= D_0^{\otimes(j-1)}\otimes U'_h\otimes
+                   (\C\alpha')^{\otimes(k-j)},\\
+ V_{j,h}'' &=(B')^{\otimes(j-1)}\otimes V'_h\otimes (B')^{\otimes(k-j)}.
+\end{align*}
+Add the terminal pair $D_0^{\otimes k},(B')^{\otimes k}$. Drop zero subspaces and interpret a zeroth tensor power as the scalar space. The new anchor is $\widehat\alpha=(\alpha')^{\otimes k}$.
+
+Given a nonzero $y$ on the $k$ Bob blocks, take a nonzero one-block slice separately for each block $j$, using basis vectors on the others. Choose $q_j$ for that slice by \eqref{almostcover}. Every active type on this slice is active on the original $y$ in block $j$. Write $d_j=\alpha'-c_{q_j}$. The identity
+\begin{equation}\label{tel}
+ (\alpha')^{\otimes k}=
+ \sum_{j=1}^k d_1\otimes\cdots\otimes d_{j-1}\otimes c_{q_j}
+       \otimes(\alpha')^{\otimes(k-j)}
+ +d_1\otimes\cdots\otimes d_k
+\end{equation}
+now proves \eqref{cover}. The last summand is in the terminal space. No tensor product assumption on $y$ or compatibility between the different slices is required.
+
+We compress the first party to the span $U$ of all displayed first subspaces and the anchor. This is the step that prevents the cost of $k$ growing factors from multiplying. Choose a real rational basis of $U$ and let $P$ be the injective matrix with these basis columns. Use
+\[
+ \widehat R=(P^*\otimes I)(R')^{\otimes k}(P\otimes I)
+\]
+with the displayed Alice spaces and anchor expressed in these coordinates, by applying $P^{-1}$ on $\ran P$. This notation does not assume that $P$ is isometric. The estimates change by fixed factors for traces on subspaces, since any fixed choice of basis gives comparable sums of positive quadratic forms. Choi compression amounts to CP pre-composition by $X\mapsto\bar P X P^{\mathsf T}$. As $P$ is real, the first map still has real Choi matrix invariant under the partial transposes.
+
+The trace on $D_0$ is $O(t)$ by \eqref{near}, using a fixed basis of differences. On each ordinary first subspace there is at most one slot with cost $O(t^{-5})$. All preceding factors cost $O(t)$ and all following factors cost one. The terminal space costs $O(t^k)$. Since these spaces and the anchor span the range of $P$, Cauchy--Schwarz on a fixed generating set gives
+\[
+ \tr\widehat R=O(t^{-5}),\qquad [P^{-1}\widehat\alpha]_{\widehat R}=1.
+\]
+The exponent in the first estimate is independent of $k$. On the ordinary \emph{pairs}, \eqref{ordinary} gives $O(t^{L_0-4})$, and on the terminal pair the cost is $O(t^k)$. The spaces are rational and fixed. The new parameter $\tau=t^5$ therefore gives \eqref{est} with exponent $L$. If we take a sequence on which the previous factors are rational, \eqref{ct} and the normalization preserve rationality when $t$ is rational. The starting sequence may be chosen rational and every reparametrization takes fifth powers. This proves Proposition~\ref{induction}. \hfill$\square$
+
+\section{From a composition to one channel}\label{channel}
+
+Choose a rational parameter from the sequence in Proposition~\ref{induction} at which Lemma~\ref{witness} rules out separability. Write the PPT maps as $G_j:\M(H_{j-1})\to\M(H_j)$ for $1\le j\le m$. Rescale each by a positive rational scalar so $\tr G_j(I)=g$ for the same rational $0<g<1/2$. This is possible since their composition is nonzero. Both $G_j(I)$ and $G_j^\dagger(I)$ are positive of trace $g$, hence bounded above by $gI$.
+
+\paragraph{A directed bistochastic completion.}
+Work on $\bigoplus_{i=0}^m H_i$ with $d_i=\dim H_i$. Discard off-diagonal input blocks and include each forward transition $G_j$. The missing input effects and output matrices are
+\[
+ D_i=I-G_{i+1}^\dagger(I)\ (i<m),\quad D_m=I,\qquad
+ E_i=I-G_i(I)\ (i>0),\quad E_0=I.
+\]
+Take $s_{ii}=d_i-g$ and $s_{m0}=g$, with all other entries zero. Row sums are $\tr D_i$ and column sums are $\tr E_i$. From block $i$ to block $j$ add the measure-and-prepare transition
+\[
+ X\longmapsto s_{ij}\frac{\tr(D_i X)}{\tr D_i}\frac{E_j}{\tr E_j}.
+\]
+The result $\Psi$ is trace preserving and unital. The added maps are EB and their Choi matrices are real rational and fixed by either partial transpose.
+
+In $m$ steps there is only one path from block $0$ to block $m$. Its Choi matrix is the entangled matrix of the composition, rescaled by a positive factor. An EB channel stays EB under input and output compressions. Thus $\Psi^{\circ m}$ is not EB. Every path of length $m+1$ contains an EB transition, so their sum is EB. The index is exactly $m+1$. If unitality is unnecessary one can instead use the usual absorbing flag \cite{OAI}, sending the missing trace and all of the final block to that flag. This gives a channel with constant $(m+1)$st power.
+
+\paragraph{Positive definite Choi matrix and distance.}
+Enlarge by one additional block with complete depolarization on that block and no off-block coherences. Denote the enlarged channel by $\Psi$ and the total dimension by $d$. Choose a rational $0<\delta<1$ with $2\delta<\eta$ and set
+\[
+ \Theta=\delta\Psi+(1-\delta)\Delta_d.
+\]
+This gives a strictly positive Choi matrix and diamond norm distance at most $2\delta$ from $\Delta_d$. Since $\Delta_d\Psi=\Psi\Delta_d=\Delta_d$,
+\[
+ \Theta^{\circ j}=\delta^j\Psi^{\circ j}+(1-\delta^j)\Delta_d .
+\]
+The corner at time $m$ has Choi matrix
+\[
+ \delta^m J(G_m\circ\cdots\circ G_1)
+       +(1-\delta^m) I_{H_0}\otimes I_{H_m}/d .
+\]
+In the two fixed corner spaces the first term is entangled and the separable cone is closed. Choose the added dimension large enough that the corner remains entangled. The next power is EB. This proves Theorem~\ref{main}. \hfill$\square$
+
+\begin{cor}[Reversible channels]\label{reversible}
+The index is unbounded even among bistochastic PPT channels self-adjoint for the Hilbert--Schmidt inner product, with nonnegative spectrum and positive definite Choi matrix.
+\end{cor}
+\begin{proof}
+Start with a chain of length $2m$. Include each forward $G_j$ and the backward transition $G_j^\dagger$. On a block $i$ the common input and output deficit is $L_i\succ0$, since the two incident contributions have total trace at most $2g<1$. Fill it by the self-adjoint map $X\mapsto\tr(L_iX)L_i/\tr L_i$ on that block. The unique path from the first to the last block in $2m$ steps is still the forward path. Enlarge and mix with $\Delta_d$ as above. Square the result. The spectrum is then nonnegative and the $m$th power is not EB. The index is finite because the powers converge to $\Delta_d$, whose Choi matrix is in the interior of the separable cone. To see the interior assertion, take the tensor product of two lists of rank-one projectors onto basis vectors and $e_i\pm e_j,e_i\pm {\rm i}e_j$ for $i<j$. Each list spans the Hermitian matrices over $\R$ and has sum a positive multiple of the identity.
+\end{proof}
+
+\section{A dimension estimate}
+
+Let $B(d)$ denote the supremum of the EB indices of PPT channels on $M_d(\C)$. The construction has very large dimensions, but grouping all labels of the same type in \eqref{ordinary} keeps the following bound elementary. Section~\ref{quantitative} strengthens it using a growing initial space.
+
+\begin{cor}\label{quant}
+There is an absolute $c>0$ with $B(d)\ge c\log\log\log d$ for all sufficiently large $d$. This bound is obtained already within the unital rational class with partial-transpose-invariant Choi matrices.
+\end{cor}
+\begin{proof}
+Target length $m$ and final exponent one. In passing from length $j$ to $j+1$ the tensor exponent $k_j$ of Section~\ref{anchor} is at most $2\cdot5^m$, since the required old exponent is five times the new exponent plus four. Let $s_j$ be the list size and $d_j$ the largest of all space dimensions in the length-$j$ factorization, using $s_1=5,d_1=3$. With $N_j=64s_j^2$, the number of tests is at most $N_j^4 2^{4s_j}$. Hence
+\[
+ s_{j+1}\le k_j N_j^2 s_j^2+1,\qquad
+ d_{j+1}\le
+ \max\left(d_j^{N_j},\,12s_j^2 N_j^4 2^{4s_j}\right)^{k_j}.
+\]
+In the second bound the compression can only decrease the first-party dimension. In the first bound the entire terminal space is one pair and all ordinary first factors of a given slot and type are one pair. It follows that $\log(2s_{j+1})\le6\log(2s_j)+O(m+1)$, so $\log(2s_j)\le\exp(O(m))$ for all $j\le m$. The second recurrence now gives
+\[
+ \log\log(3d_{j+1})\le\log\log(3d_j)+O(m+\log(2s_j)).
+\]
+Consequently $\log\log(3d_m)\le\exp(O(m))$. The directed completion uses at most $(m+1)d_m$ dimensions prior to the optional noise step. Padding with a completely depolarizing direct summand preserves its index. Inverting the bound proves the claim.
+\end{proof}
+
+
+\input{ppt-quantitative}
+
+\section{Separation of times in Markovian dynamics}\label{markov}
+
+For a continuous quantum Markov semigroup $(\mathcal P_t)_{t\ge0}$ write $t_{\PPT}$ and $t_{\EB}$ for the first times at which the channel is PPT and entanglement breaking respectively, as in \cite{HRF}. Each property persists under further composition. For the examples below the two times are finite and positive. The semigroups converge to complete depolarization, which is interior to the EB cone, and the identity in dimension at least two is not PPT.
+
+\begin{thm}\label{continuous}
+For every integer $m\ge2$ there is a finite-dimensional primitive bistochastic quantum Markov semigroup with $\mathcal P_1$ PPT and $\mathcal P_m$ not entanglement breaking. One can additionally require either of the following:
+\begin{enumerate}[label=(\roman*)]
+ \item $\mathcal P_1$ is arbitrarily close to complete depolarization in diamond norm.
+ \item The generator is self-adjoint for the Hilbert--Schmidt inner product.
+\end{enumerate}
+Thus no dimension-independent upper bound on $t_{\EB}/t_{\PPT}$ holds even in the reversible case.
+\end{thm}
+
+\subsection{A cyclic clock}
+
+Fix a positive reset rate $\gamma$, as large as desired. By the padding argument of Section~\ref{channel}, choose a bistochastic PPT map $\Psi$ on dimension $b$ such that
+\[
+ e^{-\gamma m}\Psi^{\circ m}+(1-e^{-\gamma m})\Delta_b
+\]
+is not entanglement breaking. Indeed the same proof works for any prescribed positive mixing coefficient. Fix $b$ before choosing a clock size $K$.
+
+Define a channel $\Xi$ on $\C^K\otimes\C^b$ that dephases the clock, moves it forward one site cyclically and applies $\Psi$ to the second factor only on wrapping from $K-1$ to $0$. This is bistochastic. Put $D=Kb$, $\lambda=K(1+1/(2m))$ and
+\[
+ \mathcal P_t=\exp\big(t[\lambda(\Xi-\id)+\gamma(\Delta_D-\id)]\big)
+ =e^{-\gamma t}\mathbb E\,\Xi^{\circ Z_t}+(1-e^{-\gamma t})\Delta_D,
+ \qquad Z_t\sim\mathrm{Poisson}(\lambda t).
+\]
+This is a primitive bistochastic semigroup since $\Xi$ commutes with $\Delta_D$ and the displayed expression is a convex mixture converging to $\Delta_D$. Its time-one diamond distance to $\Delta_D$ is at most $2e^{-\gamma}$.
+
+For $j\ge K$ each clock input has passed a wrap, so $\Xi^{\circ j}$ is PPT. For any channel on dimension $D$, its partially transposed Choi matrix has norm at most $D$ by invariance of the Hilbert--Schmidt norm under partial transpose and positivity before transposition. At time one, $p_K=\Pr(Z_1<K)$ decays exponentially in $K$ by the Poisson tail bound. Consequently
+\[
+ J(\mathcal P_1)^\Gamma\succeq
+ \big((1-e^{-\gamma})/D-e^{-\gamma}D p_K\big)I\succ0
+\]
+for sufficiently large $K$. Here $\Gamma$ is partial transposition. At time $m$ start the clock at zero and discard it at the end. The resulting channel is
+\[
+ e^{-\gamma m}\mathbb E\,\Psi^{\circ\lfloor Z_m/K\rfloor}
+       +(1-e^{-\gamma m})\Delta_b.
+\]
+Since $Z_m$ has mean and variance $(m+1/2)K$, the probability of exactly $m$ wraps tends to one. The resulting channel converges in fixed dimension to the chosen non-EB map. Closedness of the separable cone shows it is non-EB for large finite $K$. This proves (i).
+
+\subsection{A reversible process}
+
+Choose an integer $r>2m$ and fix a bistochastic PPT channel $\Psi$ on dimension $b$ with $\Psi^{\circ r}$ not EB. Use a path of $n=rK$ edges with sites $0,\ldots,n$ and attach $L=K^6$ private leaves to each site. Every vertex, including each leaf, carries a copy of $\C^b$. The Hilbert space is their direct sum. Use the following continuous-time jumps.
+\begin{itemize}
+\item Along each path edge take rate $\delta>0$ in either direction. The edge from $j-1$ to $j$ uses $\Psi$ forward and $\Psi^\dagger$ backward when $K$ divides $j$. Otherwise both directions use the identity channel on the internal system.
+\item Each leaf edge uses $\Delta_b$ in either direction at rate $\mu=\lambda/L$, where $\lambda=2K$. At each leaf also include a self-jump by $\Delta_b$ at rate $\nu>\log(b+1)$.
+\end{itemize}
+For a jump $i\to j$ of rate $q$ and channel with Kraus operators $V_a$, use Lindblad operators $\sqrt q\,\ket j\bra i\otimes V_a$. Add $M(\mathcal D-\id)$, where $\mathcal D$ discards coherences between different vertices. The generator is trace preserving, unital and Hilbert--Schmidt self-adjoint, since reverse jumps have adjoint channels and equal rates. On diagonal blocks the expansion is the continuous-time classical walk with the internal channels composed along the paths. Any external visit to a leaf resets the internal system. The walk is finite, irreducible and symmetric. The probability of avoiding a reset tends to zero and the scalar walk tends to its uniform distribution. Off-diagonal blocks decay, so the semigroup is primitive.
+
+\paragraph{The blocks at time one.}
+We first consider diagonal input to diagonal output, with $K$ fixed and $\delta$ tending to zero. Between distinct vertices with at least one leaf endpoint the block is a positive multiple of $\Delta_b$. For the same leaf, paths with no external jump already give
+\[
+ e^{-\mu}\big(e^{-\nu}\id+(1-e^{-\nu})\Delta_b\big),
+\]
+which has strictly positive partial transpose of its Choi matrix. A path between two main sites whose connecting segment contains a designated edge gives a PPT block, because every walk between them crosses that edge. Paths visiting a leaf add strict positivity.
+
+Otherwise the sites have distance $0\le l<K$. Divide the block by $\delta^l$ and let $\delta\downarrow0$. The number of path-edge jumps is dominated by a Poisson variable of mean $2\delta$, so only walks with exactly $l$ such jumps survive. These take the unique shortest path. The contribution without leaf visits is $e^{-\lambda}\id/l!$. Consider just the additional walks that first take one leaf excursion at the starting site with residence time $\tau\in[1/4,1/3]$, and then finish with no further excursion. Relative to the coefficient of the identity their depolarizing coefficient is
+\begin{equation}\label{shortwalk}
+ \lambda\mu\int_{1/4}^{1/3}
+ e^{(\lambda-\mu)\tau}\frac{(1-\tau)^{l+1}}{l+1}\,\dd\tau .
+\end{equation}
+For fixed $\tau$ the entry time and $l$ path jumps vary over an ordered simplex of volume $(1-\tau)^{l+1}/(l+1)!$. Self-jumps at the leaf preserve the already reset state. Formula \eqref{shortwalk} tends to infinity uniformly in $l<K$, since $\lambda\mu=4K^{-4}$ and $2\tau+\log(1-\tau)>0$ throughout the given interval. In particular the ratio exceeds $b$ for large $K$. The partial transpose of the Choi matrix of the identity is the swap with least eigenvalue $-1$, and that of $\Delta_b$ is $I/b$. Thus each limiting block is strictly PPT, and for fixed sufficiently large $K$ the same holds for sufficiently small positive $\delta$.
+
+\paragraph{The long path at time $m$.}
+Keep only the corner from $0$ to $n$ and divide by $\delta^n$. As $\delta\downarrow0$ only the $n$ forward path jumps survive. With no leaf excursion their term is
+\[
+ e^{-\lambda m}\frac{m^n}{n!}\Psi^{\circ r}.
+\]
+For $j\ge1$ leaf excursions put $T_0=\sum_{i=1}^j\tau_i$ for the total residence time. There are $\binom{n+j}{j}$ interleavings. The ordered simplex for path-site waiting has volume $(m-T_0)^{n+j}/(n+j)!$. The relative coefficient of $\Delta_b$ for $j$ excursions is consequently
+\[
+ \frac{(\lambda\mu m)^j}{j!}
+ \int_{\tau_i\ge0,\ T_0\le m}
+ e^{(\lambda-\mu)T_0}(1-T_0/m)^{n+j}\,\dd\tau_1\cdots\dd\tau_j .
+\]
+The integrand is at most one since $n/m>\lambda$. The sum of all relative coefficients is at most $\sum_{j\ge1}(\lambda\mu m^2)^j/(j!)^2$, which tends to zero as $K\to\infty$. These expansions have nonnegative scalar weights. For fixed jump count on the path, extra survival factors from the path departure rates lie between $e^{-2m\delta}$ and one, which justifies the limits with any number of leaf excursions.
+
+After normalization by the no-leaf coefficient, the limiting corner therefore approaches $\Psi^{\circ r}$ in the fixed space of dimension $b$. Choose $K$ large enough for nonseparability here and for the time-one estimates, then $\delta>0$ small enough for both. This corner certifies failure of EB at time $m$.
+
+Finally take $M$ large but finite. The off-diagonal input block $i,j$ is damped at time one by $\exp(-M-(q_i+q_j)/2)$, where $q_i$ is its site's total jump rate, including self-jumps. At $M=\infty$ in the sense of a limit, the Choi matrix is a direct sum of the strictly PPT blocks just analyzed. Positive definiteness after partial transpose persists at sufficiently large finite $M$. The time-$m$ corner does not depend on this dephasing rate. This proves (ii), hence Theorem~\ref{continuous}. \hfill$\square$
+
+\input{ppt-separation}
+
+\section{Remaining quantitative question}
+
+The gap between the double-logarithmic lower bound in Theorem~\ref{loglog} and the linear upper bound in \cite{TB,LQ} is large. The construction uses high tensor powers to enforce pairwise tests simultaneously, followed by another tensor power to reduce the cost of the differences between anchors. It gives no practical estimate for the first dimension in which the third or fourth power fails to break entanglement.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{UPB} C. H. Bennett, D. P. DiVincenzo, T. Mor, P. W. Shor, J. A. Smolin and B. M. Terhal.
+Unextendible product bases and bound entanglement. \emph{Phys. Rev. Lett.} 82 (1999), 5385--5388. \arxiv{quant-ph/9808030}.
+\bibitem{CMW} M. Christandl, A. Müller-Hermes and M. M. Wolf.
+When do composed maps become entanglement breaking? \emph{Ann. Henri Poincaré} 20 (2019), 2295--2322. \arxiv{1807.01266}.
+\bibitem{HRF} E. P. Hanson, C. Rouzé and D. Stilck França.
+Eventually entanglement breaking Markovian dynamics: structure and characteristic times.
+\emph{Ann. Henri Poincaré} 21 (2020), 1517--1571.
+\href{https://doi.org/10.1007/s00023-020-00906-4}{Publisher page}.
+\bibitem{LQ} A.-X. Liu and C.-F. Qiao.
+PPT Map Composition with a Qubit. \href{https://github.com/GLiuax/ppt-composition-conjecture}{Research manuscript and proof artifacts}, 2026.
+\bibitem{OAI} OpenAI.
+Entanglement with zero distillable secret key in local dimension ten.
+\href{https://github.com/openai/math/tree/main/preprints/Entanglement-with-zero-distillable-secret-key-in-local-dimension-ten-September-27-2026}{Research manuscript}, 27 September 2026.
+\bibitem{C12} Open Quantum Problems. \href{https://openquantumproblems.com/p/C12}{C12, PPT-squared conjecture and the growth of the composition bound}. Accessed 13 December 2026.
+\bibitem{Park} S.-J. Park. Every PPT channel has finite entanglement breaking index.
+\arxiv{2608.13551}, 2026.
+\bibitem{TB} D. Turturean and N. Bao.
+Entanglement breaking after $2(d-1)$ PPT maps.
+\href{https://github.com/physical-superintelligence/oqp-batch-2026/tree/main/ppt-composition-bound}{PSI manuscript and Lean development}, October 2026.
+\end{thebibliography}
+\end{document}
+

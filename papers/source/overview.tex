@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=162mm,paperheight=235mm,left=16.5mm,right=16.5mm,top=19mm,bottom=18mm,headheight=20pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,booktabs,fontspec,xeCJK,fancyhdr}
+\setCJKmainfont{Songti SC}[BoldFont={PingFang SC Semibold}]
+\setCJKsansfont{PingFang SC}[BoldFont={PingFang SC Semibold}]
+\setCJKmonofont{PingFang SC}
+\definecolor{navy}{HTML}{132F48}
+\definecolor{green}{HTML}{006B62}
+\definecolor{soft}{HTML}{EDF6F4}
+\definecolor{slate}{HTML}{465967}
+\usepackage[bookmarksopen,colorlinks,urlcolor=green,linkcolor=green,pdftitle={开放问题研究简报},pdfauthor={AI 研究稿}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}开放问题研究简报}
+\fancyhead[R]{\sffamily\small\color{slate}2026 年 12 月 13 日}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}AI 研究稿　待独立审阅}
+\fancyfoot[R]{\sffamily\small\bfseries\color{green}\thepage\enspace / \enspace 4}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.30}
+\newcommand{\Topic}[3]{\pdfbookmark[1]{#3}{#1}{\sffamily\color{green}\bfseries #1 \enspace / \enspace #2\par}\vspace{1.5mm}{\sffamily\color{navy}\bfseries\fontsize{18}{24}\selectfont #3\par}\vspace{1.5mm}}
+\newcommand{\Sub}[1]{\par\vspace{1.7mm}{\sffamily\bfseries\color{navy}#1}\par\nobreak\vspace{-2pt}}
+\newcommand{\Eq}[1]{\par\begingroup\setlength{\fboxsep}{8pt}\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\centering\color{green}\(\displaystyle #1\)}}\endgroup\par}
+\newcommand{\Read}[1]{\par\vfill{\color{green}\rule{\linewidth}{.45pt}}\par\vspace{-3pt}{\sffamily\footnotesize\color{slate}#1\par}}
+\begin{document}
+\Topic{01}{组合数学}{任意边长的加权匹配}
+
+这次研究最值得先看三项候选证明。前两项处理非均匀超图匹配和跨维数的量子通道复合，第三项确定一整类极端量子态的最低秩。它们均未经过外部同行评议或完整形式化核验，优先权也有待确认。
+
+\Sub{每条边都能同时得到自己的保留概率}
+在超图里，一条边可以连接任意多个顶点。设每条边分得非负份额 \(x_e\)，每个顶点处的总份额不超过 1。真正的匹配一次只能选彼此不相交的边。主稿给出一个随机匹配 \(S\)，对每条边同时满足
+\Eq{\Pr(e\in S)=\frac{x_e}{k-1+1/k},\qquad k=|e|.}
+这就推出 \href{https://www.renyi.hu/~furedi/PUBS3/furedi_121_kahn_seymour_fractional_matching_polytope.pdf}{Füredi、Kahn 和 Seymour 在 1993 年提出的加权猜想}。证明比较从同一最优面上独立选出的两个匹配，用相交族的二阶矩和交图上的交换来控制损失。文稿还处理了整数容量，并刻画何时可以提高边际。
+
+\Sub{同一个例子说明了两件事}
+一张有 4,470 条边的图让 \href{https://arxiv.org/abs/2011.07097}{Bansal–Harris 猜想 2.4} 的局部规则在第一步就失效。每条边的折扣闭邻域质量都超过 1，最小超额为 \(22/65793\)。在同一张图上，另一个构造只用 597 个带有理概率的匹配就实现了全部所求边际。
+
+算法稿另给出一般有理输入的多项式时间构造。若图有 \(m\) 条边，就能用至多 \(m+1\) 个匹配表示这个分布。最坏情形次数很大，实际速度不能由这个复杂度保证。
+\Read{主包中依次阅读 \texttt{pdf/fks.pdf}、\texttt{pdf/fks-sampling.pdf} 和 \texttt{pdf/matching.pdf} 第 8 节。有限分布与复现程序在 \texttt{verification/matching/}。}
+
+\newpage
+\Topic{02}{量子信息}{不存在跨维数的统一复合次数}
+
+正部分转置（PPT）通道的一种矩阵表示及其部分转置都半正定。若一个通道作用于联合态的一端后总能把它变成可分态，就称它破坏纠缠。
+
+\href{https://github.com/openai/math/tree/main/preprints/Entanglement-with-zero-distillable-secret-key-in-local-dimension-ten-September-27-2026}{9 月公开稿已反驳 PPT 平方猜想}。这留下了另一个问题。有没有某个固定次数，在所有有限维数下都足够？本次主稿提出否定答案。对每个正整数 \(m\)，可以选一个有限维数及同一个 PPT 通道 \(\Theta\)，使得
+\Eq{\Theta^m\ \text{仍可保留纠缠},\qquad
+      \Theta^{m+1}\ \text{破坏全部纠缠}.}
+
+\Sub{为什么能一直延长}
+从一组不可扩展的乘积向量出发，用核中的乘积方向与一个共同测试向量见证纠缠。每多接一个映射，就要维持测试之间的兼容性。主稿先补全对称分块矩阵，再用张量展开把近似一致的测试恢复为一个共同测试。最后，把这些映射安排进同一个通道的连续迭代中。
+
+维数可以随 \(m\) 增长。在维数 \(d\) 上，最大纠缠破坏指数的候选下界至少是 \(c\log\log d\)。这与\href{https://openquantumproblems.com/p/C12}{已报告的固定维数上界}相容。构造规模很大，无法据此判断最小反例维数。
+
+\Sub{连续时间的加强}
+可逆量子马尔可夫演化可以从时刻 1 起成为 PPT，到预先指定的晚时刻 \(m\) 仍与所有纠缠破坏通道几乎完全可区分。文稿给出一个统一的局部测量检验。即便对照态在不同副本间有关联，错误概率也能压得任意小。
+\Read{长链与连续时间的论证见 \texttt{pdf/ppt-index.pdf}。\\两段映射见 \texttt{pdf/product-zeros.pdf}。密钥结论依赖外部定理。}
+
+\newpage
+\Topic{03}{量子信息与代数几何}{局部秩为五时的最低秩}
+
+一个 PPT 态如果无法写成两个不同 PPT 态的非平凡混合，就称为极端态。这里的局部秩取自两边约化态，因而已扣除空置的维度。
+
+\Sub{从一个尺寸推广到无限多个尺寸}
+对实际局部秩为 \(5,n\) 的系统，候选结论为
+\Eq{r_{\min}(5,n)=n+3,\qquad n\ge5.}
+达到这个值的构造来自 \href{https://arxiv.org/abs/1203.1364}{Chen 与 Đoković 的定理 57}。本次工作的核心是下界。对所有 \(a\ge5\) 的局部秩 \((a,n)\)，新稿排除了秩 \(n+2\) 的极端 PPT 态。局部秩为 \(4,n\) 且总秩为 \(n+2\) 时，文稿也排除了极端态值域里的乘积向量。当 \(6\le a\le n\) 时，另得到一般下界 \(n+\lceil(a+2)/3\rceil\)。与全称猜想的 \(n+a-2\) 仍有差距。
+
+\Sub{为什么排除成立}
+先分析三维一端的低秩压缩，用乘积零点的交数得到外幂空间的正交分解。这使得新增的一行必须与已有行相容。继续提高维度时，证明将矩阵按同一第一侧方向分组。最后的二维分支要比较两次交数。若全部零点方向都留在一个超平面，限制到该超平面得到的上界就与原来的总交数冲突。
+
+\Sub{另一个可直接生成的构造}
+把两个极端态沿一条乘积方向拼接，可以在任意 \(a,b\ge5\) 构造秩与部分转置秩均为 \(a+b-1\) 的极端态。其两个值域均含无穷多条乘积方向。附录程序给出整数矩阵，并对三个样例确认允许的扰动空间恰好一维。
+\Read{最低秩与一般下界见 \texttt{pdf/three-by-n.pdf}、\texttt{pdf/rank-bound.pdf}。\\拼接方法见 \texttt{pdf/gluing.pdf}，可运行 \texttt{verification/glue.py}。}
+
+\newpage
+\Topic{04}{数论与离散结构}{哪些结论仍然有条件}
+
+\Sub{素数链与迭代函数}
+把素数 \(p\) 放在树根，下一层列出 \(p-1\) 的不同素因子，逐层重复直到 2。记最长路径的边数为 \(H(p)\)。设 \(T=\log\log x\)。不引入未证猜想的多尺度稿给出的候选上界为
+\Eq{H(p)=O_D\!\left(T\log T\,e^{-\gamma\log^* T}\right),\qquad\gamma>0.}
+对每个固定 \(D>0\)，区间 \((x,2x]\) 的例外数至多为 \(O_D(x/(\log x)^D)\)。其中 \(\log^*\) 表示反复取自然对数直到不超过 1 的次数。仍未得到\href{https://arxiv.org/abs/0904.0473}{猜想的正常阶 \(eT\)}。
+
+另一组稿件在等差数列素数估计 P 下，给出迭代欧拉函数的整除剖面和高度尾部的等价条件。P 的一个候选来源是 \href{https://arxiv.org/abs/2612.15815v1}{Hughes 的预印本}。部分更强结论还需要未证的嵌套素数元组估计 U。
+
+\Sub{Frankl 猜想}
+本次没有证明总有元素出现在至少一半的集合中。稿件给出了严格等号版本的等价归约，以及任意维有限链直积的调和计数界。它能处理单射保并参数化的族，无法直接覆盖所有并封闭族。
+
+\Sub{加权拟阵交}
+新稿对一般 \(k\) 个拟阵给出 \(k-1+1/(2k)+O(k^{-2})\) 的线性规划间隙上界。在文中规定的横截拟阵和少数例外拟阵组合下，足够大的 \(k\) 可达到精确的 \(k-1\)。一般情形仍待解决。
+\Read{中文说明与文稿清单见 \texttt{README.md}。有限检查不替代一般证明。\\用 \texttt{python3 verification/reproduce.py} 可复验主包中的有限证书。}
+\end{document}
